@@ -221,6 +221,99 @@
           }
         }
       }
+    },
+    "pits": {
+      "name": "The Pits",
+      "x": 41.4,
+      "y": 36.5,
+      "act": {
+        "title": "The Pits",
+        "background": "/TCGEngine/FaBSim/Assets/Playmats/The-Pits.webp",
+        "blurb": "Follow the Emperor's contract into the underworld beneath Metrix.",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/The-Pits.webp",
+          "alt": "Neon light falls through grates into the crowded streets of the Pits.",
+          "text": "Far below the lights of Metrix, the city's waste runs into the Pits. Gangs, assassins and smugglers trade in anything here, including contracts on emperors."
+        },
+        "story": [
+          null,
+          "The market stalls give way to the canals. Everyone here has something to sell.",
+          "Uzuri's gang runs this part of the Pits. Asking about contracts gets you noticed.",
+          "The broker's trail splits three ways through the old works.",
+          "The Pits are getting dangerous. Metrix has sent people down to tidy up.",
+          "The deep canals start beneath the old cistern. Silk hangs from the pipes.",
+          "The last canal is black and still. Riptide is waiting under the water."
+        ],
+        "travel": [
+          [
+            "black_market",
+            "gutter_doctor"
+          ],
+          [],
+          [],
+          [
+            "broker_ledger",
+            "scrap_heap"
+          ],
+          [
+            "safehouse"
+          ],
+          [],
+          [
+            "drowned_shrine",
+            "grate_shortcut"
+          ]
+        ],
+        "rounds": [
+          {
+            "benji_the_piercing_wind": {
+            "route": "Take the stairwell down",
+            "threat": "Benji strings fast, cheap attacks together. Keep cards back to defend late in his turn."
+          },
+            "scurv_stowaway": {
+            "route": "Cut through the docks",
+            "threat": "Scurv is a thief. Expect tricks rather than big hits."
+          },
+            "azalea": {
+            "route": "Cross the market gantries",
+            "threat": "Azalea fires arrows from her arsenal. Her face-up arrows can hit with dominate."
+          }
+          },
+          {
+            "genis_wotchuneed": "Haggle at the Wotchuneed stall",
+            "riptide": {
+              "route": "Wade the outflow channel",
+              "threat": "Riptide's traps hit back when you attack into them."
+            }
+          },
+          {
+            "uzuri_switchblade": {
+              "route": "Ask the gang boss about contracts",
+              "threat": "Uzuri swaps hidden attacks into combat when you least expect it."
+            },
+            "katsu": "Cross the rope bridge"
+          },
+          {
+            "arakni_5lp3d_7hru_7h3_cr4x": "Follow the cracks in the wall",
+            "azalea_ace_in_the_hole": "Climb to the sniper's roost",
+            "kavdaen_trader_of_skins": "Visit the trader of skins"
+          },
+          {
+            "katsu_the_wanderer": "Accept the wanderer's duel",
+            "dash_database": "Dodge the Metrix collectors"
+          },
+          {
+            "arakni_marionette": "Enter the old cistern",
+            "data_doll_mkii": "Ambush the Metrix enforcer"
+          },
+          {
+            "riptide_lurker_of_the_deep": {
+              "route": "Descend into the deep canal",
+              "threat": "Riptide fills the water with traps. Every trap he triggers also deals 1 damage to you."
+            }
+          }
+        ]
+      }
     }
   },
   "opponents": {
@@ -651,17 +744,35 @@
         "victory": "Fai backs off into the smoke, calling his rebels after him."
       },
       "gear": [
-        "searing_emberblade"
+        "searing_emberblade",
+        "blood_scent",
+        "hope_merchants_hood",
+        "pouncing_paws",
+        "tearing_shuko"
       ],
       "cards": {
-        "mark_with_magma_red": 3,
-        "lava_vein_loyalty_red": 3,
-        "mounting_anger_red": 3,
-        "enflame_the_firebrand_red": 3,
-        "mounting_anger_yellow": 3,
-        "rise_from_the_ashes_yellow": 3,
-        "cinderskin_devotion_blue": 3,
-        "engulfing_flamewave_blue": 3
+        "arcane_polarity_red": 2,
+        "blaze_headlong_red": 2,
+        "brand_with_cinderclaw_red": 2,
+        "burning_blade_dance_red": 2,
+        "display_loyalty_red": 2,
+        "enflame_the_firebrand_red": 2,
+        "fire_tenet_strike_first_red": 2,
+        "fire_that_burns_within_red": 2,
+        "growl_red": 2,
+        "hot_on_their_heels_red": 2,
+        "lava_burst_red": 2,
+        "lava_vein_loyalty_red": 2,
+        "march_of_loyalty_red": 1,
+        "phoenix_flame_red": 1,
+        "ravenous_rabble_red": 2,
+        "rise_from_the_ashes_red": 2,
+        "rising_resentment_red": 2,
+        "scar_for_a_scar_red": 2,
+        "brand_with_cinderclaw_yellow": 2,
+        "fire_tenet_strike_first_yellow": 2,
+        "salt_the_wound_yellow": 2,
+        "energy_potion_blue": 2
       }
     },
     "cindra": {
@@ -831,18 +942,38 @@
       "gear": [
         "kunai_of_retribution",
         "kunai_of_retribution",
-        "ironrot_plate"
+        "blood_splattered_vest",
+        "boots_of_omnis_ward",
+        "flick_knives",
+        "mask_of_momentum"
       ],
       "cards": {
-        "engulfing_flamewave_red": 4,
-        "soaring_strike_red": 3,
-        "spreading_flames_red": 3,
+        "ancestral_empowerment_red": 3,
+        "art_of_the_dragon_blood_red": 3,
+        "blaze_headlong_red": 3,
+        "blood_runs_deep_red": 1,
         "brand_with_cinderclaw_red": 3,
-        "blood_runs_deep_red": 3,
-        "engulfing_flamewave_yellow": 3,
-        "rising_resentment_yellow": 3,
-        "mounting_anger_blue": 3,
-        "rising_resentment_blue": 3
+        "breaking_point_red": 2,
+        "burning_blade_dance_red": 3,
+        "cut_through_red": 3,
+        "demonstrate_devotion_red": 2,
+        "display_loyalty_red": 3,
+        "draco_fire_red": 2,
+        "fire_tenet_strike_first_red": 3,
+        "hot_on_their_heels_red": 3,
+        "hunt_the_hunter_red": 1,
+        "ignite_red": 3,
+        "lava_burst_red": 3,
+        "loyalty_beyond_the_grave_red": 2,
+        "oath_of_loyalty_red": 2,
+        "pain_in_the_backside_red": 3,
+        "ravenous_rabble_red": 3,
+        "rising_resentment_red": 3,
+        "shelter_from_the_storm_red": 3,
+        "snatch_red": 3,
+        "take_the_tempo_red": 2,
+        "throw_dagger_blue": 2,
+        "warmongers_diplomacy_blue": 3
       }
     },
     "arakni_solitary_confinement": {
@@ -939,6 +1070,340 @@
         "scalding_rain_red": 3,
         "blessing_of_aether_red": 2,
         "sonic_boom_yellow": 3
+      }
+    },
+    "benji_the_piercing_wind": {
+      "name": "Benji, the Piercing Wind",
+      "health": 12,
+      "dialogue": {
+        "intro": "A young ninja drops from the pipes above the stairwell. Nobody comes down into the Pits without being tested.",
+        "victory": "Benji grins, salutes, and vanishes back into the pipework."
+      },
+      "gear": [
+        "harmonized_kodachi",
+        "harmonized_kodachi"
+      ],
+      "cards": {
+        "take_the_tempo_red": 4,
+        "preach_modesty_red": 3,
+        "gentle_breeze_red": 3,
+        "mauling_qi_red": 3,
+        "flying_kick_yellow": 3,
+        "torrent_of_tempo_yellow": 3,
+        "dragon_power_blue": 3
+      }
+    },
+    "scurv_stowaway": {
+      "name": "Scurv, Stowaway",
+      "health": 13,
+      "dialogue": {
+        "intro": "A stowaway from the docks has your purse in his hand before you've seen him move.",
+        "victory": "Scurv drops your purse and runs for the canals."
+      },
+      "gear": [
+        "ironrot_helm"
+      ],
+      "cards": {
+        "bingo_red": 4,
+        "sound_the_alarm_red": 3,
+        "emissary_of_tides_red": 3,
+        "sapwood_elixir_red": 3,
+        "minnowism_yellow": 3,
+        "drone_of_brutality_yellow": 3,
+        "plunder_run_blue": 3
+      }
+    },
+    "azalea": {
+      "name": "Azalea in the gutters",
+      "health": 13,
+      "dialogue": {
+        "intro": "A hunter watches the market from a gantry, arrow already nocked. Strangers here are either prey or competition.",
+        "victory": "Azalea lowers her bow. You're competition, then."
+      },
+      "gear": [
+        "death_dealer"
+      ],
+      "cards": {
+        "salvage_shot_red": 4,
+        "falcon_wing_red": 3,
+        "entangling_shot_red": 3,
+        "return_fire_red": 3,
+        "boltn_shot_yellow": 3,
+        "take_cover_yellow": 3,
+        "falcon_wing_blue": 3
+      }
+    },
+    "genis_wotchuneed": {
+      "name": "Genis Wotchuneed's stall",
+      "health": 15,
+      "dialogue": {
+        "intro": "Genis sells anything to anyone, and today he's selling you a fight.",
+        "victory": "Genis counts his takings and waves you on. Business is business."
+      },
+      "gear": [
+        "ironrot_plate"
+      ],
+      "cards": {
+        "exorcism_red": 3,
+        "snatch_red": 3,
+        "tremor_of_iarathael_red": 3,
+        "life_of_the_party_red": 3,
+        "flying_high_yellow": 3,
+        "springboard_somersault_yellow": 3,
+        "cut_down_to_size_blue": 3,
+        "warmongers_diplomacy_blue": 3
+      }
+    },
+    "riptide": {
+      "name": "Riptide in the outflow",
+      "health": 15,
+      "dialogue": {
+        "intro": "Something moves in the outflow channel. The water is full of traps.",
+        "victory": "Riptide slips back under the surface. The channel is clear, for now."
+      },
+      "gear": [
+        "redspine_manta"
+      ],
+      "cards": {
+        "boltn_shot_red": 3,
+        "searing_shot_red": 3,
+        "battering_bolt_red": 3,
+        "rainbow_goo_trap_red": 3,
+        "falcon_wing_yellow": 3,
+        "point_the_tip_yellow": 3,
+        "spire_sniping_blue": 3,
+        "echoing_trap_blue": 3
+      }
+    },
+    "uzuri_switchblade": {
+      "name": "Uzuri, Switchblade",
+      "health": 16,
+      "dialogue": {
+        "intro": "The Pits' gang boss doesn't like questions about contracts. Uzuri answers them herself.",
+        "victory": "Uzuri wipes her blade. \"The broker you want works the canals. Don't say I sent you.\""
+      },
+      "gear": [
+        "nerve_scalpel",
+        "orbitoclast"
+      ],
+      "cards": {
+        "mark_of_the_funnel_web_red": 3,
+        "undercover_acquisition_red": 3,
+        "malign_red": 3,
+        "lobotomy_red": 3,
+        "plunge_the_prospect_yellow": 3,
+        "prowl_yellow": 3,
+        "reapers_call_blue": 3,
+        "bite_blue": 3
+      }
+    },
+    "katsu": {
+      "name": "Katsu on the bridge",
+      "health": 16,
+      "dialogue": {
+        "intro": "A wandering swordsman blocks the rope bridge. He fights anyone who asks to cross.",
+        "victory": "Katsu bows and steps aside."
+      },
+      "gear": [
+        "harmonized_kodachi",
+        "harmonized_kodachi"
+      ],
+      "cards": {
+        "tigrine_reflex_red": 3,
+        "head_jab_red": 3,
+        "art_of_the_dragon_fire_red": 3,
+        "dragon_power_red": 3,
+        "spinning_wheel_kick_yellow": 3,
+        "rising_knee_thrust_yellow": 3,
+        "bonds_of_ancestry_blue": 3,
+        "wax_on_blue": 3
+      }
+    },
+    "arakni_5lp3d_7hru_7h3_cr4x": {
+      "name": "Arakni, Splintered",
+      "health": 17,
+      "dialogue": {
+        "intro": "Something wearing Arakni's shape crawls out of the cracks. It isn't quite the assassin you met in Volcor.",
+        "victory": "The splinter of Arakni falls apart into shadow and silk."
+      },
+      "gear": [
+        "graven_call",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "art_of_desire_body_red": 4,
+        "malign_red": 4,
+        "hunted_or_hunter_red": 3,
+        "whittle_from_bone_red": 3,
+        "slay_the_scholars_red": 3,
+        "pick_to_pieces_yellow": 3,
+        "sneak_attack_yellow": 3,
+        "pick_to_pieces_blue": 3
+      }
+    },
+    "azalea_ace_in_the_hole": {
+      "name": "Azalea, Ace in the Hole",
+      "health": 18,
+      "dialogue": {
+        "intro": "Azalea has taken a bounty, and the target is you.",
+        "victory": "Azalea tears up the bounty notice. It wasn't worth it."
+      },
+      "gear": [
+        "farflight_longbow",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "searing_shot_red": 4,
+        "boltn_shot_red": 4,
+        "heat_seeker_red": 3,
+        "scouting_shot_red": 3,
+        "fletch_a_red_tail_red": 3,
+        "amplifying_arrow_yellow": 3,
+        "spellbane_trap_yellow": 3,
+        "timidity_point_blue": 3
+      }
+    },
+    "kavdaen_trader_of_skins": {
+      "name": "Kavdaen, Trader of Skins",
+      "health": 17,
+      "dialogue": {
+        "intro": "The trader of skins keeps the broker's ledger. He'll trade it for your hide.",
+        "victory": "Kavdaen hands over a page from his ledger. One name is circled: a lurker in the deep canals."
+      },
+      "gear": [
+        "ironrot_plate",
+        "ironrot_gauntlet"
+      ],
+      "cards": {
+        "punch_above_your_weight_red": 4,
+        "minnowism_red": 4,
+        "looking_for_a_scrap_red": 3,
+        "adrenaline_rush_red": 3,
+        "censor_red": 3,
+        "tempt_over_yellow": 3,
+        "humble_yellow": 3,
+        "ripple_away_blue": 3
+      }
+    },
+    "katsu_the_wanderer": {
+      "name": "Katsu, the Wanderer",
+      "health": 20,
+      "dialogue": {
+        "intro": "The wanderer has followed you through the Pits. Now he wants a proper duel.",
+        "victory": "Katsu sheathes his sword. He won't follow you any further."
+      },
+      "gear": [
+        "harmonized_kodachi",
+        "harmonized_kodachi",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "soulbead_strike_red": 4,
+        "blessing_of_qi_red": 3,
+        "ride_the_tailwind_red": 3,
+        "bittering_thorns_red": 3,
+        "herons_flight_red": 3,
+        "aspect_of_tiger_soul_yellow": 3,
+        "descendent_gustwave_yellow": 3,
+        "tiger_eye_reflex_blue": 3,
+        "wax_on_blue": 3
+      }
+    },
+    "dash_database": {
+      "name": "Dash, Database",
+      "health": 19,
+      "dialogue": {
+        "intro": "A Metrix engineer has come down to collect the city's debts. You're on her list.",
+        "victory": "Dash packs up her pistol and climbs back towards the lights above."
+      },
+      "gear": [
+        "teklo_plasma_pistol",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "high_speed_impact_red": 4,
+        "blessing_of_ingenuity_red": 3,
+        "scrap_trader_red": 3,
+        "gas_up_red": 3,
+        "re_charge_red": 3,
+        "urgent_delivery_yellow": 3,
+        "infuse_alloy_yellow": 3,
+        "out_pace_blue": 3,
+        "cognition_nodes_blue": 3
+      }
+    },
+    "arakni_marionette": {
+      "name": "Arakni, Marionette",
+      "health": 20,
+      "dialogue": {
+        "intro": "Strings hang from the ceiling of the old cistern. Arakni has been pulling them all along.",
+        "victory": "The strings go slack. Arakni's puppets fall still."
+      },
+      "gear": [
+        "scale_peeler",
+        "spiders_bite",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "kiss_of_death_red": 4,
+        "extinguish_the_flames_red": 3,
+        "slay_the_scholars_red": 3,
+        "annihilate_the_armed_red": 3,
+        "spike_with_bloodrot_red": 3,
+        "desires_of_flesh_yellow": 3,
+        "bonds_of_attraction_yellow": 3,
+        "knife_through_blue": 3,
+        "minds_desire_blue": 3
+      }
+    },
+    "data_doll_mkii": {
+      "name": "Data Doll MKII",
+      "health": 20,
+      "dialogue": {
+        "intro": "Metrix has sent its enforcer into the Pits to clean up loose ends, and that includes you.",
+        "victory": "The Data Doll sparks and shuts down."
+      },
+      "gear": [
+        "plasma_barrel_shot",
+        "ironrot_gauntlet"
+      ],
+      "cards": {
+        "twintek_charging_station_red": 4,
+        "draw_back_the_hammer_red": 3,
+        "scramble_pulse_red": 3,
+        "fender_bender_red": 3,
+        "blast_rig_red": 3,
+        "metex_yellow": 3,
+        "t_bone_yellow": 3,
+        "dive_through_data_blue": 3,
+        "powder_keg_blue": 3
+      }
+    },
+    "riptide_lurker_of_the_deep": {
+      "name": "Riptide, Lurker of the Deep",
+      "health": 22,
+      "dialogue": {
+        "intro": "The broker of the Emperor's contract lives in the deepest canal. Riptide has set every trap in the water for you.",
+        "victory": "Riptide sinks back into the dark. Whatever he knew about the contract, he takes it with him."
+      },
+      "gear": [
+        "dreadbore",
+        "ironrot_helm",
+        "ironrot_plate",
+        "ironrot_gauntlet",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "sedation_shot_red": 3,
+        "ridge_rider_shot_red": 3,
+        "mage_hunter_arrow_red": 3,
+        "hamstring_shot_red": 3,
+        "hemorrhage_bore_red": 3,
+        "tiger_trap_red": 3,
+        "ridge_rider_shot_yellow": 3,
+        "pitfall_trap_yellow": 3,
+        "murkmire_grapnel_blue": 3,
+        "take_aim_blue": 3
       }
     }
   }

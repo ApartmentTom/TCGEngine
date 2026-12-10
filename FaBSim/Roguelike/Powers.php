@@ -137,7 +137,7 @@ function FaBRoguelikePowersPlayed(int $player, object $card, string $from): void
         $tome = FaBRoguelikePowerCount($player, 'rogue607');
         if ($tome) FaBWTRAddEffect($player, 'NEXT_ATTACK', $tome);
     }
-    FaBRoguelikeMasksPlayed($player, $card);
+    FaBRoguelikeMasksPlayed($player, $card, $from);
 }
 
 function FaBRoguelikeAttackPower(int $player, object $attack): int {
@@ -208,6 +208,11 @@ function FaBRoguelikePowersAttack(int $player, object $attack, int $defender): v
         FaBWTRAddEffect($defender, 'ROGUE_WARD_USED', 1);
         FaBWTRTag($attack, 'WTR_POWER:' . (-2 * $ward));
     }
+    // Boss's Read (Uzuri): the first attack against you each turn has -1 power.
+    if (FaBRoguelikeHasMask($defender, 'bosss_read') && (FaBGetState()['attackTarget']['type'] ?? 'HERO') === 'HERO' && !FaBARCEffect($defender, 'ROGUE_MASK_READ')) {
+        FaBWTRAddEffect($defender, 'ROGUE_MASK_READ', 1);
+        FaBWTRTag($attack, 'WTR_POWER:-1');
+    }
     if (FaBWTRIsAttackAction($attack) && FaBRoguelikePowerCount($player, 'rogue710')) {
         FaBWTRTag($attack, intval(CardCost($attack->CardID)) < 2 ? 'GO_AGAIN' : 'DOMINATE');
     }
@@ -238,6 +243,15 @@ function FaBRoguelikeMasksAttack(int $player, object $attack): void {
         FaBWTRAddEffect($player, 'ROGUE_MASK_LION', 1);
         FaBWTRTag($attack, 'ROGUE_MASK_LION');
     }
+    // Unseen Blade (Arakni): your first attack each match can't be defended by equipment.
+    if (FaBRoguelikeHasMask($player, 'unseen_blade')) {
+        $state = FaBGetState();
+        if (empty($state['roguelikeMaskUnseen'])) {
+            $state['roguelikeMaskUnseen'] = true;
+            FaBSetState($state);
+            FaBWTRTag($attack, 'ROGUE_MASK_UNSEEN');
+        }
+    }
     // Fang's masks look at whether the defending hero was marked when the attack was made.
     if ((FaBRoguelikeHasMask($player, 'fealty') || FaBRoguelikeHasMask($player, 'dragons_due'))
         && FaBHNTMarked(FaBDefaultDefender($player))) FaBWTRTag($attack, 'ROGUE_MASK_MARKED');
@@ -256,6 +270,13 @@ function FaBRoguelikeMasksHit(int $player, object $attack): void {
     if (FaBRoguelikeHasMask($player, 'sellswords_pay') && FaBRoguelikeIsWeaponAttack($attack) && !FaBARCEffect($player, 'ROGUE_MASK_PAY')) {
         FaBWTRAddEffect($player, 'ROGUE_MASK_PAY', 1);
         FaBHVYToken($player, 'copper', 1, $player, false);
+    }
+    // Contract Scout (Arakni): the first time you hit the opposing hero each turn, banish the top card of their deck.
+    if (FaBRoguelikeHasMask($player, 'contract_scout') && !FaBARCEffect($player, 'ROGUE_MASK_SCOUT')) {
+        FaBWTRAddEffect($player, 'ROGUE_MASK_SCOUT', 1);
+        $target = FaBDefaultDefender($player);
+        $top = FaBChoiceRefs($target, 'Deck')[0] ?? null;
+        if ($top !== null) FaBMoveChoice($target, $top, 'Deck', 'Banish');
     }
     // Dragon's Due (Fang): whenever you hit a marked hero, create a Quicken token.
     if (FaBRoguelikeHasMask($player, 'dragons_due') && in_array('ROGUE_MASK_MARKED', (array)($attack->TurnEffects ?? []), true)) {
@@ -290,7 +311,7 @@ function FaBRoguelikeMasksWagerWon(int $player): void {
 
 // Start-of-match masks: a token in play before the first turn.
 function FaBRoguelikeMasksSetup(int $player): void {
-    foreach (['hand_of_sol' => 'courage', 'heralds_ward' => 'spectral_shield', 'born_fighting' => 'might', 'old_money' => 'gold'] as $mask => $token) {
+    foreach (['hand_of_sol' => 'courage', 'heralds_ward' => 'spectral_shield', 'born_fighting' => 'might', 'old_money' => 'gold', 'hush_money' => 'gold'] as $mask => $token) {
         if (FaBRoguelikeHasMask($player, $mask)) FaBWTRCreateArena($player, $token, true);
     }
     // Rekindled (Fai): start each match with a random red card from your deck in your hand.
@@ -298,6 +319,11 @@ function FaBRoguelikeMasksSetup(int $player): void {
         $reds = array_values(array_filter(FaBChoiceRefs($player, 'Deck'),
             fn($ref) => intval(CardPitch(FaBIdentityFromMZ($ref)['object']->CardID ?? '')) === 1));
         if ($reds) FaBMoveChoice($player, $reds[EngineRandomInt(0, count($reds) - 1)], 'Deck', 'Hand');
+    }
+    // Loaded Quiver (Azalea): start each match with a random card from your deck in your arsenal.
+    if (FaBRoguelikeHasMask($player, 'loaded_quiver') && FaBELEArsenalSpace($player)) {
+        $deck = FaBChoiceRefs($player, 'Deck');
+        if ($deck) FaBMoveChoice($player, $deck[EngineRandomInt(0, count($deck) - 1)], 'Deck', 'Arsenal');
     }
 }
 
@@ -326,7 +352,9 @@ function FaBRoguelikeMasksGoldDestroyed(int $player): void {
     }
 }
 
-function FaBRoguelikeMasksPlayed(int $player, object $card): void {
+function FaBRoguelikeMasksPlayed(int $player, object $card, string $from = ''): void {
+    // Mercenary's Aim (Azalea): cards you play from arsenal get +1 power.
+    if ($from === 'Arsenal' && FaBRoguelikeHasMask($player, 'mercenarys_aim') && FaBWTRIsAttackAction($card)) FaBWTRTag($card, 'WTR_POWER:1');
     if (!FaBHasType($card, 'Action') || FaBWTRIsAttackAction($card) || FaBARCEffect($player, 'ROGUE_MASK_NAA')) return;
     // The first non-attack action card each turn (Court's Patience has already made it cheaper).
     FaBWTRAddEffect($player, 'ROGUE_MASK_NAA', 1);
@@ -349,4 +377,11 @@ function FaBRoguelikeMasksCost(int $player, string $cardID, bool $ability): int 
     // Court's Patience (Kano): your first non-attack action card each turn costs 1 less.
     return -intval(FaBRoguelikeHasMask($player, 'courts_patience') && FaBHasType($cardID, 'Action') && !FaBHasType($cardID, 'Attack')
         && !FaBARCEffect($player, 'ROGUE_MASK_NAA'));
+}
+
+function FaBRoguelikeMasksBlockLegal(int $defender, object $card): bool {
+    // Unseen Blade (Arakni): equipment can't defend the marked attack.
+    if (!FaBHasType($card, 'Equipment')) return true;
+    $attack = FaBFindUID(intval(FaBGetState()['attackUID'] ?? 0));
+    return !$attack || !in_array('ROGUE_MASK_UNSEEN', (array)($attack['object']->TurnEffects ?? []), true);
 }

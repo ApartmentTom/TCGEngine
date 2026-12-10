@@ -102,14 +102,17 @@
   "pits": {
    "name": "The Pits",
    "moment": "Outsiders: the underworld beneath Metrix",
-   "available": false,
+   "available": true,
    "faces": [
     "arakni",
     "uzuri",
     "azalea",
     "riptide",
     "kavdaen"
-   ]
+   ],
+   "act": "pits",
+   "intro": "Arakni's contract came from somewhere. Below Metrix, in the Pits, contracts are bought and sold like anything else. Shiyana takes a face that belongs down there.",
+   "complete": "The trail of the Emperor's contract goes cold in Riptide's waters. Whoever paid for it covered their tracks well."
   },
   "savage_lands": {
    "name": "Savage Lands",
@@ -411,49 +414,49 @@
    "face": "arakni",
    "name": "Unseen Blade",
    "text": "Your first attack each match can't be defended by equipment.",
-   "implemented": false
+   "implemented": true
   },
   "contract_scout": {
    "face": "arakni",
    "name": "Contract Scout",
-   "text": "The first time you hit the opposing hero each turn, look at the top card of their deck. You may put it on the bottom.",
-   "implemented": false
+   "text": "The first time you hit the opposing hero each turn, banish the top card of their deck.",
+   "implemented": true
   },
   "bosss_read": {
    "face": "uzuri",
    "name": "Boss's Read",
    "text": "The first attack against you each turn has -1 power.",
-   "implemented": false
+   "implemented": true
   },
   "hush_money": {
    "face": "uzuri",
    "name": "Hush Money",
    "text": "Start each match with a Gold token.",
-   "implemented": false
+   "implemented": true
   },
   "mercenarys_aim": {
    "face": "azalea",
    "name": "Mercenary's Aim",
    "text": "Cards you play from arsenal get +1 power.",
-   "implemented": false
+   "implemented": true
   },
   "loaded_quiver": {
    "face": "azalea",
    "name": "Loaded Quiver",
    "text": "Start each match with a random card from your deck in your arsenal.",
-   "implemented": false
+   "implemented": true
   },
   "set_the_trap": {
    "face": "riptide",
    "name": "Set the Trap",
    "text": "Whenever you play a card from hand, if your arsenal is empty, you may put a card from hand face-down into it.",
-   "implemented": false
+   "implemented": true
   },
   "snare": {
    "face": "riptide",
    "name": "Snare",
-   "text": "Whenever you defend with a card from arsenal, deal 1 damage to the attacking hero.",
-   "implemented": false
+   "text": "Whenever a trap you control triggers, deal 1 damage to the attacking hero.",
+   "implemented": true
   },
   "balancing_act": {
    "face": "kavdaen",

@@ -45,6 +45,9 @@
     "prism": ["prism",["herald_of_protection_red","herald_of_rebirth_red","wartune_herald_red","herald_of_tenacity_yellow","spectral_prowler_red","celestial_resolve_blue"]],
     "kayo": ["kayo",["pack_hunt_red","bare_fangs_red","predatory_assault_red","madcap_charger_red","high_pitched_howl_red","primeval_bellow_red"]],
     "betsy": ["betsy",["big_bop_red","bigger_than_big_red","wallop_red","thunk_yellow","clash_of_mountains_yellow","edge_of_their_seats_red"]],
-    "victor_goldmane": ["victor_goldmane",["clash_of_mountains_red","strike_gold_red","performance_bonus_red","crush_the_weak_red","cartilage_crush_yellow","emerging_power_red"]]
+    "victor_goldmane": ["victor_goldmane",["clash_of_mountains_red","strike_gold_red","performance_bonus_red","crush_the_weak_red","cartilage_crush_yellow","emerging_power_red"]],
+    "uzuri": ["uzuri",["prowl_red","back_stab_red","isolate_red","razors_edge_red","sneak_attack_red","knife_through_red"]],
+    "azalea": ["azalea",["head_shot_red","dry_powder_shot_red","swift_shot_red","read_the_glide_path_red","take_aim_red","increase_the_tension_red"]],
+    "riptide": ["riptide",["murkmire_grapnel_red","withering_shot_red","sedation_shot_red","infecting_shot_red","spellbane_trap_red","hamstring_shot_red"]]
   }
 }

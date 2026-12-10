@@ -50,6 +50,7 @@ function FaBOUTPlayed(int $p,object $o,string $from): void {
  if(FaBHasType($o,'Attack Reaction'))FaBOUTClear($p,'REACTION_COST');
  if(FaBWTRIsAttackAction($o))FaBOUTClear($p,'SILKEN');
  if($from==='Hand'&&FaBOUTHero($p,'riptide')&&FaBELEArsenalSpace($p)&&FaBHandCount($p)>0)FaBRunSourceMacro('ResolveAbility',$p,'riptide',['mzID'=>FaBOUTSource(FaBUPRHeroUID($p))]);
+ elseif($from==='Hand'&&FaBELEArsenalSpace($p)&&FaBHandCount($p)>0)if(!empty(FaBGetState()['roguelikeRun'])&&function_exists('FaBRoguelikeHasMask')&&FaBRoguelikeHasMask($p,'set_the_trap'))FaBRunSourceMacro('ResolveAbility',$p,'riptide',['mzID'=>FaBOUTSource(FaBUPRHeroUID($p))]);
 }
 function FaBOUTPower(int $p,object $o): int {
  $b=FaBWTRBase($o->CardID);$n=0;$s=FaBGetState();
@@ -176,7 +177,7 @@ function FaBOUTTrapCondition(object $o): bool {
  $s=FaBGetState();$a=FaBFindUID(intval($s['attackUID']));if(!$a)return false;$b=FaBWTRBase($o->CardID);
  return match($b){'bloodrot_trap','pendulum_trap','spike_pit_trap'=>FaBOUTAnyReaction(intval($s['attacker'])),'frailty_trap','collapsing_trap','tarpit_trap'=>FaBAttackHasGoAgain($s,$a['object']),'inertia_trap','boulder_trap','buzzsaw_trap'=>FaBAttackPower($s)>intval(CardPower($a['object']->CardID)),default=>false};
 }
-function FaBOUTTrapTriggered(int $p): void {if(FaBOUTHero($p,'riptide'))DoDamage($p,FaBOUTSource(FaBUPRHeroUID($p)),intval(FaBGetState()['attacker']),1,'PHYSICAL');}
+function FaBOUTTrapTriggered(int $p): void {if(FaBOUTHero($p,'riptide')||(function_exists('FaBRoguelikeHasMask')&&!empty(FaBGetState()['roguelikeRun'])&&FaBRoguelikeHasMask($p,'snare')))DoDamage($p,FaBOUTSource(FaBUPRHeroUID($p)),intval(FaBGetState()['attacker']),1,'PHYSICAL');}
 function FaBOUTMill(int $p,int $n): array {$ids=[];foreach(array_slice(FaBChoiceRefs($p,'Deck'),0,$n) as $r){$f=FaBIdentityFromMZ($r);$ids[]=FaBOUTNames($f['object']);FaBMoveUID(intval($f['object']->UniqueID),'Graveyard',$p);}return $ids;}
 function FaBOUTSpikePit(int $p): void {$victim=intval(FaBGetState()['attacker']);$names=FaBOUTMill($victim,1)[0]??[];$n=0;foreach(FaBChoiceRefs($victim,'Graveyard') as $r)if(array_intersect($names,FaBOUTNames(FaBIdentityFromMZ($r)['object'])))++$n;FaBARCLoseLife($victim,$n,$p);}
 function FaBOUTCollapse(int $p): void {$victim=intval(FaBGetState()['attacker']);$refs=FaBChoiceRefs($victim,'Hand');foreach($refs as $r)FaBDiscardChoice($victim,$r);DoDrawCard($victim,max(0,count($refs)-1));}

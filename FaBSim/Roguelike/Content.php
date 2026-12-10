@@ -160,6 +160,9 @@ function FaBRoguelikeContent(): array {
         'kayo' => ['ready_to_roll_blue', 'reckless_charge_blue', 'massacre_red', 'beast_within_yellow', 'bam_bam_yellow', 'feral_instinct_yellow', 'challenge_the_alpha_yellow', 'reckless_stampede_red'],
         'betsy' => ['bet_big_red', 'drink_em_under_the_table_red', 'pec_perfect_red', 'clash_of_bravado_yellow', 'trounce_red', 'debilitate_red', 'chokeslam_red', 'thunder_quake_red'],
         'victor_goldmane' => ['the_golden_son_yellow', 'visit_goldmane_estate_blue', 'clash_of_bravado_yellow', 'clash_of_heads_yellow', 'clash_of_chests_yellow', 'imperial_ledger_red', 'fools_gold_yellow', 'pec_perfect_red'],
+        'uzuri' => ['shake_down_red', 'double_trouble_red', 'shred_red', 'kiss_of_death_red', 'art_of_desire_body_red', 'undercover_acquisition_red', 'bite_red', 'spike_with_frailty_red'],
+        'azalea' => ['red_in_the_ledger_red', 'judge_jury_executioner_red', 'nock_the_deathwhistle_blue', 'remorseless_red', 'endless_arrow_red', 'three_of_a_kind_red', 'monkey_powder_red', 'silver_the_tip_red'],
+        'riptide' => ['murky_water_red', 'take_the_bait_red', 'buzzsaw_trap_blue', 'collapsing_trap_blue', 'spike_pit_trap_blue', 'intoxicating_shot_blue', 'tiger_trap_red', 'barbed_undertow_red'],
     ];
     $heroes = [];
     foreach ($source['starters'] as $id => [$hero, $cards]) {

@@ -281,6 +281,76 @@
                     ['Crawl through the tunnel for a power (lose 3 life)', () => outcome('The smoke burns your lungs, but the smugglers left something behind.',
                         {health: hurt(run, 3), steps: [offer(run, {slots: ['Power', 'Power', 'Power']})]}), run.health > 3]
                 ]
+            },
+            // The Pits: Shiyana follows the Emperor's contract into the underworld beneath Metrix.
+            black_market: {
+                name: 'The Black Market',
+                art: 'plunder_the_poor_red',
+                text: 'Stolen goods from every land in Rathe are laid out on blankets. Nobody asks where anything came from.',
+                choices: run => [
+                    ['Browse the wares', () => ({market: market(run, 8)})],
+                    ['Change a card’s pitch color', () => ({steps: [pitchCardOffer(run)]}), pitchCards(run).length > 0]
+                ]
+            },
+            gutter_doctor: {
+                name: 'The Gutter Doctor',
+                art: 'infect_red',
+                text: 'A back-alley doctor patches up anyone who pays. She also sells word of who is waiting on each route.',
+                scoutingResult: 'The doctor tells you who is waiting on each route into the Pits',
+                choices: run => [
+                    ['Buy the doctor’s gossip for 1 gold', () => ({gold: run.gold - 1, scouted: true, feedback: {scouting: true}}), run.gold >= 1],
+                    ['Pay 2 gold to recover 5 life', () => recover(run, 5, 'The doctor stitches you up for 2 gold.', {gold: run.gold - 2}), run.gold >= 2]
+                ]
+            },
+            broker_ledger: {
+                name: 'A Broker’s Ledger',
+                art: 'rob_the_rich_red',
+                text: 'A dead broker’s ledger lies in the mud. Its pages list contracts, and the gold paid for them.',
+                choices: run => [
+                    ['Take the gold tucked in the binding (gain 5 gold)', () => outcome('You find 5 gold sewn into the ledger’s binding.', {gold: run.gold + 5}, 'gold')],
+                    ['Study the contracts', () => outcome('The contracts teach you how the Pits do business. Choose a card to add to your deck.',
+                        {steps: [offer(run, {slots: rewardSlots})]})]
+                ]
+            },
+            scrap_heap: {
+                name: 'The Scrap Heap',
+                art: 'scrap_trader_red',
+                text: 'Metrix throws away more than most cities own. Somewhere in the heap there is good equipment.',
+                choices: run => [
+                    ['Dig through the heap (lose 2 life)', () => outcome('Your hands are cut to ribbons, but you find something useful. Choose a piece of equipment.',
+                        {health: hurt(run, 2), steps: [offer(run, {slots: ['Equipment', 'Equipment'], reroll: false})]}), run.health > 2],
+                    ['Sell scrap to the collectors (gain 3 gold)', () => outcome('The collectors pay 3 gold for a sack of scrap.', {gold: run.gold + 3}, 'gold')]
+                ]
+            },
+            safehouse: {
+                name: 'The Safehouse',
+                art: 'sink_below_red',
+                text: 'A gang safehouse with a bolt on the door. For a price, nobody will disturb you here.',
+                choices: run => [
+                    ['Pay 2 gold to rest and recover 6 life', () => recover(run, 6, 'You sleep behind a bolted door for 2 gold.', {gold: run.gold - 2}), run.gold >= 2],
+                    ['Remove a card from your deck', () => outcome('You leave something in the safehouse. Choose a card to remove.',
+                        {steps: [offer(run, {mode: 'remove', all: true})]}), run.deck.length > 1]
+                ]
+            },
+            drowned_shrine: {
+                name: 'The Drowned Shrine',
+                art: 'sink_below_red',
+                text: 'A shrine from the old city has sunk beneath the canals. Candles still float on the water.',
+                choices: run => [
+                    ['Rest by the candles and recover 6 life', () => recover(run, 6, 'You rest beside the drowned shrine.')],
+                    ['Recover 2 life and pack a Sigil of Solace', () => recover(run, 2, 'You add a Sigil of Solace to your deck.',
+                        {deck: [...run.deck, 'sigil_of_solace_red']})]
+                ]
+            },
+            grate_shortcut: {
+                name: 'The Storm Grate',
+                art: 'scuttle_the_canal_red',
+                text: 'A storm grate drops straight into the deep canal. Something valuable has caught in the bars.',
+                choices: run => [
+                    ['Take the long way down', () => outcome('You take the long way to the deep canal.', {}, null)],
+                    ['Squeeze through the grate for a power (lose 3 life)', () => outcome('The bars scrape you raw, but you pull something free.',
+                        {health: hurt(run, 3), steps: [offer(run, {slots: ['Power', 'Power', 'Power']})]}), run.health > 3]
+                ]
             }
         };
 

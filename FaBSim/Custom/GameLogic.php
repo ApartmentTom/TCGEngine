@@ -2260,6 +2260,7 @@ function FaBCanBlock(int $player, string $mzID): bool {
     if (FaBARCNamedProhibited($found['object']->CardID) || !FaBCRUBlockLegal($player,$found) || !FaBDYNBlockLegal($player,$found) || !FaBEVOBlockLegal($player,$found) || !FaBHVYBlockLegal($player,$found)||!FaBHNTBlockLegal($player,$found)) return false;
     if ($found['zone']==='Hand' && FaBHasType($found['object'],'Defense Reaction')) return false;
     if ($found['zone'] === 'Hand' && FaBWTRBase($found['object']->CardID) === 'nimblism' && FaBRoguelikeHero($player) === 'rogue015') return false;
+    if (!empty($state['roguelikeRun']) && function_exists('FaBRoguelikeMasksBlockLegal') && !FaBRoguelikeMasksBlockLegal($player, $found['object'])) return false;
     if ($found['zone'] === 'Hand' && FaBCurrentAttackHasKeyword($state, 'Dominate') && FaBHandDefendingCount($state,$player) >= 1) return false;
     return true;
 }
