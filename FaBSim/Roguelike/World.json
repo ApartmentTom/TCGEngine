@@ -609,16 +609,38 @@
         "victory": "The ash dragons crumble. Dromai lets you pass the shrine."
       },
       "gear": [
-        "storm_of_sandikai"
+        "storm_of_sandikai",
+        "deep_blue",
+        "seekers_leggings",
+        "silken_shroud",
+        "wave_of_reality"
       ],
       "cards": {
-        "billowing_mirage_red": 4,
-        "dust_from_the_red_desert_red": 3,
-        "sweeping_blow_red": 3,
-        "dust_from_the_chrome_caverns_red": 3,
-        "billowing_mirage_yellow": 3,
-        "sweeping_blow_yellow": 3,
-        "billowing_mirage_blue": 3
+        "billowing_mirage_red": 2,
+        "blaze_headlong_red": 2,
+        "dunebreaker_cenipai_red": 2,
+        "dustup_red": 2,
+        "invoke_azvolai_red": 2,
+        "invoke_cromai_red": 2,
+        "invoke_kyloria_red": 2,
+        "invoke_miragai_red": 2,
+        "invoke_nekria_red": 2,
+        "invoke_ouvia_red": 1,
+        "invoke_themai_red": 1,
+        "invoke_yendurai_red": 2,
+        "jack_be_quick_red": 2,
+        "nimblism_red": 2,
+        "oasis_respite_red": 2,
+        "on_the_horizon_red": 2,
+        "outed_red": 2,
+        "rake_the_embers_red": 2,
+        "ravenous_rabble_red": 2,
+        "sand_cover_red": 2,
+        "scar_for_a_scar_red": 2,
+        "snatch_red": 2,
+        "sweeping_blow_red": 1,
+        "passing_mirage_blue": 2,
+        "timesnap_potion_blue": 1
       }
     },
     "fai": {
