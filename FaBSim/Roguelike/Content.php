@@ -102,7 +102,32 @@ function FaBRoguelikeClientContent(): array {
         $campaign['cardNames'][$card] = $power['name'];
         $campaign['prices'][$card] = FaBRoguelikeShopPrice($card);
     }
+    // Shiyana's campaign: land and mask data, plus what the client needs to apply the gear rule
+    // (which faces can use which equipment) and to count majestic cards for influence.
+    $campaign['shiyana'] = FaBRoguelikeCampaignData();
+    foreach ($campaign['heroes'] as $id => $hero) {
+        $campaign['heroTypes'][$id] = FaBRoguelikeClassTypes($hero['hero']);
+    }
+    foreach ($cards as $card) {
+        if (!CardName($card)) continue;
+        if (isset($campaign['gearSlots'][$card])) $campaign['gearTypes'][$card] = FaBRoguelikeClassTypes($card);
+        elseif (in_array(strtolower((string)CardRarity($card)), ['m', 'majestic', 's', 'super rare', 'l', 'legendary'], true)) {
+            $campaign['majestic'][$card] = true;
+        }
+    }
     return $campaign;
+}
+
+function FaBRoguelikeCampaignData(): array {
+    static $data;
+    return $data ??= json_decode(file_get_contents(__DIR__ . '/Campaign.json'), true, 64, JSON_THROW_ON_ERROR);
+}
+
+function FaBRoguelikeClassTypes(string $card): array {
+    static $relevant = ['Generic', 'Warrior', 'Guardian', 'Ninja', 'Brute', 'Ranger', 'Runeblade', 'Wizard', 'Illusionist',
+        'Mechanologist', 'Assassin', 'Necromancer', 'Merchant', 'Shapeshifter', 'Bard', 'Thief', 'Pirate', 'Adjudicator',
+        'Light', 'Shadow', 'Elemental', 'Earth', 'Ice', 'Lightning', 'Draconic', 'Mystic', 'Royal', 'Chaos', 'Revered', 'Reviled'];
+    return array_values(array_intersect((array)CardTypes($card), $relevant));
 }
 
 function FaBRoguelikeContent(): array {
@@ -239,6 +264,21 @@ function FaBRoguelikeEncounter(array $input): array {
             : ($content['rounds'][$round][$enemy] ?? null);
         if ($round === 0 && $opponent === null) $opponent = $content['archive'][$enemy] ?? null;
     }
+    // Shiyana's campaign: a land's own final boss (Chane ends Solana), harder enemies in later lands, and masks.
+    $shiyana = ($input['shiyana'] ?? false) === true;
+    $campaignData = FaBRoguelikeCampaignData();
+    $boss = null;
+    if ($shiyana && $act === null && $round === count($content['rounds']) - 1) {
+        $boss = $campaignData['bosses'][$enemy] ?? null;
+        if ($boss !== null) $opponent = $boss;
+    }
+    $scale = $shiyana ? intval($input['scale'] ?? 0) : 0;
+    if ($scale < 0 || $scale > 3) throw new InvalidArgumentException('Invalid campaign scale.');
+    $masks = $shiyana ? ($input['masks'] ?? []) : [];
+    if (!is_array($masks) || !array_is_list($masks) || count($masks) > 8) throw new InvalidArgumentException('Invalid masks.');
+    foreach ($masks as $mask) {
+        if (!is_string($mask) || !isset($campaignData['masks'][$mask])) throw new InvalidArgumentException('Invalid mask.');
+    }
     if ($hero === null || $background === null || $opponent === null) {
         throw new InvalidArgumentException('Invalid encounter setup.');
     }
@@ -273,7 +313,7 @@ function FaBRoguelikeEncounter(array $input): array {
     }
     if ($input['health'] < 1 || $input['health'] > 99) throw new InvalidArgumentException('Invalid starting health.');
 
-    $regionalOpponent = $act !== null ? (FaBRoguelikeWorldData()['opponents'][$enemy] ?? null) : null;
+    $regionalOpponent = $boss ?? ($act !== null ? (FaBRoguelikeWorldData()['opponents'][$enemy] ?? null) : null);
     if ($regionalOpponent !== null) {
         $enemyGear = $regionalOpponent['gear'];
         $enemyCards = [];
@@ -295,7 +335,8 @@ function FaBRoguelikeEncounter(array $input): array {
             default => 'roguelike',
         },
         'opponentDeck' => FaBRoguelikeDeck($enemy, $enemyGear, $enemyCards),
-        'health' => [1 => $input['health'], 2 => $opponent['health']],
+        'health' => [1 => $input['health'], 2 => $opponent['health'] + $scale * intval($campaignData['scaling']['healthPerLand'] ?? 0)],
+        'masks' => array_values(array_unique($masks)),
         'deck' => FaBRoguelikeDeck($hero['hero'], $gear, $deck),
     ];
 }

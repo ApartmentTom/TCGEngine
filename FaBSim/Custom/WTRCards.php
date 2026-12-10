@@ -807,6 +807,7 @@ function FaBWTRHit(int $player, object $attack, int $amount): void {
     $weaponUID=intval(FaBObjectCounters($attack)['WEAPON_UID']??0);
     if($weaponUID>0)$state['weaponHits'][(string)$weaponUID]=intval($state['weaponHits'][(string)$weaponUID]??0)+1;
     FaBSetState($state);
+    if(!empty($state['roguelikeRun'])&&function_exists('FaBRoguelikeMasksHit'))FaBRoguelikeMasksHit($player,$attack);
     if(FaBCRUHitSuppressed($attack,true))return;
     if(!FaBCRUHitSuppressed($attack)){
     $base=FaBWTRBase($attack->CardID);

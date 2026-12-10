@@ -163,7 +163,7 @@ function FaBHVYResolveWagers(int $p,int $uid): void {
     if(!FaBSeatIsLive($p))return;$s=FaBGetState();$wagers=(array)FaBARCCard($uid,'hvyWagers',[]);FaBARCSetCard($uid,'hvyWagers',[]);if(FaBPENWagerResolution($p,$uid,$wagers))return;$olympia=false;
     foreach($wagers as $w){$victim=intval($w['victim']);$hit=isset($s['targetDamage'][(string)$victim])?intval($s['targetDamage'][(string)$victim]['damage'])>0:(!empty($s['attackHit'])&&$victim===intval($s['defender']));$winner=$hit?$p:$victim;
         if(!FaBSeatIsLive($winner))continue;foreach($w['tokens'] as $token){if($token==='ROS_DRINK'){DoDrawCard($winner,1);FaBROSQueue($winner,'drink_em_under_the_table_red',$uid,['rosTarget'=>$hit?$victim:$p]);}else FaBHVYToken($winner,$token,1,$p,$w['action'],true);}
-        if($hit&&!$olympia&&FaBHVYHero($p,'olympia')){$olympia=true;FaBHVYToken($p,'gold',1,$p,false);}}
+        if($hit&&!$olympia&&FaBHVYHero($p,'olympia')){$olympia=true;FaBHVYToken($p,'gold',1,$p,false);}if($hit&&!empty($s['roguelikeRun'])&&function_exists('FaBRoguelikeMasksWagerWon'))FaBRoguelikeMasksWagerWon($p);}
 }
 function FaBHVYAttackTargets(int $p,string $kind=''): string {
     $s=FaBGetState();$f=FaBFindUID(intval($s['attackUID']));if(!$f||$f['player']!==$p||($f['object']->Role??'')!=='ATTACK')return '';

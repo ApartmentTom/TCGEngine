@@ -5,6 +5,8 @@
     const worldContent = content.world;
     const events = window.createFaBRoguelikeEvents(content);
     const dialogue = content.dialogue;
+    const shiyanaData = content.shiyana;
+    for (const [id, boss] of Object.entries(shiyanaData?.bosses ?? {})) dialogue.combat[id] ??= boss.dialogue;
     const view = document.getElementById('fab-run-view');
     const status = document.getElementById('fab-run-status');
     const saveKey = 'FaBSim:roguelike:v1';
@@ -36,10 +38,27 @@
     function logEntries(before, after) {
         if (!after) return [];
         if (!before || before.id !== after.id) {
+            if (after.shiyana && !after.hero) return [`Began ${shiyanaData.title}.`];
             const hero = content.heroes[after.hero];
             return [`Began the run as ${hero?.name || after.hero} (${hero?.backgrounds?.[after.background]?.name || after.background}).`];
         }
         const out = [];
+        if (after.shiyana) {
+            const land = shiyanaData.lands[after.shiyana.land];
+            if (after.shiyana.land && after.hero !== before.hero || after.shiyana.land !== before.shiyana?.land) {
+                if (land && after.hero) out.push(`Shiyana took the face of ${content.heroes[after.hero]?.name ?? after.hero} in ${land.name}.`);
+            }
+            const [masksIn] = logDiff(before.shiyana?.masks, after.shiyana.masks);
+            for (const mask of masksIn) out.push(`Took the mask ${shiyanaData.masks[mask]?.name ?? mask}.`);
+            const spent = (before.shiyana?.influence ?? 0) - (after.shiyana.influence ?? 0);
+            const boughtNow = (after.shiyana.pending?.bought ?? []).slice((before.shiyana?.pending?.bought ?? []).length);
+            for (const id of boughtNow) {
+                const option = shiyanaData.ledger.find(entry => entry.id === id);
+                out.push(`Bought ${option?.name ?? id} for ${option?.cost ?? '?'} influence.`);
+            }
+            if (spent > 0 && !boughtNow.length) out.push(`Spent ${spent} influence.`);
+            if (out.length) return out;
+        }
         if (after.act && after.act !== before.act) out.push(`Travelled to ${worldContent?.regions?.[after.act]?.name || after.act}.`);
         if (!before.battle && after.battle) out.push(`Started a match against ${logEnemy(after.battle.opponent)}.`);
         if (before.battle && !after.battle) {
@@ -75,7 +94,7 @@
 #fab-run-log h2{margin:0 0 8px;font-size:15px}
 #fab-run-log h3{margin:10px 0 4px;font-size:12px;color:#b9ad97}
 #fab-run-log ol{margin:0;padding-left:18px}#fab-run-log li{margin:2px 0}
-@media(max-width:1100px){#fab-run-log{position:static;width:auto;max-height:none;margin:16px}}`;
+@media(max-width:1560px){#fab-run-log{position:static;width:min(860px,calc(100% - 32px));max-height:none;margin:16px auto}}`;
     document.head?.append(logStyle);
     function renderLog() {
         logPanel.hidden = !run;
@@ -147,6 +166,11 @@
             throw new Error('This run changed in another tab.');
         }
         try {
+            const sameLand = run && next && run.id === next.id && run.shiyana?.land === next.shiyana?.land
+                && !run.shiyana?.pending && !next.shiyana?.pending && run.hero === next.hero;
+            if (sameLand && !run.battle && !next.battle && (next.deck?.length ?? 0) < (run.deck?.length ?? 0)) {
+                next = {...next, removedCount: (run.removedCount ?? 0) + run.deck.length - next.deck.length};
+            }
             const texts = logEntries(run, next);
             if (texts.length) next = {...next, log: [...((run && run.id === next.id && run.log) || next.log || []),
                 ...texts.map(text => ({round: next.round ?? 0, act: next.act || null, text}))]};
@@ -259,10 +283,11 @@
     }
 
     async function startEncounter(opponent) {
-        const {hero, background, round, health, deck, gear, powers, act, campaign, washedScent} = run;
+        const {hero, background, round, health, deck, gear, powers, act, campaign: region, washedScent} = run;
         const earlierSave = saved;
         status.textContent = 'Preparing your match…';
-        const battle = await request('start', {hero, background, round, health, deck, gear, powers, opponent, act, campaign, washedScent});
+        const shiyanaFields = run.shiyana ? {shiyana: true, scale: run.shiyana.scale ?? 0, masks: run.shiyana.masks ?? []} : {};
+        const battle = await request('start', {hero, background, round, health, deck, gear, powers, opponent, act, campaign: region, washedScent, ...shiyanaFields});
         if (earlierSave !== saved) throw new Error('This run changed in another tab.');
         saveRun({...run, encounterPreview: null, battle: {...battle, opponent}});
         location.assign(battleURL(battle));
@@ -292,6 +317,13 @@
             next.routeHistory = {...run.routeHistory, [run.round]: opponent};
         }
         if (won && detour) next.regionalHunts = {...run.regionalHunts, [run.round]: opponent};
+        if (won && cave) next.cavesWon = (run.cavesWon ?? 0) + 1;
+        if (won && finalRound && run.shiyana && !run.archiveFight) {
+            next.result = '';
+            const completion = landCompletion(next);
+            const earned = Object.values(completion.earned).reduce((sum, value) => sum + value, 0);
+            next.shiyana = {...run.shiyana, influence: (run.shiyana.influence ?? 0) + earned, pending: completion};
+        }
         if (reachedWorld) {
             next.world = run.act
                 ? {location: run.act, completed: [...run.world.completed, run.act]}
@@ -316,13 +348,35 @@
     }
 
     function activeRounds() {
-        return activeAct()?.rounds ?? content.rounds;
+        return campaignRounds(activeAct()?.rounds ?? content.rounds);
+    }
+
+    // Shiyana's campaign: enemies grow tougher in each later land, and a land may have its own final boss.
+    function campaignBonus() {
+        return (run?.shiyana?.scale ?? 0) * (shiyanaData?.scaling?.healthPerLand ?? 0);
+    }
+
+    function scaled(encounter) {
+        return encounter && campaignBonus() ? {...encounter, health: encounter.health + campaignBonus()} : encounter;
+    }
+
+    function campaignRounds(rounds) {
+        const shiyana = run?.shiyana;
+        if (!shiyana?.land) return rounds;
+        const land = shiyanaData.lands[shiyana.land];
+        return rounds.map((row, index) => {
+            if (!run.act && land?.finalBoss && index === rounds.length - 1) {
+                const boss = shiyanaData.bosses[land.finalBoss];
+                return {[land.finalBoss]: scaled({name: boss.name, health: boss.health, route: boss.route})};
+            }
+            return Object.fromEntries(Object.entries(row).map(([id, entry]) => [id, scaled(entry)]));
+        });
     }
 
     function encounterInfo(id) {
-        return run.act ? activeRounds()[run.round][id] ?? activeAct()?.detours?.[run.round]?.[id] ?? activeAct()?.retiredBosses?.[id]
-            : id === content.cave.id ? content.cave.enemy
-            : content.archive[id] || content.rounds[run.round][id];
+        return run.act ? activeRounds()[run.round][id] ?? scaled(activeAct()?.detours?.[run.round]?.[id]) ?? scaled(activeAct()?.retiredBosses?.[id])
+            : id === content.cave.id ? scaled(content.cave.enemy)
+            : content.archive[id] || activeRounds()[run.round][id];
     }
 
     function setupHeading(text, parent = view, tag = 'h3') {
@@ -341,6 +395,11 @@
         const parent = cardChoices();
         for (const [id, hero] of Object.entries(content.heroes)) {
             cardButton(hero.name, hero.hero, () => showBackground(id), parent);
+        }
+        if (worldContent && shiyanaData) {
+            setupHeading(shiyanaData.title);
+            paragraph('Play as Shiyana, Solana\u2019s Gemini, taking the face of a local hero in each land.');
+            button('Begin Shiyana\u2019s campaign', startCampaign, choices());
         }
         if (focus) heading.focus();
     }
@@ -761,7 +820,7 @@
         const addGear = (parent, entry) => {
             const {card, position, slot} = entry;
             const verb = entry.equipped ? 'Unequip' : 'Equip';
-            const action = run.battle ? null : () => {
+            const action = run.battle || (!entry.equipped && !canUseGear(run.hero, card)) ? null : () => {
                 let gear;
                 if (entry.equipped) {
                     gear = [...run.gear];
@@ -773,7 +832,8 @@
                 replacement.disabled = false;
                 replacement.focus();
             };
-            inventoryItem(parent, card, content.cardNames[card] || card, action ? `${verb} · ${slot}` : slot, action, true)
+            const lockedText = !entry.equipped && !run.battle && !canUseGear(run.hero, card) ? `${slot} · Can\u2019t be used by this face` : slot;
+            inventoryItem(parent, card, content.cardNames[card] || card, action ? `${verb} · ${slot}` : lockedText, action, true)
                 .dataset.inventoryPosition = position;
         };
         const slots = document.createElement('div');
@@ -1120,7 +1180,7 @@
         for (const nodes of rows) {
             for (const {id, round, kind, x, y, visited, active} of nodes) {
                 const isEvent = kind === 'event';
-                const opponent = isEvent ? events.regionalEvents[id] : kind === 'hunt' ? act.detours[round][id] : rounds[round][id];
+                const opponent = isEvent ? events.regionalEvents[id] : kind === 'hunt' ? scaled(act.detours[round][id]) : rounds[round][id];
                 const detail = isEvent ? 'Optional travel event'
                     : `${opponent.name} · ${opponent.health} life${opponent.gold ? ` · ${opponent.gold} gold on victory` : ''}`;
                 const marker = active
@@ -1192,7 +1252,7 @@
         const id = run.encounterPreview;
         const opponent = encounterInfo(id);
         setupHeading(opponent.name).id = 'fab-encounter-heading';
-        if (run.act) {
+        if (run.act || run.shiyana) {
             paragraph(`${opponent.health} life${opponent.gold ? ` · ${opponent.gold} gold on victory` : ''}`);
             if (opponent.threat) paragraph(opponent.threat);
             if (activeAct()?.detours?.[run.round]?.[id]) {
@@ -1209,11 +1269,201 @@
         }, actions);
     }
 
+
+    // ---- Shiyana's campaign ----------------------------------------------------------------------
+    function canUseGear(hero, card) {
+        const gear = content.gearTypes?.[card];
+        const heroTypes = content.heroTypes?.[hero];
+        if (!gear || !heroTypes || !gear.length || gear.includes('Generic')) return true;
+        return gear.every(type => heroTypes.includes(type));
+    }
+
+    function landFaces(landId) {
+        return (shiyanaData.lands[landId]?.faces ?? []).filter(face => content.heroes[face]);
+    }
+
+    function landPlayable(landId) {
+        const land = shiyanaData.lands[landId];
+        if (!land?.available || !landFaces(landId).length) return false;
+        return !land.act || Boolean(worldContent?.regions?.[land.act]?.act);
+    }
+
+    function landCompletion(next) {
+        const weights = shiyanaData.influence;
+        const earned = {
+            hunts: Object.keys(next.regionalHunts ?? {}).length * weights.hunt,
+            caves: (next.cavesWon ?? 0) * weights.cave,
+            majestic: next.deck.filter(card => content.majestic?.[card]).length * weights.majestic,
+            removed: (next.removedCount ?? 0) * weights.removed,
+            life: Math.floor(Math.max(0, next.health) / weights.lifePer)
+        };
+        const offer = Object.entries(shiyanaData.masks)
+            .filter(([id, mask]) => mask.face === next.hero && !(next.shiyana.masks ?? []).includes(id)).map(([id]) => id);
+        const stage = next.shiyana.stage + 1;
+        const moreLands = shiyanaData.stages.slice(stage).some(entry => entry.lands.some(landPlayable));
+        return {step: offer.length && moreLands ? 'mask' : 'land', earned, offer, completedLand: next.shiyana.land, stage};
+    }
+
+    function startCampaign() {
+        const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+        update({id, deck: [], gear: [], inventory: [], powers: [], travel: [], gold: 3, rerolls: 2, health: 20, round: 0,
+            result: '', majesticChance: 1, healPrice: 1, removePrice: 1,
+            shiyana: {stage: 0, land: null, masks: [], influence: 0, scale: 0, history: [], pending: {step: 'land', stage: 0}}});
+    }
+
+    function campaignPending(changes) {
+        update({...run, shiyana: {...run.shiyana, pending: {...run.shiyana.pending, ...changes}}});
+    }
+
+    function showShiyana() {
+        const shiyana = run.shiyana;
+        const pending = shiyana.pending;
+        const header = document.createElement('div');
+        header.className = 'fab-run-header';
+        if (run.deck?.length) showRunStats(header);
+        showAbandonButton(header);
+        view.append(header);
+        if (pending.step === 'mask') return showMaskChoice(pending);
+        if (pending.step === 'land') return showLandChoice(pending);
+        if (pending.step === 'ledger') return showLedger(pending);
+        if (pending.step === 'face') return showFaceChoice(pending);
+        if (pending.step === 'background') return showFaceBackground(pending);
+    }
+
+    function showMaskChoice(pending) {
+        const land = shiyanaData.lands[pending.completedLand];
+        setupHeading(`${land.name} complete`, view, 'h2').id = 'fab-shiyana-heading';
+        if (land.complete) narrate(land.complete);
+        const total = Object.values(pending.earned).reduce((sum, value) => sum + value, 0);
+        const labels = {hunts: 'Hunts won', caves: 'Caves cleared', majestic: 'Majestic cards', removed: 'Cards removed', life: 'Life remaining'};
+        paragraph(`Influence earned: ${total} (${Object.entries(pending.earned).filter(([, value]) => value)
+            .map(([key, value]) => `${labels[key]} ${value}`).join(', ') || 'none'}).`);
+        setupHeading(`Keep the mask of ${content.heroes[run.hero]?.name ?? run.hero}`);
+        const parent = choices();
+        for (const id of pending.offer) {
+            const mask = shiyanaData.masks[id];
+            button(mask.name, () => {
+                update({...run, shiyana: {...run.shiyana, masks: [...run.shiyana.masks, id], pending: {...pending, step: 'land'}}});
+            }, parent, mask.text + (mask.implemented ? '' : ' (not active yet)'), `/TCGEngine/FaBSim/WebpImages/${content.heroes[run.hero].hero}.webp`);
+        }
+    }
+
+    function showLandChoice(pending) {
+        let stage = pending.stage;
+        while (stage < shiyanaData.stages.length && !shiyanaData.stages[stage].lands.some(landPlayable)) stage++;
+        if (stage >= shiyanaData.stages.length) {
+            setupHeading('Campaign complete', view, 'h2');
+            if (pending.completedLand) narrate(shiyanaData.lands[pending.completedLand]?.complete);
+            narrate(shiyanaData.finale);
+            button('Finish', () => update({...run, result: 'won', shiyana: {...run.shiyana, pending: null}}), actionRow());
+            return;
+        }
+        const info = shiyanaData.stages[stage];
+        setupHeading(info.name, view, 'h2').id = 'fab-shiyana-heading';
+        if (stage === 0 && !run.shiyana.history.length) narrate(shiyanaData.intro);
+        const parent = choices();
+        for (const landId of info.lands) {
+            const land = shiyanaData.lands[landId];
+            const playable = landPlayable(landId);
+            const choice = button(land.name, () => {
+                if (!playable) return;
+                const next = (run.shiyana.influence ?? 0) > 0 && run.shiyana.history.length ? 'ledger' : 'face';
+                campaignPending({step: next, stage, land: landId, bought: []});
+            }, parent, playable ? land.moment : `${land.moment} · Not yet written`);
+            if (!playable) choice.disabled = true;
+        }
+    }
+
+    function showLedger(pending) {
+        setupHeading('The Gemini’s ledger', view, 'h2').id = 'fab-shiyana-heading';
+        paragraph(`Influence to spend: ${run.shiyana.influence}. Unspent influence carries on to the next land.`);
+        const parent = choices();
+        for (const option of shiyanaData.ledger) {
+            const affordable = run.shiyana.influence >= option.cost;
+            const choice = button(`${option.name} · ${option.cost}`, () => {
+                if (!affordable) return;
+                update({...run, shiyana: {...run.shiyana, influence: run.shiyana.influence - option.cost,
+                    pending: {...pending, bought: [...pending.bought, option.id]}}});
+            }, parent, option.text);
+            if (!affordable) choice.disabled = true;
+        }
+        if (pending.bought.length) {
+            paragraph(`Bought: ${pending.bought.map(id => shiyanaData.ledger.find(option => option.id === id)?.name).join(', ')}.`);
+        }
+        button('Continue', () => campaignPending({step: 'face'}), actionRow());
+    }
+
+    function showFaceChoice(pending) {
+        const land = shiyanaData.lands[pending.land];
+        setupHeading(`${land.name} · Choose a face`, view, 'h2').id = 'fab-shiyana-heading';
+        if (land.intro) narrate(land.intro);
+        const parent = cardChoices();
+        for (const face of landFaces(pending.land)) {
+            cardButton(content.heroes[face].name, content.heroes[face].hero, () => campaignPending({step: 'background', face}), parent);
+        }
+    }
+
+    function showFaceBackground(pending) {
+        const hero = content.heroes[pending.face];
+        setupHeading(`${hero.name} · Choose a background`, view, 'h2').id = 'fab-shiyana-heading';
+        const parent = choices();
+        for (const [id, background] of Object.entries(hero.backgrounds)) {
+            const art = pending.face === 'arakni' ? background.gear[1] : background.gear[0];
+            button(background.name, () => startLand(pending, id), parent, formatCardList(background.cards),
+                `/TCGEngine/FaBSim/WebpImages/${art}.webp`);
+        }
+        button('Back', () => campaignPending({step: 'face'}), actionRow());
+    }
+
+    function startLand(pending, backgroundId) {
+        const land = shiyanaData.lands[pending.land];
+        const starter = content.heroes[pending.face];
+        const selected = starter.backgrounds[backgroundId];
+        const bought = pending.bought ?? [];
+        const firstLand = !run.shiyana.history.length;
+        let gear = [...selected.gear, 'ironrot_plate'];
+        for (const card of run.gear ?? []) if (canUseGear(pending.face, card)) gear = events.equipGear(gear, card, false);
+        const inventory = [...(run.inventory ?? [])];
+        for (const card of [...selected.gear, 'ironrot_plate']) {
+            const owned = inventory.filter(item => item === card).length, needed = gear.filter(item => item === card).length;
+            for (let i = owned; i < needed; i++) inventory.push(card);
+        }
+        const actRegion = land.act ? worldContent.regions[land.act] : null;
+        const next = {...run, hero: pending.face, background: backgroundId, round: 0, result: '', finalOpponent: null,
+            health: starter.startHealth + 5 * bought.filter(id => id === 'vigor').length,
+            gold: run.gold + 3 * bought.filter(id => id === 'purse').length,
+            deck: [...starter.core, ...selected.cards], gear, inventory,
+            majesticChance: 1 + 10 * bought.filter(id => id === 'fortune').length,
+            healPrice: 1, removePrice: 1, cavesWon: 0, removedCount: 0, archiveFight: null, market: null, rewardFrame: null,
+            battle: null, encounterPreview: null, routeHistory: {}, regionalHistory: {}, regionalHunts: {},
+            openingTravelDone: false, scouted: false, washedScent: false, world: null,
+            act: land.act ?? null, campaign: land.act ?? pending.land, actArrival: Boolean(actRegion?.act?.intro),
+            shiyana: {...run.shiyana, stage: pending.stage, land: pending.land, scale: run.shiyana.history.length,
+                history: [...run.shiyana.history, {land: pending.land, face: pending.face}], pending: null}};
+        const rounds = campaignRoundsFor(next, actRegion?.act?.rounds ?? content.rounds);
+        next.route = land.act ? rounds.map(Object.keys) : rounds.map(entries => events.pick(Object.keys(entries), 2));
+        const travel = [];
+        if (firstLand) travel.push(events.openingOffer(next));
+        for (const id of bought) {
+            if (id === 'power') travel.push(events.offer(next, {slots: ['Power', 'Power', 'Power']}));
+            if (id === 'majestic') travel.push(events.offer(next, {slots: ['Class', 'Talent', 'Generic'], rarity: 'Majestic', reroll: false}));
+        }
+        next.travel = travel;
+        update(next);
+    }
+
+    function campaignRoundsFor(next, rounds) {
+        const previous = run;
+        run = next;
+        try { return campaignRounds(rounds); } finally { run = previous; }
+    }
+
     function render() {
         window.HideCardDetail?.(true);
         view.replaceChildren();
         renderLog();
         if (!run) return showSetup();
+        if (run.shiyana?.pending) return showShiyana();
         const {battle, rewardFrame, market, travel, encounterPreview} = run;
         const paused = contentPackPaused();
         const result = run.result || (!worldContent && run.world && !paused ? 'won' : '');
@@ -1236,6 +1486,7 @@
         view.append(header);
         if (result) {
             if (result === 'won') narrate(dialogue.combat[run.finalOpponent]?.victory);
+            if (result === 'won' && run.shiyana) narrate(shiyanaData.finale);
             paragraph(result === 'won' ? 'Run complete. You won the final encounter.' : 'Run ended in defeat.');
             if (result === 'won' && !worldContent && run.finalOpponent === 'rogue008' && !run.archiveFight) {
                 narrate(dialogue.tavern.ending);

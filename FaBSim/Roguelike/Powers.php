@@ -163,6 +163,7 @@ function FaBRoguelikeAttackPower(int $player, object $attack): int {
         $life = intval(GetHealth($player));
         $points += $life === 1 ? 2 : ($life >= 2 && $life <= 5 ? 1 : 0);
     }
+    $points += FaBRoguelikeMasksPower($player, $attack);
     return $points;
 }
 
@@ -208,5 +209,51 @@ function FaBRoguelikePowersAttack(int $player, object $attack, int $defender): v
     }
     if (FaBWTRIsAttackAction($attack) && FaBRoguelikePowerCount($player, 'rogue710')) {
         FaBWTRTag($attack, intval(CardCost($attack->CardID)) < 2 ? 'GO_AGAIN' : 'DOMINATE');
+    }
+    FaBRoguelikeMasksAttack($player, $attack);
+}
+
+// Shiyana's masks: effects carried from faces she wore in earlier lands. Only the human seat wears masks.
+function FaBRoguelikeHasMask(int $player, string $id): bool {
+    return $player === 1 && in_array($id, (array)(FaBGetState()['roguelikeMasks'] ?? []), true);
+}
+
+function FaBRoguelikeIsWeaponAttack(object $attack): bool {
+    return FaBWTRIsWeapon($attack) || intval(FaBObjectCounters($attack)['WEAPON_UID'] ?? 0) > 0;
+}
+
+function FaBRoguelikeMasksAttack(int $player, object $attack): void {
+    // Second Strike (Dorinthea): your first weapon attack each match gets go again.
+    if (FaBRoguelikeHasMask($player, 'second_strike') && FaBRoguelikeIsWeaponAttack($attack)) {
+        $state = FaBGetState();
+        if (empty($state['roguelikeMaskSecondStrike'])) {
+            $state['roguelikeMaskSecondStrike'] = true;
+            FaBSetState($state);
+            FaBWTRTag($attack, 'GO_AGAIN');
+        }
+    }
+}
+
+function FaBRoguelikeMasksHit(int $player, object $attack): void {
+    // Ironsong Echo (Dorinthea): the first time your weapon attack hits each turn, your next attack this turn gets +1 power.
+    if (FaBRoguelikeHasMask($player, 'ironsong_echo') && FaBRoguelikeIsWeaponAttack($attack)
+        && !FaBARCEffect($player, 'ROGUE_MASK_IRONSONG')) {
+        FaBWTRAddEffect($player, 'ROGUE_MASK_IRONSONG', 1);
+        FaBWTRAddEffect($player, 'NEXT_ATTACK', 1);
+    }
+}
+
+function FaBRoguelikeMasksPower(int $player, object $attack): int {
+    $points = 0;
+    // Champion's Purse (Olympia): your attacks get +1 power while you control 2 or more Gold tokens.
+    if (FaBRoguelikeHasMask($player, 'champions_purse') && count(array_filter(explode('&', FaBHVYGold($player)))) >= 2) ++$points;
+    return $points;
+}
+
+function FaBRoguelikeMasksWagerWon(int $player): void {
+    // Prized Fighter (Olympia): the first time each turn your attack wins a wager, create a Gold token.
+    if (FaBRoguelikeHasMask($player, 'prized_fighter') && !FaBARCEffect($player, 'ROGUE_MASK_PRIZED')) {
+        FaBWTRAddEffect($player, 'ROGUE_MASK_PRIZED', 1);
+        FaBHVYToken($player, 'gold', 1, $player, false);
     }
 }

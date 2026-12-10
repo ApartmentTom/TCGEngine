@@ -1,0 +1,700 @@
+{
+ "title": "Shiyana's campaign",
+ "intro": "Solana's walls still stand, but the Demonastery has opened its Dimenxxional Gateway and a Shadow horde is pouring over the Golden Fields. Shiyana, Solana's Gemini, slips out among the defenders. She will wear whatever face the land needs.",
+ "finale": "Shiyana lets the last borrowed face fall away. Across Rathe, the faces she wore will be remembered as heroes; few will ever know there was only one Gemini behind them.",
+ "stages": [
+  {
+   "name": "The siege of Solana",
+   "lands": [
+    "solana_frontier",
+    "demonastery"
+   ]
+  },
+  {
+   "name": "Seeking aid",
+   "lands": [
+    "volcor",
+    "misteria"
+   ]
+  },
+  {
+   "name": "Above or below",
+   "lands": [
+    "metrix",
+    "pits"
+   ]
+  },
+  {
+   "name": "The last land",
+   "lands": [
+    "savage_lands",
+    "aria"
+   ]
+  }
+ ],
+ "lands": {
+  "solana_frontier": {
+   "name": "Solana",
+   "moment": "The War of the Monarchs: the Shadow siege",
+   "available": true,
+   "act": null,
+   "faces": [
+    "dorinthea",
+    "boltyn",
+    "prism",
+    "hala",
+    "brevant"
+   ],
+   "intro": "Shadow creeps across the frontier villages. Shiyana takes the face of one of Solana's defenders and rides out to meet it.",
+   "complete": "The herald of Shadow falls, but the siege is far from broken. Like Shiyana before her mission, Solana needs allies, and the nearest power that could answer is Volcor.",
+   "finalBoss": "chane"
+  },
+  "demonastery": {
+   "name": "The Demonastery",
+   "moment": "The War of the Monarchs: inside the Demonastery",
+   "available": false,
+   "faces": [
+    "viserai",
+    "vynnset",
+    "levia",
+    "chane"
+   ]
+  },
+  "volcor": {
+   "name": "Volcor",
+   "moment": "The Emperor's assassination and civil war",
+   "available": false,
+   "faces": [
+    "fai",
+    "fang",
+    "kassai",
+    "cindra",
+    "dromai",
+    "kano"
+   ]
+  },
+  "misteria": {
+   "name": "Misteria",
+   "moment": "Part the Mistveil: the veil thins",
+   "available": false,
+   "faces": [
+    "enigma",
+    "zen",
+    "nuu",
+    "katsu",
+    "benji"
+   ]
+  },
+  "metrix": {
+   "name": "Metrix",
+   "moment": "Bright Lights: the fall of Teklovossen",
+   "available": false,
+   "faces": [
+    "dash",
+    "maxx",
+    "data_doll",
+    "teklovossen"
+   ]
+  },
+  "pits": {
+   "name": "The Pits",
+   "moment": "Outsiders: the underworld beneath Metrix",
+   "available": false,
+   "faces": [
+    "arakni",
+    "uzuri",
+    "azalea",
+    "riptide",
+    "kavdaen"
+   ]
+  },
+  "savage_lands": {
+   "name": "Savage Lands",
+   "moment": "Heavy Hitters: the Gougemoor hunt",
+   "available": true,
+   "act": "savage_lands",
+   "faces": [
+    "kayo",
+    "olympia",
+    "betsy",
+    "victor_goldmane"
+   ],
+   "intro": "At the jungle's edge, Gougemoor's elite are gathering for a hunt. Shiyana takes the face of one of the arena's champions and joins them.",
+   "complete": "The hunt is over and the jungle quiet again."
+  },
+  "aria": {
+   "name": "Aria",
+   "moment": "Rosetta and the omens in the sky",
+   "available": false,
+   "faces": [
+    "aurora",
+    "oscilio",
+    "verdance",
+    "florian",
+    "lexi",
+    "briar",
+    "oldhim",
+    "iyslander",
+    "bravo"
+   ]
+  }
+ },
+ "masks": {
+  "ironsong_echo": {
+   "face": "dorinthea",
+   "name": "Ironsong Echo",
+   "text": "The first time your weapon attack hits each turn, your next attack this turn gets +1 power.",
+   "implemented": true
+  },
+  "second_strike": {
+   "face": "dorinthea",
+   "name": "Second Strike",
+   "text": "Your first weapon attack each match gets go again.",
+   "implemented": true
+  },
+  "lions_charge": {
+   "face": "boltyn",
+   "name": "Lion's Charge",
+   "text": "Your first attack each turn gets +1 power while it is defended by an attack action card.",
+   "implemented": false
+  },
+  "hand_of_sol": {
+   "face": "boltyn",
+   "name": "Hand of Sol",
+   "text": "Start each match with a Courage token.",
+   "implemented": false
+  },
+  "heralds_ward": {
+   "face": "prism",
+   "name": "Herald's Ward",
+   "text": "Start each match with a Spectral Shield token.",
+   "implemented": false
+  },
+  "radiant_veil": {
+   "face": "prism",
+   "name": "Radiant Veil",
+   "text": "The first time each turn you would be dealt 3 or more damage, prevent 1 of it.",
+   "implemented": false
+  },
+  "runic_reservoir": {
+   "face": "viserai",
+   "name": "Runic Reservoir",
+   "text": "Start each match with 2 Runechant tokens.",
+   "implemented": false
+  },
+  "sutcliffes_design": {
+   "face": "viserai",
+   "name": "Sutcliffe's Design",
+   "text": "At the end of your turn, if you played 2 or more non-attack action cards this turn, create a Runechant token.",
+   "implemented": false
+  },
+  "blood_offering": {
+   "face": "vynnset",
+   "name": "Blood Offering",
+   "text": "At the start of your turn, you may lose 1 life. If you do, create a Runechant token.",
+   "implemented": false
+  },
+  "sinners_reward": {
+   "face": "vynnset",
+   "name": "Sinner's Reward",
+   "text": "The first time each turn a card is banished from your hand, gain 1 resource.",
+   "implemented": false
+  },
+  "redeemed_hunger": {
+   "face": "levia",
+   "name": "Redeemed Hunger",
+   "text": "Your attacks with 6 or more power get +1 power.",
+   "implemented": false
+  },
+  "blasmophets_weight": {
+   "face": "levia",
+   "name": "Blasmophet's Weight",
+   "text": "Your attacks with 6 or more power get dominate.",
+   "implemented": false
+  },
+  "disciple_of_pain": {
+   "face": "chane",
+   "name": "Disciple of Pain",
+   "text": "At the start of your turn, you may lose 1 life. If you do, draw a card.",
+   "implemented": false
+  },
+  "embras_bargain": {
+   "face": "chane",
+   "name": "Embra's Bargain",
+   "text": "Your non-attack action cards cost 1 less. Whenever you play one, lose 1 life.",
+   "implemented": false
+  },
+  "phoenix_ember": {
+   "face": "fai",
+   "name": "Phoenix Ember",
+   "text": "The first time you pitch a red card each turn, gain 1 resource.",
+   "implemented": false
+  },
+  "rekindled": {
+   "face": "fai",
+   "name": "Rekindled",
+   "text": "At the start of each match, put a random red card from your deck into your hand.",
+   "implemented": false
+  },
+  "fealty": {
+   "face": "fang",
+   "name": "Fealty",
+   "text": "Your attacks against a marked hero get +1 power.",
+   "implemented": false
+  },
+  "dragons_due": {
+   "face": "fang",
+   "name": "Dragon's Due",
+   "text": "Whenever you hit a marked hero, create a Quicken token.",
+   "implemented": false
+  },
+  "red_desert_edge": {
+   "face": "kassai",
+   "name": "Red Desert Edge",
+   "text": "If you've drawn a card during your turn, your weapon attacks cost 1 less.",
+   "implemented": false
+  },
+  "sellswords_pay": {
+   "face": "kassai",
+   "name": "Sellsword's Pay",
+   "text": "The first time your weapon hits each turn, create a Copper token.",
+   "implemented": false
+  },
+  "dracai_blood": {
+   "face": "cindra",
+   "name": "Dracai Blood",
+   "text": "Your first attack each turn costs 1 less if you've hit a marked hero this match.",
+   "implemented": false
+  },
+  "vow_of_vigilance": {
+   "face": "cindra",
+   "name": "Vow of Vigilance",
+   "text": "At the start of each match, the opposing hero becomes marked.",
+   "implemented": false
+  },
+  "ash_pyre": {
+   "face": "dromai",
+   "name": "Ash Pyre",
+   "text": "The first time you pitch a red card each turn, your next attack this turn gets +1 power.",
+   "implemented": false
+  },
+  "embers_remain": {
+   "face": "dromai",
+   "name": "Embers Remain",
+   "text": "At the end of your turn, if you pitched 2 or more red cards this turn, gain 1 life.",
+   "implemented": false
+  },
+  "lordlings_flame": {
+   "face": "kano",
+   "name": "Lordling's Flame",
+   "text": "The first time you play a non-attack action card each turn, deal 1 arcane damage to the opposing hero.",
+   "implemented": false
+  },
+  "courts_patience": {
+   "face": "kano",
+   "name": "Court's Patience",
+   "text": "Your first non-attack action card each turn costs 1 less.",
+   "implemented": false
+  },
+  "ledger_of_ancestry": {
+   "face": "enigma",
+   "name": "Ledger of Ancestry",
+   "text": "Once per turn, pay 3: create a Spectral Shield token.",
+   "implemented": false
+  },
+  "passing_spirits": {
+   "face": "enigma",
+   "name": "Passing Spirits",
+   "text": "The first time each turn an aura you control is destroyed, draw a card.",
+   "implemented": false
+  },
+  "tigers_stance": {
+   "face": "zen",
+   "name": "Tiger's Stance",
+   "text": "Once per turn, pay 3: create a Crouching Tiger in your hand.",
+   "implemented": false
+  },
+  "flowing_strikes": {
+   "face": "zen",
+   "name": "Flowing Strikes",
+   "text": "After you play a 0-cost attack, your next attack this turn costs 1 less.",
+   "implemented": false
+  },
+  "alluring_strike": {
+   "face": "nuu",
+   "name": "Alluring Strike",
+   "text": "Your first attack each turn can't be defended by blue cards.",
+   "implemented": false
+  },
+  "sustained_patron": {
+   "face": "nuu",
+   "name": "Sustained Patron",
+   "text": "Whenever a card is banished from the opponent's deck, gain 1 life.",
+   "implemented": false
+  },
+  "calm_before_the_storm": {
+   "face": "katsu",
+   "name": "Calm Before the Storm",
+   "text": "The first time an attack action card hits each turn, you may discard a card with cost 0. If you do, draw a card.",
+   "implemented": false
+  },
+  "mugenshi_discipline": {
+   "face": "katsu",
+   "name": "Mugenshi Discipline",
+   "text": "Your attack action cards with cost 0 get +1 power if you've hit this turn.",
+   "implemented": false
+  },
+  "piercing_wind": {
+   "face": "benji",
+   "name": "Piercing Wind",
+   "text": "Your first attack each turn with 2 or less power can't be defended by cards from hand.",
+   "implemented": false
+  },
+  "light_feet": {
+   "face": "benji",
+   "name": "Light Feet",
+   "text": "Your attacks with 2 or less base power get +1 power.",
+   "implemented": false
+  },
+  "head_start": {
+   "face": "dash",
+   "name": "Head Start",
+   "text": "Start each match with an extra card in hand.",
+   "implemented": false
+  },
+  "overclock": {
+   "face": "dash",
+   "name": "Overclock",
+   "text": "The first time you play a card with cost 3 or more each turn, gain 1 resource.",
+   "implemented": false
+  },
+  "nitro_boost": {
+   "face": "maxx",
+   "name": "Nitro Boost",
+   "text": "Whenever you banish the top card of your deck, your next attack this turn gets +1 power.",
+   "implemented": false
+  },
+  "hype": {
+   "face": "maxx",
+   "name": "Hype",
+   "text": "Start each match with a Quicken token.",
+   "implemented": false
+  },
+  "spare_circuits": {
+   "face": "data_doll",
+   "name": "Spare Circuits",
+   "text": "Start each match with 2 random tokens from Quicken, Might, Vigor and Gold.",
+   "implemented": false
+  },
+  "duplicator": {
+   "face": "data_doll",
+   "name": "Duplicator",
+   "text": "The first time you create a token each turn, create an extra copy of it.",
+   "implemented": false
+  },
+  "esteemed_magnate": {
+   "face": "teklovossen",
+   "name": "Esteemed Magnate",
+   "text": "Once per turn, pay 3: draw a card.",
+   "implemented": false
+  },
+  "evo_recall": {
+   "face": "teklovossen",
+   "name": "Evo Recall",
+   "text": "The first time each turn you play a card from your banished zone, draw a card.",
+   "implemented": false
+  },
+  "unseen_blade": {
+   "face": "arakni",
+   "name": "Unseen Blade",
+   "text": "Your first attack each match can't be defended by equipment.",
+   "implemented": false
+  },
+  "contract_scout": {
+   "face": "arakni",
+   "name": "Contract Scout",
+   "text": "The first time you hit the opposing hero each turn, look at the top card of their deck. You may put it on the bottom.",
+   "implemented": false
+  },
+  "bosss_read": {
+   "face": "uzuri",
+   "name": "Boss's Read",
+   "text": "The first attack against you each turn has -1 power.",
+   "implemented": false
+  },
+  "hush_money": {
+   "face": "uzuri",
+   "name": "Hush Money",
+   "text": "Start each match with a Gold token.",
+   "implemented": false
+  },
+  "mercenarys_aim": {
+   "face": "azalea",
+   "name": "Mercenary's Aim",
+   "text": "Cards you play from arsenal get +1 power.",
+   "implemented": false
+  },
+  "loaded_quiver": {
+   "face": "azalea",
+   "name": "Loaded Quiver",
+   "text": "Start each match with a random card from your deck in your arsenal.",
+   "implemented": false
+  },
+  "set_the_trap": {
+   "face": "riptide",
+   "name": "Set the Trap",
+   "text": "Whenever you play a card from hand, if your arsenal is empty, you may put a card from hand face-down into it.",
+   "implemented": false
+  },
+  "snare": {
+   "face": "riptide",
+   "name": "Snare",
+   "text": "Whenever you defend with a card from arsenal, deal 1 damage to the attacking hero.",
+   "implemented": false
+  },
+  "balancing_act": {
+   "face": "kavdaen",
+   "name": "Balancing Act",
+   "text": "At the start of your turn, if you have less life than the opponent, gain 1 life.",
+   "implemented": false
+  },
+  "coin_of_the_realm": {
+   "face": "kavdaen",
+   "name": "Coin of the Realm",
+   "text": "Whenever you create a Copper, Silver or Gold token, gain 1 life.",
+   "implemented": false
+  },
+  "runts_fury": {
+   "face": "kayo",
+   "name": "Runt's Fury",
+   "text": "The first time you discard a card with 6 or more power each turn, create a Might token.",
+   "implemented": false
+  },
+  "born_fighting": {
+   "face": "kayo",
+   "name": "Born Fighting",
+   "text": "Start each match with a Might token.",
+   "implemented": false
+  },
+  "prized_fighter": {
+   "face": "olympia",
+   "name": "Prized Fighter",
+   "text": "The first time each turn your attack wins a wager, create a Gold token.",
+   "implemented": true
+  },
+  "champions_purse": {
+   "face": "olympia",
+   "name": "Champion's Purse",
+   "text": "Your attacks get +1 power while you control 2 or more Gold tokens.",
+   "implemented": true
+  },
+  "wrecking_ball": {
+   "face": "betsy",
+   "name": "Wrecking Ball",
+   "text": "Your attacks with cost 3 or more get overpower.",
+   "implemented": false
+  },
+  "all_in": {
+   "face": "betsy",
+   "name": "All In",
+   "text": "The first time each turn you destroy a Gold token, your next attack this turn gets +2 power.",
+   "implemented": false
+  },
+  "high_and_mighty": {
+   "face": "victor_goldmane",
+   "name": "High and Mighty",
+   "text": "The first time each turn you create a Gold token, draw a card.",
+   "implemented": false
+  },
+  "old_money": {
+   "face": "victor_goldmane",
+   "name": "Old Money",
+   "text": "Start each match with a Gold token.",
+   "implemented": false
+  },
+  "shooting_star": {
+   "face": "aurora",
+   "name": "Shooting Star",
+   "text": "Once per turn, if you've played 2 or more cards this turn, pay 2: create an Embodiment of Lightning token.",
+   "implemented": false
+  },
+  "emissarys_spark": {
+   "face": "aurora",
+   "name": "Emissary's Spark",
+   "text": "Start each match with an Embodiment of Lightning token.",
+   "implemented": false
+  },
+  "constant_current": {
+   "face": "oscilio",
+   "name": "Constant Current",
+   "text": "Once per turn, you may discard an instant to draw a card.",
+   "implemented": false
+  },
+  "static_discharge": {
+   "face": "oscilio",
+   "name": "Static Discharge",
+   "text": "Whenever you play an instant during the opponent's turn, deal 1 arcane damage to them.",
+   "implemented": false
+  },
+  "thorn_of_the_rose": {
+   "face": "verdance",
+   "name": "Thorn of the Rose",
+   "text": "Whenever you gain life during your turn, deal 1 arcane damage to the opposing hero.",
+   "implemented": false
+  },
+  "candlehold_bloom": {
+   "face": "verdance",
+   "name": "Candlehold Bloom",
+   "text": "Start each match with an Embodiment of Earth token.",
+   "implemented": false
+  },
+  "harbingers_growth": {
+   "face": "florian",
+   "name": "Harbinger's Growth",
+   "text": "The first time you create an aura token each turn, create an extra copy of it.",
+   "implemented": false
+  },
+  "every_leaf_must_fall": {
+   "face": "florian",
+   "name": "Every Leaf Must Fall",
+   "text": "Whenever an aura you control is destroyed, gain 1 life.",
+   "implemented": false
+  },
+  "frostbite_volley": {
+   "face": "lexi",
+   "name": "Frostbite Volley",
+   "text": "Whenever you play a card from arsenal, create a Frostbite token under the opponent's control.",
+   "implemented": false
+  },
+  "huntresss_eye": {
+   "face": "lexi",
+   "name": "Huntress's Eye",
+   "text": "Your attacks played from arsenal get +1 power.",
+   "implemented": false
+  },
+  "rosetta_thorn": {
+   "face": "briar",
+   "name": "Rosetta Thorn",
+   "text": "The second time you play a non-attack action card each turn, create an Embodiment of Lightning token.",
+   "implemented": false
+  },
+  "bramble_spark": {
+   "face": "briar",
+   "name": "Bramble Spark",
+   "text": "Once per turn, your next attack action card gets +1 power if you've played a non-attack action card this turn.",
+   "implemented": false
+  },
+  "winters_wail": {
+   "face": "oldhim",
+   "name": "Winter's Wail",
+   "text": "Your first equipment block each turn gets +1 defense.",
+   "implemented": false
+  },
+  "glacial_footing": {
+   "face": "oldhim",
+   "name": "Glacial Footing",
+   "text": "Start each match with a Frostbite token under the opponent's control.",
+   "implemented": false
+  },
+  "stormbind": {
+   "face": "iyslander",
+   "name": "Stormbind",
+   "text": "Whenever you play a blue card during the opponent's turn, create a Frostbite token under their control.",
+   "implemented": false
+  },
+  "frozen_reflexes": {
+   "face": "iyslander",
+   "name": "Frozen Reflexes",
+   "text": "You may play blue non-attack action cards from your arsenal as though they were instants.",
+   "implemented": false
+  },
+  "showstopper": {
+   "face": "bravo",
+   "name": "Showstopper",
+   "text": "Once per turn, pay 2: your attack action cards with cost 3 or more get dominate this turn.",
+   "implemented": false
+  },
+  "star_of_the_show": {
+   "face": "bravo",
+   "name": "Star of the Show",
+   "text": "Your attack action cards with cost 3 or more get +1 power.",
+   "implemented": false
+  }
+ },
+ "influence": {
+  "hunt": 3,
+  "cave": 3,
+  "majestic": 1,
+  "removed": 1,
+  "lifePer": 5
+ },
+ "ledger": [
+  {
+   "id": "power",
+   "name": "Old favours",
+   "text": "Choose one of 3 powers.",
+   "cost": 4
+  },
+  {
+   "id": "majestic",
+   "name": "Royal armoury",
+   "text": "Choose one of 3 majestic cards.",
+   "cost": 3
+  },
+  {
+   "id": "fortune",
+   "name": "Fortune's favour",
+   "text": "Majestic cards appear more often in this land.",
+   "cost": 2
+  },
+  {
+   "id": "vigor",
+   "name": "Field surgeons",
+   "text": "Start this land with 5 extra life.",
+   "cost": 2
+  },
+  {
+   "id": "purse",
+   "name": "Gemini's purse",
+   "text": "Gain 3 gold.",
+   "cost": 1
+  }
+ ],
+ "scaling": {
+  "healthPerLand": 4
+ },
+ "bosses": {
+  "chane": {
+   "name": "Chane",
+   "health": 22,
+   "route": "Face the herald of Shadow",
+   "dialogue": {
+    "intro": "Chane steps through the last of the gateway's light, chains of Shadow coiling at his feet. \"Solana's walls will fall, and its heroes with them.\"",
+    "victory": "Chane's shackles crumble to ash, and he retreats into the rift. The frontier can breathe, for now."
+   },
+   "gear": [
+    "galaxxi_black",
+    "ironrot_helm",
+    "ironrot_plate",
+    "ironrot_gauntlet",
+    "ironrot_legs"
+   ],
+   "cards": {
+    "dimenxxional_gateway_red": 2,
+    "soul_reaping_red": 2,
+    "eclipse_blue": 1,
+    "rift_bind_red": 3,
+    "seeds_of_agony_red": 3,
+    "bloodfrenzy_gloomblade_red": 3,
+    "shadowake_gloomblade_red": 3,
+    "rip_through_reality_red": 2,
+    "enshrine_sin_yellow": 2,
+    "deathly_wail_red": 2,
+    "murmuring_gloomblade_yellow": 2,
+    "putrid_stirrings_red": 2,
+    "unhallowed_rites_blue": 2,
+    "piercing_shadow_vise_blue": 1
+   }
+  }
+ }
+}

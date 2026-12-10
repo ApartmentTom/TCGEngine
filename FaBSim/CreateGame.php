@@ -75,6 +75,7 @@ $initialState['gameMode'] = ($lobby->format ?? '') === 'upf' ? 'UPF'
     : (empty($passiveSeats) ? strtoupper((string)($lobby->format ?? '')) : 'GOLDFISH');
 if ($roguelike !== null) {
     $initialState['roguelikeRun'] = $roguelike['runId'];
+    if (!empty($roguelike['masks'])) $initialState['roguelikeMasks'] = $roguelike['masks'];
     if (($roguelike['act'] ?? null) !== null) {
         $initialState['roguelikeEncounter'] = ['act' => $roguelike['act'], 'washedScent' => $roguelike['washedScent']];
     }
