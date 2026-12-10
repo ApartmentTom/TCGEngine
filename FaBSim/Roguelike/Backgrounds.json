@@ -35,5 +35,36 @@
     "workshop_tinkerer": ["The Workshop Tinkerer",["teklo_plasma_pistol"],["induction_chamber_red","plasma_purifier_red","under_loop_blue","locked_and_loaded_red","payload_red"]],
     "metrix_racer": ["The Metrix Racer",["plasma_barrel_shot"],["hyper_driver_red","hyper_driver_yellow","jump_start_red","zero_to_sixty_red","pedal_to_the_metal_blue"]],
     "demolitionist": ["The Demolitionist",["symbiosis_shot"],["boom_grenade_red","boom_grenade_blue","fuel_injector_blue","fast_and_furious_red","t_bone_red"]]
+  },
+  "viserai": {
+    "arknight_initiate": ["The Arknight Initiate",["nebula_blade"],["oath_of_the_arknight_red","amplify_the_arknight_yellow","reek_of_corruption_red","hocus_pocus_blue","drowning_dire_yellow","arcane_cussing_blue"]],
+    "scythe_bearer": ["The Scythe Bearer",["dread_scythe"],["runic_fellingsong_red","rune_flash_yellow","bloodspill_invocation_red","shrill_of_skullform_red","meat_and_greet_yellow","deadwood_dirge_blue"]],
+    "grimoire_keeper": ["The Grimoire Keeper",["scepter_of_pain","grimoire_of_fellingsong"],["sutcliffes_research_notes_red","runerager_swarm_red","arcanic_spike_yellow","weeping_battleground_red","singeing_steelblade_red","runechant_of_wrath_yellow"]]
+  },
+  "aurora": {
+    "star_chaser": ["The Star Chaser",["star_fall"],["destructive_fleetfoot_red","path_of_same_ends_red","electryn_joltstep_red","rush_of_power_yellow","volatile_fluxor_red","glide_through_starlight_yellow"]],
+    "comet_rider": ["The Comet Rider",["scorpio_comet_tail"],["stunning_swipe_red","voltbound_duality_yellow","quick_succession_red","singeing_flowstride_yellow","flittering_spike_red","destructive_fleetfoot_blue"]],
+    "thorned_wanderer": ["The Thorned Wanderer",["rosetta_thorn"],["calmveil_of_volthaven_red","voltbound_duality_blue","electryn_joltstep_blue","quick_succession_yellow","glide_through_starlight_red","path_of_same_ends_yellow"]]
+  },
+  "vynnset": {
+    "iron_maiden": ["The Iron Maiden",["flail_of_agony","grimoire_of_the_haunt"],["murmuring_gloomblade_red","piercing_shadow_vise_yellow","rifted_torment_red","seeds_of_agony_blue","embrace_ursur_yellow","otherworldly_sins_blue"]],
+    "galaxxi_duelist": ["The Galaxxi Duelist",["galaxxi_black"],["rip_through_reality_red","demonbound_gloomblade_red","bounding_demigon_yellow","enshrine_sin_red","shadowake_gloomblade_red","rift_bind_blue"]],
+    "sevenfold_sinner": ["The Sevenfold Sinner",["seven_sin_nebula"],["bloodfrenzy_gloomblade_yellow","embrace_ursur_red","putrid_stirrings_red","rifted_torment_yellow","murmuring_gloomblade_yellow","enshrine_sin_yellow"]]
+  },
+  "kassai": {
+    "cintari_sellsword": ["The Cintari Sellsword",["cintari_saber","cintari_saber"],["blade_runner_red","slice_and_dice_yellow","outland_skirmish_red","second_swing_yellow","steel_on_steel_red","draw_swords_blue"]],
+    "hot_blooded_mercenary": ["The Hot-Blooded Mercenary",["hot_streak","cintari_saber"],["cut_n_carve_red","engaged_swiftblade_red","precision_press_yellow","draw_swords_blue","puncture_red","warriors_valor_yellow"]],
+    "parrying_duelist": ["The Parrying Duelist",["hot_streak","parry_blade"],["engage_steel_red","steelblade_shunt_yellow","stroke_of_foresight_red","twist_and_turn_yellow","draw_swords_blue","cut_deep_blue"]]
+  },
+  "olympia": {
+    "gladiator": ["The Gladiator",["hot_streak","parry_blade"],["edge_ahead_yellow","hold_em_yellow","take_the_upper_hand_yellow","engaged_swiftblade_red","fatal_engagement_red","visit_the_imperial_forge_red"]],
+    "golden_champion": ["The Golden Champion",["dawnblade"],["edge_ahead_blue","hold_em_blue","push_forward_red","felling_swing_red","overpower_yellow","ironsong_response_red"]],
+    "arena_veteran": ["The Arena Veteran",["talishar_the_lost_prince"],["take_the_upper_hand_blue","agile_engagement_yellow","vigorous_engagement_red","plow_through_red","edict_of_steel_red","display_of_craftsmanship_red"]],
+    "grail_bearer": ["The Grail Bearer",["golden_grail"],["take_the_upper_hand_yellow","edge_ahead_blue","hold_em_yellow","felling_swing_yellow","overpower_red","visit_the_imperial_forge_yellow"]]
+  },
+  "fang": {
+    "royal_guard": ["The Royal Guard",["obsidian_fire_vein","obsidian_fire_vein"],["hunt_a_killer_blue","sworn_vengeance_blue","knife_through_butter_red","searing_gaze_red","stabbing_pain_red","sizzling_steel_red"]],
+    "dragons_claw": ["The Dragon's Claw",["claw_of_vynserakai","obsidian_fire_vein"],["point_of_engagement_red","hunt_a_killer_yellow","sworn_vengeance_blue","hunt_a_killer_blue","smoldering_steel_red","searing_gaze_red"]],
+    "quicksilver_hunter": ["The Quicksilver Hunter",["quicksilver_dagger","obsidian_fire_vein"],["knife_through_butter_yellow","hunt_a_killer_blue","sworn_vengeance_blue","point_of_engagement_blue","stabbing_pain_red","endear_devotion_red"]]
   }
 }

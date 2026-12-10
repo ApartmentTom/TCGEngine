@@ -405,7 +405,7 @@ function FaBDTDPreparePitchChoicesForSave(array $zone, int $seat): array {
     return $zone;
 }
 
-function EngineRemapZoneForSave(array $zone, string $zoneName, int $seat): array {
+function FaBEngineRemapZoneForSaveSpecific(array $zone, string $zoneName, int $seat): array {
     if ($zoneName !== 'DecisionQueue' || $seat < 1) return $zone;
     $zone = FaBRemapPositionalChoicesForSave($zone);
     $zone = FaBCRULungingChoicesForSave($zone, $seat);
@@ -728,6 +728,7 @@ function FaBWTRDefendedByType(object $attack, string $type): bool {
 function FaBWTRAttackPowerModifier(int $player, object $attack, array $state): int {
     $delta=0;foreach((array)($attack->TurnEffects??[]) as $effect){if(str_starts_with((string)$effect,'WTR_POWER:'))$delta+=intval(substr($effect,10));if(str_starts_with((string)$effect,'WTR_LESS_THAN_TWO_BLOCKS:')&&FaBWTRNonEquipmentBlockCount($state)<2)$delta+=intval(substr($effect,25));if($effect==='WTR_WARRIOR_DEFENDED'&&FaBWTRDefendedByType($attack,'Warrior'))++$delta;}
     $delta+=FaBFaiPower($player,$attack);
+    if(FaBWTRBase($attack->CardID)==='golden_grail'&&(in_array('HVY_WAGERED',(array)($attack->TurnEffects??[]),true)||intval(FaBARCCard(intval($attack->UniqueID),'hvyWagered',0))===intval(GetTurnNumber())||intval(FaBARCCard(intval($state['attackUID']??0),'hvyWagered',0))===intval(GetTurnNumber())))$delta++; // Local fix: Golden Grail
     $base=FaBWTRBase($attack->CardID);
     if(!FaBCRUCount($player,'SNAG')&&$base==='barraging_brawnhide'&&FaBWTRNonEquipmentBlockCount($state)<2)$delta++;
     if(!FaBCRUCount($player,'SNAG')&&$base==='fluster_fist'&&FaBWTRBase((string)$state['previousAttackCardID'])==='open_the_center')$delta+=intval($state['chainHits']??0);
@@ -909,11 +910,11 @@ function FaBWTRCanActivate(int $player,string $mzID):bool {
     if(FaBARCAbilityActions($player,$f))return true;
     // ARC owns exceptional hidden equipment abilities; native fallbacks still need a functional source.
     if(HasNoAbilities($f['object']))return false;
-    $weapons=['seven_sin_nebula'=>1,'savage_claw'=>2,'shield_beater'=>4,'searing_emberblade'=>2,'titans_fist'=>3,'winters_wail'=>3,'duskblade'=>1,'rosetta_thorn'=>1,'dread_scythe'=>3,'galaxxi_black'=>1,'hatchet_of_body'=>1,'hatchet_of_mind'=>1,'hexagore_the_death_hydra'=>2,'ravenous_meataxe'=>2,'raydn_duskbane'=>0,'anothos'=>3,'romping_club'=>2,'dawnblade'=>1,'harmonized_kodachi'=>1,'nebula_blade'=>2,'teklo_plasma_pistol'=>0,'teklo_blaster'=>FaBTekloBlasterCost($player),'cintari_saber'=>1,'edge_of_autumn'=>1,'zephyr_needle'=>1,'mandible_claw'=>2,'reaping_blade'=>1,'talishar_the_lost_prince'=>2,'sledge_of_anvilheim'=>4,'plasma_barrel_shot'=>0];
+    $weapons=['golden_grail'=>2,'seven_sin_nebula'=>1,'savage_claw'=>2,'shield_beater'=>4,'searing_emberblade'=>2,'titans_fist'=>3,'winters_wail'=>3,'duskblade'=>1,'rosetta_thorn'=>1,'dread_scythe'=>3,'galaxxi_black'=>1,'hatchet_of_body'=>1,'hatchet_of_mind'=>1,'hexagore_the_death_hydra'=>2,'ravenous_meataxe'=>2,'raydn_duskbane'=>0,'anothos'=>3,'romping_club'=>2,'dawnblade'=>1,'harmonized_kodachi'=>1,'nebula_blade'=>2,'teklo_plasma_pistol'=>0,'teklo_blaster'=>FaBTekloBlasterCost($player),'cintari_saber'=>1,'edge_of_autumn'=>1,'zephyr_needle'=>1,'mandible_claw'=>2,'reaping_blade'=>1,'talishar_the_lost_prince'=>2,'sledge_of_anvilheim'=>4,'plasma_barrel_shot'=>0];
     if(isset($weapons[$id])){
         if($id==='seven_sin_nebula'&&!FaBMONCount($player,'BANISH_PLAYED'))return false;
         if(FaBARCEffect($player,'ARC_LEDGER')&&FaBARCEffect($player,'ARC_ACTIONS')>=1)return false;
-        $spec=['timing'=>'ACTION','cost'=>$weapons[$id]+FaBARCEffect($player,'ARC_FIRST_ATTACK_COST')+FaBCRUWeaponCost($player,$id),'cardID'=>$id,'sourceUID'=>intval($f['object']->UniqueID)];
+        $spec=['timing'=>'ACTION','cost'=>(($id==='golden_grail'&&FaBHVYGold($player)!=='')?0:$weapons[$id])+FaBARCEffect($player,'ARC_FIRST_ATTACK_COST')+FaBCRUWeaponCost($player,$id),'cardID'=>$id,'sourceUID'=>intval($f['object']->UniqueID)];
         return FaBHNTWeaponLegal($player)&&$f['zone']==='Weapons'&&intval(GetTurnPlayer())===$player&&($id==='teklo_plasma_pistol'?intval(FaBObjectCounters($f['object'])['STEAM']??0)>0:($id==='sledge_of_anvilheim'||(FaBCRUWeaponReady($f['object'])&&($id!=='plasma_barrel_shot'||intval(FaBObjectCounters($f['object'])['STEAM']??0)>0))))&&in_array($state['window'],['ACTION','RESOLUTION'],true)&&intval(GetActionPoints($player))>0&&FaBAvailablePitch($player)>=FaBWTRAbilityCost($player,$spec);
     }
     $spec=FaBWTRAbilitySpec($id);
@@ -928,8 +929,10 @@ function FaBWTRActivate(int $player,string $mzID,?int $index=null):bool {
     if(FaBMONArenaCanAttack($player,$f))return FaBMONArenaAttack($player,$f);
     $actions=FaBARCAbilityActions($player,$f);
     if($actions){$index??=array_key_first($actions);return isset($actions[$index])&&FaBARCActivate($player,$f,$index);}
+    // Local fix: Golden Grail may destroy a Gold you control instead of paying {r}{r}.
+    if($id==='golden_grail'&&empty($GLOBALS['fabGrailResolved'])&&FaBHVYGold($player)!==''){DecisionQueueController::AddDecision($player,'MZMAYCHOOSE',FaBHVYGold($player),1,'Destroy_a_Gold_instead_of_paying_2');DecisionQueueController::AddDecision($player,'CUSTOM','FAB_LOCAL_GRAIL|'.$mzID,1,'',1);return true;}
     SaveUndoVersion($player,'Before activating '.(CardName($id)?:$id));
-    $weapons=['seven_sin_nebula'=>1,'savage_claw'=>2,'shield_beater'=>4,'searing_emberblade'=>2,'titans_fist'=>3,'winters_wail'=>3,'duskblade'=>1,'rosetta_thorn'=>1,'dread_scythe'=>3,'galaxxi_black'=>1,'hatchet_of_body'=>1,'hatchet_of_mind'=>1,'hexagore_the_death_hydra'=>2,'ravenous_meataxe'=>2,'raydn_duskbane'=>0,'anothos'=>3,'romping_club'=>2,'dawnblade'=>1,'harmonized_kodachi'=>1,'nebula_blade'=>2,'teklo_plasma_pistol'=>0,'teklo_blaster'=>FaBTekloBlasterCost($player),'cintari_saber'=>1,'edge_of_autumn'=>1,'zephyr_needle'=>1,'mandible_claw'=>2,'reaping_blade'=>1,'talishar_the_lost_prince'=>2,'sledge_of_anvilheim'=>4,'plasma_barrel_shot'=>0];
+    $weapons=['golden_grail'=>2,'seven_sin_nebula'=>1,'savage_claw'=>2,'shield_beater'=>4,'searing_emberblade'=>2,'titans_fist'=>3,'winters_wail'=>3,'duskblade'=>1,'rosetta_thorn'=>1,'dread_scythe'=>3,'galaxxi_black'=>1,'hatchet_of_body'=>1,'hatchet_of_mind'=>1,'hexagore_the_death_hydra'=>2,'ravenous_meataxe'=>2,'raydn_duskbane'=>0,'anothos'=>3,'romping_club'=>2,'dawnblade'=>1,'harmonized_kodachi'=>1,'nebula_blade'=>2,'teklo_plasma_pistol'=>0,'teklo_blaster'=>FaBTekloBlasterCost($player),'cintari_saber'=>1,'edge_of_autumn'=>1,'zephyr_needle'=>1,'mandible_claw'=>2,'reaping_blade'=>1,'talishar_the_lost_prince'=>2,'sledge_of_anvilheim'=>4,'plasma_barrel_shot'=>0];
     if(isset($weapons[$id])){
         if($id==='seven_sin_nebula'&&!FaBMONCount($player,'BANISH_PLAYED'))return false;
         $weaponUID=intval($o->UniqueID);
@@ -937,7 +940,7 @@ function FaBWTRActivate(int $player,string $mzID,?int $index=null):bool {
         if($target===null)return true;
         if($target===false)return false;
         $stack=AddStack(CardID:$id,Controller:$player,Kind:'ATTACK',SourceZone:'Weapons',SourceUniqueID:$weaponUID,Params:['attackTarget'=>$target]);
-        $cost=FaBWTRAbilityCost($player,['timing'=>'ACTION','cost'=>$weapons[$id]+FaBARCEffect($player,'ARC_FIRST_ATTACK_COST')+FaBCRUWeaponCost($player,$id),'cardID'=>$id,'sourceUID'=>$weaponUID,'attackTarget'=>$target]);
+        $cost=FaBWTRAbilityCost($player,['timing'=>'ACTION','cost'=>(($id==='golden_grail'&&!empty($GLOBALS['fabGrailFree']))?0:$weapons[$id])+FaBARCEffect($player,'ARC_FIRST_ATTACK_COST')+FaBCRUWeaponCost($player,$id),'cardID'=>$id,'sourceUID'=>$weaponUID,'attackTarget'=>$target]);
         $s=FaBGetState();
         $s['pendingPayment']=['player'=>$player,'uid'=>intval($stack->UniqueID),'weaponUID'=>$weaponUID,'cost'=>$cost,'fromZone'=>'Weapons','kind'=>'ATTACK','isWeaponAttack'=>true,'returnWindow'=>$s['window'],'returnCombatStep'=>$s['combatStep']];
         $s['window']='PITCH';FaBSetState($s);SetConsecutivePasses(0);

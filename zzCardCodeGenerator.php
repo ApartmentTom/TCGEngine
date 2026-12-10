@@ -137,10 +137,14 @@ function FaBCardIdentifier($name, $pitch) {
 
 function FaBCanonicalPrinting($card) {
   $printings = is_array($card->printings ?? null) ? $card->printings : [];
+  $historyPack = null;
   foreach($printings as $printing) {
-    if(trim((string)($printing->image_url ?? '')) !== '') return $printing;
+    if(trim((string)($printing->image_url ?? '')) === '') continue;
+    // Local fix: skip History Pack 1 printings unless they are the only ones with an image.
+    if(($printing->set_id ?? '') === '1HP') { $historyPack ??= $printing; continue; }
+    return $printing;
   }
-  return $printings[0] ?? null;
+  return $historyPack ?? ($printings[0] ?? null);
 }
 
 // SWU card art is ONE shared corpus for both SWU apps (SET_NNN-keyed, AppCore/SWU/Images/); every

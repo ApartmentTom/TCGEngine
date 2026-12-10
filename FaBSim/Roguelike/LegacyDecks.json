@@ -34,6 +34,12 @@
     "dorinthea": ["dorinthea",["warriors_valor_red","driving_blade_yellow","hit_and_run_blue","second_swing_red","biting_blade_yellow","en_garde_red","wounding_blow_blue","brandish_red","cadaverous_contraband_yellow"]],
     "lexi": ["lexi",["over_flex_yellow","read_the_glide_path_blue","fate_foreseen_red","nimblism_red"]],
     "kano": ["kano",["zap_red","zap_yellow","zap_blue","scalding_rain_red","scalding_rain_blue","voltic_bolt_red","voltic_bolt_blue","foreboding_bolt_blue"]],
-    "dash": ["dash",["zero_to_sixty_red","zero_to_sixty_blue","zipper_hit_red","zipper_hit_blue","throttle_blue","t_bone_blue","high_speed_impact_blue","hyper_driver_blue"]]
+    "dash": ["dash",["zero_to_sixty_red","zero_to_sixty_blue","zipper_hit_red","zipper_hit_blue","throttle_blue","t_bone_blue","high_speed_impact_blue","hyper_driver_blue"]],
+    "viserai": ["viserai",["consuming_volition_red","arcanic_crackle_red","read_the_runes_red","runic_reaping_yellow","spellblade_strike_yellow","sky_fire_lanterns_blue"]],
+    "aurora": ["aurora_emissary_of_lightning",["rush_of_power_red","singeing_flowstride_red","voltbound_duality_red","electryn_joltstep_yellow","starworld_warning_yellow","stunning_swipe_yellow"]],
+    "vynnset": ["vynnset",["bloodfrenzy_gloomblade_red","rift_bind_red","seeds_of_agony_yellow","enshrine_sin_blue","shadowake_gloomblade_yellow","otherworldly_sins_red"]],
+    "kassai": ["kassai",["draw_swords_red","draw_swords_yellow","driving_blade_red","out_for_blood_red","ironsong_response_yellow","biting_blade_blue"]],
+    "olympia": ["olympia",["edge_ahead_red","hold_em_red","take_the_upper_hand_red","agile_engagement_red","vigorous_engagement_yellow","display_of_craftsmanship_blue"]],
+    "fang": ["fang",["hunt_a_killer_red","sworn_vengeance_red","point_of_engagement_blue","knife_through_butter_blue","blistering_blade_red","imperial_intent_red"]]
   }
 }

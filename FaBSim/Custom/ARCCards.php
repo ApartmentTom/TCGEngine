@@ -402,7 +402,7 @@ function FaBARCCardPlayed(int $player,object $obj,string $fromZone): void {
     }
     $previous=FaBARCPlayed($player,true);
     if(FaBHasType($obj,'Action')&&!$aa)array_pop($previous);
-    if($previous&&FaBHasType($obj,'Runeblade')&&FaBWTRHeroActive($player)&&!FaBSEAHeroCreationBlocked($player))foreach(GetHero($player) as $hero)if(is_object($hero)&&in_array($hero->CardID,['viserai','viserai_rune_blood'],true))FaBARCCreateRunes($player,1);
+    if($previous&&FaBHasType($obj,'Runeblade')&&!FaBWTRIsWeapon($obj)&&FaBWTRHeroActive($player)&&!FaBSEAHeroCreationBlocked($player))foreach(GetHero($player) as $hero)if(is_object($hero)&&in_array($hero->CardID,['viserai','viserai_rune_blood'],true))FaBARCCreateRunes($player,1);
 }
 // Called by the exact managed Runechant TRIGGER path while its proxy stays
 // live through the unchanged generated ResolveCard prevention continuations.

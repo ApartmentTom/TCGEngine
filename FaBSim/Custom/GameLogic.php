@@ -89,6 +89,10 @@ $customDQHandlers['FAB_DISCARD_CHOICE'] = function($player, $parts, $lastDecisio
     }
 };
 $customDQHandlers['FAB_FAI_SETUP']=function($player,$parts,$lastDecision){FaBFaiSetup(intval($player),(string)$lastDecision==='0');};
+// Local fix: Vynnset's start-of-turn banish.
+$customDQHandlers['FAB_LOCAL_VYNNSET_BANISH']=function($player,$parts,$lastDecision){$f=FaBIdentityFromMZ((string)$lastDecision);if(!$f||intval($f['player'])!==intval($player)||$f['zone']!=='Hand')return;FaBMoveUID(intval($f['object']->UniqueID),'Banish',intval($player));FaBARCCreateRunes(intval($player),1);};
+// Local fix: Golden Grail paid by destroying a Gold.
+$customDQHandlers['FAB_LOCAL_GRAIL']=function($player,$parts,$lastDecision){$p=intval($player);$gold=(string)$lastDecision;$GLOBALS['fabGrailFree']=($gold!==''&&$gold!=='PASS'&&FaBHVYDestroyGold($p,$gold));$GLOBALS['fabGrailResolved']=true;try{FaBWTRActivate($p,(string)($parts[0]??''));}finally{unset($GLOBALS['fabGrailFree'],$GLOBALS['fabGrailResolved']);}};
 
 /*
  * FaB runtime invariants
@@ -3087,6 +3091,7 @@ function FaBDrainAutomaticBeginningEnd(): bool {
 }
 
 function FaBAutoPassShortcuts(): void {
+    if (function_exists('FaBRoguelikeAutoTarget')) FaBRoguelikeAutoTarget();
     if (!empty(FaBGetState()['eleEmergingDeclarations'])) return;
     if (FaBDrainAutomaticBeginningEnd()) return;
     if (FaBReactionResolutionIsPending()) return;
@@ -3448,5 +3453,57 @@ function FaBFinishEndTurn(int $player): bool {
 }
 
 function FaBPassTurn($player) { return FaBPassPriority(intval($player)); }
+
+// Local fix: saving drops removed cards and renumbers every zone. FaBSim's specific remaps only
+// cover a few prompts; this translates any other pending card choice to the saved numbering.
+function EngineRemapZoneForSave(array $zone, string $zoneName, int $seat): array {
+    $original = $zone;
+    $zone = FaBEngineRemapZoneForSaveSpecific($zone, $zoneName, $seat);
+    if ($zoneName !== 'DecisionQueue' || $seat < 1) return $zone;
+    return FaBGenericRemapChoicesForSave($zone, $original);
+}
+function FaBGenericRemapChoicesForSave(array $zone, array $original): array {
+    static $maps = [];
+    $mapFor = function (string $zoneName) use (&$maps) {
+        if (array_key_exists($zoneName, $maps)) return $maps[$zoneName];
+        $cards = GetZone($zoneName . '-0');
+        if (!is_array($cards)) return $maps[$zoneName] = null;
+        $map = []; $next = 0;
+        foreach ($cards as $old => $obj) {
+            $gone = $obj == null || (method_exists($obj, 'Removed') ? $obj->Removed() : !empty($obj->removed));
+            $map[intval($old)] = $gone ? -1 : $next++;
+        }
+        return $maps[$zoneName] = $map;
+    };
+    $remap = function (string $list) use ($mapFor): string {
+        if ($list === '') return $list;
+        $out = []; $changed = false; $firstZone = '';
+        foreach (explode('&', $list) as $spec) {
+            if (preg_match('/^(p\d+[A-Za-z]+)-(\d+)(.*)$/s', $spec, $m)) {
+                $firstZone = $firstZone ?: $m[1];
+                $map = $mapFor($m[1]); $old = intval($m[2]);
+                if (is_array($map) && isset($map[$old])) {
+                    if ($map[$old] < 0) { $changed = true; continue; }
+                    if ($map[$old] !== $old) { $spec = $m[1] . '-' . $map[$old] . $m[3]; $changed = true; }
+                }
+            }
+            $out[] = $spec;
+        }
+        if (!$changed) return $list;
+        return $out ? implode('&', $out) : $firstZone . '-999999';
+    };
+    $maps = [];
+    foreach ($zone as $i => $d) {
+        if (!is_object($d) || !empty($d->removed) || ($original[$i] ?? null) !== $d) continue;
+        $type = (string)($d->Type ?? ''); $param = (string)($d->Param ?? ''); $new = $param;
+        if ($type === 'MZCHOOSE' || $type === 'MZMAYCHOOSE') $new = $remap($param);
+        elseif ($type === 'MZMULTICHOOSE') {
+            $parts = explode('|', $param, 3);
+            if (count($parts) === 3) { $parts[2] = $remap($parts[2]); $new = implode('|', $parts); }
+        }
+        if ($new !== $param) { $copy = clone $d; $copy->Param = $new; $zone[$i] = $copy; }
+    }
+    return $zone;
+}
 
 ?>

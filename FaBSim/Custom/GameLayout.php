@@ -314,6 +314,18 @@ html,body{margin:0;overflow:hidden;background:var(--fab-surface);color:#f3eee5;f
   .fab-roguelike-table #fab-their-arena{bottom:calc(50% + 100px)}
 }
 
+/* Local fix: overlap hand and powers cards instead of scrolling on wider screens. */
+@media (min-width:600px){
+#myHand{overflow:visible!important;scrollbar-width:none}
+#myHand>[data-mzid]{flex:0 1 var(--fab-hand-card)!important;min-width:0;position:relative;transition:transform .12s ease}
+#myHand>[data-mzid]:last-child{flex-shrink:0!important}
+#myHand>[data-mzid]:hover{z-index:30;transform:translateY(-14px)}
+#fab-my-arena{overflow:visible}
+#fab-my-arena [id$="Arena"]{width:100%;min-width:0}
+#fab-my-arena [id$="Arena"]>*{flex:0 1 auto;min-width:0;position:relative;transition:transform .12s ease}
+#fab-my-arena [id$="Arena"]>*:last-child{flex-shrink:0}
+#fab-my-arena [id$="Arena"]>*:hover{z-index:30;transform:translateY(-8px)}
+}
 </style>
 
 <div class="fab-board" aria-hidden="true">

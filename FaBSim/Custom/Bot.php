@@ -190,7 +190,7 @@ function FaBBotAct(int $p): bool {
     usort($candidates,fn($a,$b)=>$b[0]<=>$a[0]);
     foreach($candidates as [$score,$verb,$ref]){
         if($score<0)continue;
-        if($verb==='PLAY'){PlayCard($p,$ref);return true;}
+        if($verb==='PLAY'){$before=FaBIdentityFromMZ($ref);$uid=intval($before['object']->UniqueID??0);PlayCard($p,$ref);$after=$uid>0?FaBFindUID($uid):null;if($after!==null&&$after['zone']===$before['zone'])continue;return true;}
         $ok=match($verb){'PITCH'=>DoPitchCard($p,$ref),'BLOCK'=>FaBDeclareBlock($p,$ref),'ACTIVATE'=>FaBWTRActivate($p,$ref),'ARSENAL'=>FaBArsenalCard($p,$ref)};
         if($ok)return true;
     }

@@ -96,6 +96,10 @@ if (($roguelike['deck']['hero'] ?? '') === 'dash' && FaBHasPendingDecision()) {
 } else {
     StartOfTurnPhase();
     SetCurrentPhase('MAIN');
+    // Local fix: process start-of-turn prompts (e.g. Seekers Knapsack) on the first turn too.
+    DecisionQueueController::SuspendAutoAdvance();
+    try { (new DecisionQueueController())->ExecuteStaticMethods(intval(GetTurnPlayer())); }
+    finally { DecisionQueueController::ResumeAutoAdvance(); }
 }
 SetWinner(0);
 SaveUndoVersion(1, 'Start of game');

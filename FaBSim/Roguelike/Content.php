@@ -124,6 +124,12 @@ function FaBRoguelikeContent(): array {
             'emeritus_scolding_blue', 'lesson_in_lava_yellow', 'sonic_boom_yellow', 'zap_blue'],
         'dash' => ['boom_grenade_red', 'hyper_driver_red', 'induction_chamber_red', 'maximum_velocity_red',
             'spark_of_genius_yellow', 't_bone_red', 'teklo_core_blue', 'zero_to_sixty_red'],
+        'viserai' => ['mauvrion_skies_red', 'reduce_to_runechant_red', 'condemn_to_slaughter_red', 'runeblood_incantation_red', 'malefic_incantation_red', 'spellblade_assault_red', 'mordred_tide_red', 'sonata_arcanix_red'],
+        'aurora' => ['arc_lightning_yellow', 'flowing_stormstrike_red', 'mercurial_skies_red', 'stinging_sprite_red', 'electryn_mindmeld_yellow', 'burn_up_shock_red', 'tempestuous_kiss_red', 'vaporize_shock_yellow'],
+        'vynnset' => ['oblivion_blue', 'deathly_delight_red', 'seeping_shadows_red', 'vexing_gloomblade_red', 'envelop_in_darkness_red', 'unhallowed_rites_red', 'sinspeaker_gloomblade_red', 'funeral_moon_red'],
+        'kassai' => ['blood_on_her_hands_yellow', 'raise_an_army_yellow', 'blade_flurry_red', 'twinning_blade_yellow', 'swordmasters_shine_red', 'glint_the_quicksilver_blue', 'out_for_blood_yellow', 'slice_and_dice_red'],
+        'olympia' => ['up_the_ante_blue', 'visit_the_golden_anvil_blue', 'commanding_performance_red', 'fatal_engagement_yellow', 'escalate_bloodshed_red', 'cut_the_deck_red', 'spoils_of_war_red', 'toe_the_line_red'],
+        'fang' => ['hunts_end_red', 'fresh_from_the_forge_red', 'long_whisker_loyalty_red', 'affirm_loyalty_red', 'fire_and_brimstone_red', 'endear_devotion_red', 'searing_gaze_red', 'stabbing_pain_red'],
     ];
     $heroes = [];
     foreach ($source['starters'] as $id => [$hero, $cards]) {

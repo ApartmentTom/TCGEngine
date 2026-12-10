@@ -15,6 +15,93 @@
     let saved;
     let run;
     let pending = false;
+    // Local fix: per-run log, saved with the run and shown in a side panel.
+    const logCardName = id => content.cardNames[id] || id;
+    function logCounts(list) { const m = new Map(); for (const id of list || []) m.set(id, (m.get(id) || 0) + 1); return m; }
+    function logDiff(before, after) {
+        const a = logCounts(before), b = logCounts(after), added = [], removed = [];
+        for (const [id, n] of b) for (let i = (a.get(id) || 0); i < n; i++) added.push(id);
+        for (const [id, n] of a) for (let i = (b.get(id) || 0); i < n; i++) removed.push(id);
+        return [added, removed];
+    }
+    function logNames(ids) {
+        return [...logCounts(ids)].map(([id, n]) => n > 1 ? `${n}× ${logCardName(id)}` : logCardName(id)).join(', ');
+    }
+    function logEventName(frame) {
+        if (!frame) return '';
+        const info = frame.kind === 'regionalEvent' ? events.regionalEvents?.[frame.id] : content.legacy.events?.[frame.id];
+        return info?.name || '';
+    }
+    function logEnemy(id) { try { return encounterInfo(id)?.name || id; } catch { return id; } }
+    function logEntries(before, after) {
+        if (!after) return [];
+        if (!before || before.id !== after.id) {
+            const hero = content.heroes[after.hero];
+            return [`Began the run as ${hero?.name || after.hero} (${hero?.backgrounds?.[after.background]?.name || after.background}).`];
+        }
+        const out = [];
+        if (after.act && after.act !== before.act) out.push(`Travelled to ${worldContent?.regions?.[after.act]?.name || after.act}.`);
+        if (!before.battle && after.battle) out.push(`Started a match against ${logEnemy(after.battle.opponent)}.`);
+        if (before.battle && !after.battle) {
+            const foe = logEnemy(before.battle.opponent), gold = (after.gold ?? 0) - (before.gold ?? 0);
+            if (after.result === 'lost') out.push(`Lost to ${foe}.`);
+            else if (after.encounterPreview === before.battle.opponent) out.push(`Stalemate against ${foe}.`);
+            else out.push(`Defeated ${foe} with ${after.health} health left${gold > 0 ? `, +${gold} gold` : ''}.`);
+            return out;
+        }
+        const pf = before.travel?.[0], nf = after.travel?.[0];
+        if (pf?.kind === 'crossroads' && nf?.kind === 'event') out.push(`Took the path to ${logEventName(nf)}.`);
+        const resolved = pf && (pf.kind === 'event' || pf.kind === 'regionalEvent') && JSON.stringify(pf) !== JSON.stringify(nf) ? logEventName(pf) : '';
+        const parts = [];
+        const delta = (key, unit) => { const d = (after[key] ?? 0) - (before[key] ?? 0); if (d) parts.push(`${d > 0 ? '+' : ''}${d} ${unit}`); };
+        delta('health', 'health'); delta('gold', 'gold'); delta('rerolls', 'rerolls');
+        const [deckIn, deckOut] = logDiff(before.deck, after.deck);
+        if (deckIn.length) parts.push(`took ${logNames(deckIn)}`);
+        if (deckOut.length) parts.push(`removed ${logNames(deckOut)}`);
+        const [powersIn] = logDiff(before.powers, after.powers);
+        if (powersIn.length) parts.push(`gained ${logNames(powersIn)}`);
+        const [gearIn, gearOut] = logDiff(before.inventory, after.inventory);
+        if (gearIn.length) parts.push(`got ${logNames(gearIn)}`);
+        if (gearOut.length) parts.push(`lost ${logNames(gearOut)}`);
+        if (parts.length) out.push(resolved ? `${resolved}: ${parts.join(', ')}.` : `${parts.join(', ').replace(/^./, c => c.toUpperCase())}.`);
+        else if (resolved) out.push(`${resolved}: nothing changed.`);
+        return out;
+    }
+    const logPanel = document.createElement('aside');
+    logPanel.id = 'fab-run-log';
+    document.body?.append(logPanel);
+    const logStyle = document.createElement('style');
+    logStyle.textContent = `#fab-run-log{position:fixed;top:80px;right:16px;width:300px;max-height:calc(100vh - 120px);overflow:auto;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(18,18,20,.88);color:#e8e2d6;font:13px/1.45 system-ui,sans-serif;z-index:50}
+#fab-run-log h2{margin:0 0 8px;font-size:15px}
+#fab-run-log h3{margin:10px 0 4px;font-size:12px;color:#b9ad97}
+#fab-run-log ol{margin:0;padding-left:18px}#fab-run-log li{margin:2px 0}
+@media(max-width:1100px){#fab-run-log{position:static;width:auto;max-height:none;margin:16px}}`;
+    document.head?.append(logStyle);
+    function renderLog() {
+        logPanel.hidden = !run;
+        logPanel.replaceChildren();
+        if (!run) return;
+        const title = document.createElement('h2');
+        title.textContent = 'Run log';
+        logPanel.append(title);
+        const entries = run.log || [];
+        if (!entries.length) { const p = document.createElement('p'); p.textContent = 'Nothing yet.'; logPanel.append(p); return; }
+        let list = null, current = null;
+        for (const entry of entries) {
+            const group = `${entry.act ? (worldContent?.regions?.[entry.act]?.name || entry.act) + ' · ' : ''}Round ${entry.round + 1}`;
+            if (group !== current || !list) {
+                current = group;
+                const heading = document.createElement('h3');
+                heading.textContent = group;
+                list = document.createElement('ol');
+                logPanel.append(heading, list);
+            }
+            const item = document.createElement('li');
+            item.textContent = entry.text;
+            list.append(item);
+        }
+        logPanel.scrollTop = logPanel.scrollHeight;
+    }
 
     function runStorage() {
         return testMode ? [sessionStorage, testSaveKey] : [localStorage, saveKey];
@@ -59,6 +146,12 @@
             render();
             throw new Error('This run changed in another tab.');
         }
+        try {
+            const texts = logEntries(run, next);
+            if (texts.length) next = {...next, log: [...((run && run.id === next.id && run.log) || next.log || []),
+                ...texts.map(text => ({round: next.round ?? 0, act: next.act || null, text}))]};
+            else if (run && run.id === next.id && run.log && !next.log) next = {...next, log: run.log};
+        } catch (error) { console.warn('Run log', error); }
         const value = JSON.stringify(next);
         storage.setItem(key, value);
         saved = value;
@@ -729,12 +822,31 @@
         if (!run.powers.length) paragraph('No powers collected', 'fab-inventory-muted', powers);
 
         const deck = inventorySection(cardSections, `Deck · ${run.deck.length} cards`, 'fab-inventory-deck');
-        const list = document.createElement('ul');
-        list.className = 'fab-inventory-tiles';
-        deck.append(list);
+        // Local fix: show the deck in Red / Yellow / Blue columns.
+        const columns = document.createElement('div');
+        columns.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px';
+        deck.append(columns);
+        const colorOf = card => (content.cardNames[card] || '').split(' · ')[1];
+        const groups = {Red: [], Yellow: [], Blue: [], Other: []};
+        for (const entry of countCards(run.deck)) (groups[colorOf(entry[0])] || groups.Other).push(entry);
+        const tint = {Red: '#e0675c', Yellow: '#e2c044', Blue: '#5b9be6', Other: 'inherit'};
+        const lists = {};
+        for (const [color, entries] of Object.entries(groups)) {
+            if (color === 'Other' && !entries.length) continue;
+            const column = document.createElement('div');
+            const heading = document.createElement('h4');
+            heading.textContent = `${color} · ${entries.reduce((sum, [, count]) => sum + count, 0)}`;
+            heading.style.cssText = `margin:0 0 6px;color:${tint[color]}`;
+            const ul = document.createElement('ul');
+            ul.className = 'fab-inventory-tiles';
+            column.append(heading, ul);
+            columns.append(column);
+            lists[color] = ul;
+        }
         const cards = [...countCards(run.deck)].sort(([a], [b]) =>
             (content.cardNames[a] || a).localeCompare(content.cardNames[b] || b));
         for (const [card, count] of cards) {
+            const list = lists[colorOf(card)] || lists.Other;
             const row = document.createElement('li');
             list.append(row);
             const name = content.cardNames[card] || card;
@@ -1100,6 +1212,7 @@
     function render() {
         window.HideCardDetail?.(true);
         view.replaceChildren();
+        renderLog();
         if (!run) return showSetup();
         const {battle, rewardFrame, market, travel, encounterPreview} = run;
         const paused = contentPackPaused();

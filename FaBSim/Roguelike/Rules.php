@@ -396,3 +396,32 @@ function FaBRoguelikeDamage(int $target, int $amount): void {
             break;
     }
 }
+
+
+// Local fix: in roguelike matches, a mandatory "choose a hero" prompt for the player whose only
+// opposing option is the enemy hero (arcane damage, Runechants, etc.) is answered automatically.
+function FaBRoguelikeAutoTarget(): void {
+    static $running = false;
+    if ($running || empty(FaBGetState()['roguelikeRun'])) return;
+    $running = true;
+    try {
+        for ($guard = 0; $guard < 20; ++$guard) {
+            $state = FaBGetState(); $p = 0;
+            foreach (FaBLiveSeats() as $seat) if (!isset($state['botProfiles'][$seat]) && !FaBIsPassiveSeat($seat)) { $p = $seat; break; }
+            if (!$p) return;
+            $dq = new DecisionQueueController(); $d = $dq->NextDecision($p);
+            if (!$d || ($d->Type ?? '') !== 'MZCHOOSE') return;
+            if (preg_match('/gain|heal|prevent|draw|give|grant|buff|protect|ally/i', (string)($d->Tooltip ?? ''))) return;
+            $opponents = [];
+            foreach (explode('&', (string)$d->Param) as $ref) {
+                $f = FaBIdentityFromMZ($ref);
+                if ($f === null) continue;
+                if ($f['zone'] !== 'Hero') return;
+                if (intval($f['player']) !== $p) $opponents[] = $ref;
+            }
+            if (count($opponents) !== 1) return;
+            if (function_exists('GameValidateDecisionAnswer') && !GameValidateDecisionAnswer($p, $opponents[0])) return;
+            $dq->PopDecision($p); $dq->ExecuteStaticMethods($p, $opponents[0]);
+        }
+    } finally { $running = false; }
+}

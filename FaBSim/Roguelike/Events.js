@@ -25,7 +25,7 @@
 
         function cardPool(run, type, rarity, slot, any) {
             const tag = run.allWeapons ? 'AllWeps' : legacy.backgroundTags[run.background];
-            if (type === 'Talent' && !any && !['fai', 'lexi'].includes(run.hero)) type = 'Class';
+            if (type === 'Talent' && !any && !['fai', 'lexi', 'aurora', 'vynnset', 'fang'].includes(run.hero)) type = 'Class';
             if (type === 'Power') {
                 return Object.entries(legacy.powers).filter(([, row]) => row.offered && (!rarity || row.rarity === rarity)).map(([id]) => id);
             }

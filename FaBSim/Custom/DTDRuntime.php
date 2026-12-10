@@ -173,7 +173,7 @@ function FaBDTDHit(int $p,object $o,int $n): void {
 function FaBDTDStart(int $p): void {
  $s=FaBGetState();foreach($s['dtdPermissions']??[] as $uid=>$e)if((!$e['next']&&intval($e['created'])!==intval(GetTurnNumber()))||(!empty($e['next'])&&intval($e['activeTurn']??0)>0&&intval($e['activeTurn'])<intval(GetTurnNumber())))unset($s['dtdPermissions'][$uid]);FaBSetState($s);
  foreach(FaBMONArena($p,'chains_of_mephetis') as $r){$o=FaBIdentityFromMZ($r)['object'];if(intval(FaBObjectCounters($o)['DTD_DOOM']??0)>0)FaBSetObjectCounter($o,'DTD_DOOM',0);else FaBMONDestroy(intval($o->UniqueID));}
- if(FaBMONHero($p,'vynnset'))FaBRunSourceMacro('StartTurn',$p,'vynnset',['mzID'=>FaBDTDSource(FaBUPRHeroUID($p))]);
+ if(FaBMONHero($p,'vynnset')){$refs=implode('&',FaBChoiceRefs($p,'Hand'));if($refs!==''){DecisionQueueController::AddDecision($p,'MZCHOOSE',$refs,1,'Banish_from_hand');DecisionQueueController::AddDecision($p,'CUSTOM','FAB_LOCAL_VYNNSET_BANISH',1);}}
 }
 function FaBDTDEnd(int $p): void {FaBDTDEndActionPermissions($p);foreach(['frontline_helm','frontline_plating','frontline_gauntlets','frontline_legs'] as $id)foreach(FaBCRUEquipment($p,$id) as $r)FaBWeakenEquipment($r);}
 function FaBDTDBloodDebt(int $p): bool {

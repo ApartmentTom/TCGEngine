@@ -154,7 +154,7 @@ function FaBHVYClashWon(array $clash,int $controller,string $prize=''): int {
 function FaBHVYWager(int $p,int $uid,int $victim,array $tokens): bool {
     $f=FaBFindUID($uid);if(!$f||$f['player']!==$p||!FaBSeatIsLive($p)||!FaBSeatIsLive($victim)||$p===$victim)return false;
     if (!empty(FaBGetState()['roguelikeRun']) && FaBRoguelikeHero($p) === 'rogue047' && FaBHVYCount($p, 'WAGERED')) return false;
-    $wagers=(array)FaBARCCard($uid,'hvyWagers',[]);$wagers[]=['victim'=>$victim,'tokens'=>$tokens,'action'=>FaBHasType($f['object'],'Action')];FaBARCSetCard($uid,'hvyWagers',$wagers);FaBHVYAdd($p,'WAGERED');
+    $wagers=(array)FaBARCCard($uid,'hvyWagers',[]);$wagers[]=['victim'=>$victim,'tokens'=>$tokens,'action'=>FaBHasType($f['object'],'Action')];FaBARCSetCard($uid,'hvyWagers',$wagers);FaBARCSetCard($uid,'hvyWagered',intval(GetTurnNumber()));FaBTagUID($uid,'HVY_WAGERED');$fabWS=FaBGetState();if(intval($fabWS['attackUID']??0)>0){FaBARCSetCard(intval($fabWS['attackUID']),'hvyWagered',intval(GetTurnNumber()));FaBTagUID(intval($fabWS['attackUID']),'HVY_WAGERED');}FaBHVYAdd($p,'WAGERED');
     foreach(FaBLiveSeats() as $s)if(FaBHVYCount($s,'NEXT_WAGER')){FaBTagUID($uid,'WTR_POWER:'.FaBHVYCount($s,'NEXT_WAGER'));FaBTagUID($uid,'OVERPOWER');FaBHVYClear($s,'NEXT_WAGER');}
     if(FaBHVYHero($p,'betsy'))FaBRunSourceMacro('ResolveAbility',$p,'betsy',['mzID'=>$f['mzID'],'hvyAttackUID'=>$uid]);
     return true;
