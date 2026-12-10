@@ -78,6 +78,7 @@ function FaBRoguelikeRegisterCards(): void {
                 $functional_textData[$id] = $functional_text_plainData[$id] = $opponent['rules'];
                 $type_textData[$id] = implode(' ', $typesData[$id]);
             }
+            if (isset($opponent['art'])) FaBRoguelikeMonsterArt($id, $opponent['art']);
         }
     }
     foreach (['rogue002' => ['Tusk', 2], 'rogue005' => ['Greater Tusk', 4], 'rogue032' => ['Shock and Claw', 2]] as $id => [$name, $power]) {
@@ -90,6 +91,14 @@ function FaBRoguelikeRegisterCards(): void {
         $typesData[$id] = ['Power'];
         $rarityData[$id] = $power['rarity'];
         $functional_textData[$id] = $functional_text_plainData[$id] = $power['text'];
+    }
+}
+
+// Monster encounters borrow a real card's art: copy it under the monster's own id once it has been downloaded.
+function FaBRoguelikeMonsterArt(string $id, string $art): void {
+    foreach (['WebpImages', 'concat'] as $folder) {
+        $dir = dirname(__DIR__) . '/' . $folder . '/';
+        if (!file_exists($dir . $id . '.webp') && file_exists($dir . $art . '.webp') && is_writable($dir)) @copy($dir . $art . '.webp', $dir . $id . '.webp');
     }
 }
 
@@ -264,6 +273,35 @@ function FaBRoguelikeStartTurn(int $player): void {
         case 'rogue028':
             FaBHVYToken($player, 'spectral_shield');
             break;
+        // Monster encounters.
+        case 'rogue155':
+            $top = array_slice(array_values(array_filter(GetDeck($player), fn($card) => is_object($card) && empty($card->removed))), 0, 3);
+            $reds = count(array_filter($top, fn($card) => intval(CardPitch($card->CardID)) === 1));
+            if (function_exists('SetFlashMessage')) SetFlashMessage('Dracona Optimai reveals ' . implode(', ', array_map(fn($card) => CardName($card->CardID), $top)) . '.');
+            if ($reds) FaBARCDealArcane($player, $opponent, $reds);
+            break;
+        case 'rogue156':
+            AddHand($player, 'crouching_tiger');
+            break;
+        case 'rogue157':
+            FaBHVYToken($player, 'spectral_shield');
+            break;
+        case 'rogue159':
+            FaBHVYToken($player, 'golden_cog');
+            break;
+        case 'rogue160':
+            $items = min(2, count(FaBChoiceRefs($player, 'Arena', ['type' => 'Item'])));
+            for ($i = 0; $i < $items; ++$i) {
+                $top = FaBChoiceRefs($opponent, 'Deck')[0] ?? null;
+                if ($top !== null) FaBMoveChoice($opponent, $top, 'Deck', 'Graveyard');
+            }
+            break;
+        case 'rogue167':
+            FaBWTRCreateArena($opponent, 'frostbite', true, $player);
+            break;
+        case 'rogue169':
+            FaBCRUGainLife($player, 1);
+            break;
     }
 }
 
@@ -271,6 +309,7 @@ function FaBRoguelikePlayed(int $player, object $card): void {
     $hero = FaBRoguelikeHero($player);
     if ($hero === 'rogue025') AddResources($player, intval(GetResources($player)) + 1);
     if ($hero === 'rogue031' && FaBELEElement($card, 'Lightning')) AddActionPoints($player, intval(GetActionPoints($player)) + 1);
+    if ($hero === 'rogue168' && FaBELEElement($card, 'Lightning')) FaBARCDealArcane($player, FaBDefaultDefender($player), 1);
     if (FaBRoguelikeHero(FaBDefaultDefender($player)) === 'rogue026' && !FaBWTRIsWeapon($card) && !FaBHasType($card, 'Equipment')) {
         FaBHVYToken($player, 'gold', max(1, intval(CardCost($card->CardID))));
     }
@@ -305,6 +344,7 @@ function FaBRoguelikeAttack(int $player, object $attack): void {
     if ($hero === 'rogue018' || ($hero === 'rogue008' && FaBCRUCount($player, 'ATTACKS') === 2)) {
         FaBWTRTag($attack, 'WTR_POWER:1');
     }
+    FaBRoguelikeMonsterAttack($player, $hero, $attack);
     if (in_array($hero, ['rogue003', 'rogue017'], true) && FaBWTRIsAttackAction($attack)) {
         if ($hero === 'rogue017') AddDeck($player, $attack->CardID);
         $deck = &GetDeck($player);
@@ -322,6 +362,7 @@ function FaBRoguelikeHit(int $player, string $source, object $attack, int $amoun
         FaBWTRTag($attack, 'GO_AGAIN');
         AddHand($player, 'wounding_blow_blue');
     }
+    FaBRoguelikeMonsterHit($player, $hero, $attack);
     if ($hero === 'rogue038' && ($state['roguelikeEncounter']['belcherHitTurn'] ?? -1) !== intval(GetTurnNumber())) {
         $state['roguelikeEncounter']['belcherHitTurn'] = intval(GetTurnNumber());
         FaBSetState($state);
@@ -425,4 +466,66 @@ function FaBRoguelikeAutoTarget(): void {
             $dq->PopDecision($p); $dq->ExecuteStaticMethods($p, $opponents[0]);
         }
     } finally { $running = false; }
+}
+
+function FaBRoguelikeMonsterAttack(int $player, string $hero, object $attack): void {
+    if (!str_starts_with($hero, 'rogue1')) return;
+    $first = FaBCRUCount($player, 'ATTACKS') === 1;
+    $defender = FaBDefaultDefender($player);
+    $power = intval(CardPower($attack->CardID));
+    switch ($hero) {
+        case 'rogue150': // Ursur: +2 on the first attack once the defender's graveyard holds 3 or more cards.
+            $grave = count(array_filter(GetGraveyard($defender), fn($card) => is_object($card) && empty($card->removed)));
+            if ($first && $grave >= 3) FaBWTRTag($attack, 'WTR_POWER:2');
+            break;
+        case 'rogue151': // Bellona: the first attack each turn has go again.
+            if ($first) FaBWTRTag($attack, 'GO_AGAIN');
+            break;
+        case 'rogue153': // Blasmophet: attacks with 6 or more power have dominate.
+            if ($power >= 6) FaBWTRTag($attack, 'DOMINATE');
+            break;
+        case 'rogue156': // The Jade Tiger: Crouching Tigers get +1 power.
+            if (FaBWTRBase($attack->CardID) === 'crouching_tiger') FaBWTRTag($attack, 'WTR_POWER:1');
+            break;
+        case 'rogue157': // Spectral Miragai: the first attack gets +1 per Spectral Shield, up to 3.
+            $shields = min(3, count(FaBChoiceRefs($player, 'Arena', ['base' => 'spectral_shield'])));
+            if ($first && $shields) FaBWTRTag($attack, 'WTR_POWER:' . $shields);
+            break;
+        case 'rogue158': // The Mechropotent: Mechanologist attack actions have go again; the first attack makes the defender discard.
+            if (FaBWTRIsAttackAction($attack) && FaBHasType($attack, 'Mechanologist')) FaBWTRTag($attack, 'GO_AGAIN');
+            if ($first && FaBHandCount($defender)) FaBDiscardRandom($defender, 1);
+            break;
+        case 'rogue159': // The Cog Engine: +1 power per cog, up to 3.
+            $cogs = min(3, count(FaBChoiceRefs($player, 'Arena', ['type' => 'Cog'])));
+            if ($cogs) FaBWTRTag($attack, 'WTR_POWER:' . $cogs);
+            break;
+        case 'rogue161': // Arakni, Black Widow: the first attack can't be defended by cards from hand.
+            if ($first) FaBWTRTag($attack, 'ROGUE_MASK_NOHAND');
+            break;
+        case 'rogue169': // The Wildwood Titan: +1 power while ahead on life.
+            if (intval(GetHealth($player)) > intval(GetHealth($defender))) FaBWTRTag($attack, 'WTR_POWER:1');
+            break;
+    }
+}
+
+function FaBRoguelikeMonsterHit(int $player, string $hero, object $attack): void {
+    if (!str_starts_with($hero, 'rogue1')) return;
+    $defender = FaBDefaultDefender($player);
+    switch ($hero) {
+        case 'rogue152': // Nasreth: the defender banishes a random card from hand.
+            $hand = FaBChoiceRefs($defender, 'Hand');
+            if ($hand) FaBMoveChoice($defender, $hand[EngineRandomInt(0, count($hand) - 1)], 'Hand', 'Banish');
+            break;
+        case 'rogue154': // Vynserakai: the first hit each turn deals 3 arcane damage.
+            $state = FaBGetState();
+            if (($state['roguelikeEncounter']['vynserakaiTurn'] ?? -1) !== intval(GetTurnNumber())) {
+                $state['roguelikeEncounter']['vynserakaiTurn'] = intval(GetTurnNumber());
+                FaBSetState($state);
+                FaBARCDealArcane($player, $defender, 3);
+            }
+            break;
+        case 'rogue162': // Arakni, Tarantula: dagger hits make the defender lose 1 life.
+            if (FaBHasType($attack, 'Dagger')) FaBARCLoseLife($defender, 1, $player);
+            break;
+    }
 }

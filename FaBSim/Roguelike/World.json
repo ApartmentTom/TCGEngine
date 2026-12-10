@@ -51,7 +51,14 @@
           {
             "rogue033": "Investigate the abandoned camp",
             "rogue034": "Pass the scavengers' kill",
-            "rogue039": "Enter the fighting pit"
+            "rogue039": "Enter the fighting pit",
+            "rogue030": {
+              "route": "Follow the thug’s trail into the boulders",
+              "threat": "The Club Thug’s Pummels cost him less. He hits hard and often.",
+              "health": 18,
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "rogue045": "Cross the boneyard",
@@ -59,7 +66,14 @@
           },
           {
             "rogue047": "Take the high roller’s wager",
-            "rogue048": "Face the veteran at the last campfire"
+            "rogue048": "Face the veteran at the last campfire",
+            "rogue025": {
+              "route": "Enter the treasure cave",
+              "threat": "A great beast guards a hoard of treasure. Every card it plays fills its pockets with resources.",
+              "health": 22,
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "rogue040": "Cross the trampled clearing"
@@ -85,14 +99,20 @@
             "haldor_warren",
             "wintergold"
           ],
-          ["hunters_supply"],
+          [
+            "hunters_supply"
+          ],
           [],
           [
             "boneyard_tribute",
             "trapped_pathway"
           ]
         ],
-        "legacyRounds": [0, 3, 6],
+        "legacyRounds": [
+          0,
+          3,
+          6
+        ],
         "detours": {
           "3": {
             "rogue035": {
@@ -100,8 +120,16 @@
               "gold": 6,
               "reward": "scabskin_leathers"
             },
-            "rogue036": {"route": "Investigate the bone shrine", "gold": 6, "reward": "rogue704"},
-            "kayo_berserker_runt": {"route": "Follow the ash line", "gold": 6, "reward": "rogue710"}
+            "rogue036": {
+              "route": "Investigate the bone shrine",
+              "gold": 6,
+              "reward": "rogue704"
+            },
+            "kayo_berserker_runt": {
+              "route": "Follow the ash line",
+              "gold": 6,
+              "reward": "rogue710"
+            }
           },
           "6": {
             "rhinar": {
@@ -110,7 +138,11 @@
               "reward": "rogue711",
               "threat": "Rhinar’s Intimidate can temporarily banish cards from your hand before you can defend."
             },
-            "rogue037": {"route": "Climb to the oracle’s shelter", "gold": 6, "reward": "rogue703"}
+            "rogue037": {
+              "route": "Climb to the oracle’s shelter",
+              "gold": 6,
+              "reward": "rogue703"
+            }
           }
         }
       }
@@ -187,7 +219,13 @@
           {
             "dash_inventor_extraordinaire": "Return to Dash's workshop",
             "puffin_hightail": "Board Puffin's ship",
-            "marlynn_treasure_hunter": "Follow the treasure map"
+            "marlynn_treasure_hunter": "Follow the treasure map",
+            "rogue159": {
+              "route": "Walk into the cog works",
+              "threat": "At the start of your turn, create a Golden Cog token. Your attacks get +1 power for each cog you control, up to 3.",
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "maxx_the_hype_nitro": "Race in the final",
@@ -195,12 +233,18 @@
           },
           {
             "lexi_livewire": "Cross the stormy rooftops",
-            "oscilio_constella_intelligence": "Climb to the observatory"
+            "oscilio_constella_intelligence": "Climb to the observatory",
+            "rogue160": {
+              "route": "Cross the grinding gears",
+              "threat": "At the start of your turn, destroy the top card of the opposing hero’s deck for each item you control, up to 2.",
+              "gold": 6,
+              "monster": true
+            }
           },
           {
-            "teklovossen_esteemed_magnate": {
-              "route": "Enter Teklovossen's tower",
-              "threat": "Teklovossen is the richest man in Metrix. His machines will be the best you've faced."
+            "rogue158": {
+              "route": "Enter Teklovossen’s tower",
+              "threat": "Your Mechanologist attack action cards get go again. Whenever your first attack each turn attacks a hero, they discard a random card."
             }
           }
         ]
@@ -275,7 +319,13 @@
           {
             "kano_dracai_of_aether": "Break the court mage's seals",
             "arakni_web_of_deceit": "Follow the web of lies",
-            "kassai_of_the_golden_sand": "Cross the mercenaries' bridge"
+            "kassai_of_the_golden_sand": "Cross the mercenaries' bridge",
+            "rogue154": {
+              "route": "Climb to the dragon’s roost",
+              "threat": "The first time each turn your attack hits a hero, deal 3 arcane damage to them.",
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "fai_rising_rebellion": "Cut through the rebel lines",
@@ -283,7 +333,13 @@
           },
           {
             "arakni_solitary_confinement": "Search the palace cells",
-            "iyslander": "Hold the north road against the frost raiders"
+            "iyslander": "Hold the north road against the frost raiders",
+            "rogue155": {
+              "route": "Face the greatest of the dragons",
+              "threat": "At the start of your turn, reveal the top 3 cards of your deck. Deal 1 arcane damage to the opposing hero for each red card revealed.",
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "arakni_huntsman": {
@@ -349,17 +405,17 @@
         "rounds": [
           {
             "benji_the_piercing_wind": {
-            "route": "Take the stairwell down",
-            "threat": "Benji strings fast, cheap attacks together. Keep cards back to defend late in his turn."
-          },
+              "route": "Take the stairwell down",
+              "threat": "Benji strings fast, cheap attacks together. Keep cards back to defend late in his turn."
+            },
             "scurv_stowaway": {
-            "route": "Cut through the docks",
-            "threat": "Scurv is a thief. Expect tricks rather than big hits."
-          },
+              "route": "Cut through the docks",
+              "threat": "Scurv is a thief. Expect tricks rather than big hits."
+            },
             "azalea": {
-            "route": "Cross the market gantries",
-            "threat": "Azalea fires arrows from her arsenal. Her face-up arrows can hit with dominate."
-          }
+              "route": "Cross the market gantries",
+              "threat": "Azalea fires arrows from her arsenal. Her face-up arrows can hit with dominate."
+            }
           },
           {
             "genis_wotchuneed": "Haggle at the Wotchuneed stall",
@@ -378,7 +434,13 @@
           {
             "arakni_5lp3d_7hru_7h3_cr4x": "Follow the cracks in the wall",
             "azalea_ace_in_the_hole": "Climb to the sniper's roost",
-            "kavdaen_trader_of_skins": "Visit the trader of skins"
+            "kavdaen_trader_of_skins": "Visit the trader of skins",
+            "rogue161": {
+              "route": "Follow the black silk",
+              "threat": "Your first attack each turn can’t be defended by cards from hand.",
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "katsu_the_wanderer": "Accept the wanderer's duel",
@@ -386,7 +448,13 @@
           },
           {
             "arakni_marionette": "Enter the old cistern",
-            "data_doll_mkii": "Ambush the Metrix enforcer"
+            "data_doll_mkii": "Ambush the Metrix enforcer",
+            "rogue162": {
+              "route": "Enter the tarantula’s nest",
+              "threat": "Whenever a dagger attack you control hits a hero, they lose 1 life.",
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "riptide_lurker_of_the_deep": {
@@ -464,14 +532,26 @@
           },
           {
             "zen_tamer_of_purpose": "Climb to the tiger temple",
-            "enigma_ledger_of_ancestry": "Read the ledger of ancestors"
+            "enigma_ledger_of_ancestry": "Read the ledger of ancestors",
+            "rogue156": {
+              "route": "Follow the tiger tracks into the mist",
+              "threat": "At the start of your turn, put a Crouching Tiger into your hand. Your Crouching Tigers get +1 power.",
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "ira_scarlet_revenger": "Answer the scarlet challenge",
             "pleiades": "Climb the temple steps"
           },
           {
-            "malice_domina_of_the_dead": "Walk among the restless dead"
+            "malice_domina_of_the_dead": "Walk among the restless dead",
+            "rogue157": {
+              "route": "Approach the shimmering dragon",
+              "threat": "At the start of your turn, create a Spectral Shield token. Your first attack each turn gets +1 power for each Spectral Shield you control, up to 3.",
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "nuu_alluring_desire": {
@@ -550,7 +630,25 @@
           {
             "verdance_thorn_of_the_rose": "Return to the rose garden",
             "briar_warden_of_thorns": "Enter the warden’s thicket",
-            "aurora_shooting_star": "Chase the shooting star"
+            "aurora_shooting_star": "Chase the shooting star",
+            "rogue167": {
+              "route": "Walk into the blizzard",
+              "threat": "At the start of your turn, create a Frostbite token under the opposing hero’s control.",
+              "gold": 6,
+              "monster": true
+            },
+            "rogue168": {
+              "route": "Climb into the storm",
+              "threat": "Whenever you play a Lightning card, deal 1 arcane damage to the opposing hero.",
+              "gold": 6,
+              "monster": true
+            },
+            "rogue169": {
+              "route": "Wake the old forest",
+              "threat": "At the start of your turn, gain 1 life. Your attacks get +1 power while you have more life than the opposing hero.",
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "zyggy_starlight": "Climb the starlit ridge",
@@ -558,7 +656,25 @@
           },
           {
             "bravo_star_of_the_show": "Join the travelling show",
-            "aurora_legacy_of_tempest": "Face the tempest"
+            "aurora_legacy_of_tempest": "Face the tempest",
+            "rogue167": {
+              "route": "Walk into the blizzard",
+              "threat": "At the start of your turn, create a Frostbite token under the opposing hero’s control.",
+              "gold": 6,
+              "monster": true
+            },
+            "rogue168": {
+              "route": "Climb into the storm",
+              "threat": "Whenever you play a Lightning card, deal 1 arcane damage to the opposing hero.",
+              "gold": 6,
+              "monster": true
+            },
+            "rogue169": {
+              "route": "Wake the old forest",
+              "threat": "At the start of your turn, gain 1 life. Your attacks get +1 power while you have more life than the opposing hero.",
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "oldhim_grandfather_of_eternity": {
@@ -566,7 +682,16 @@
               "threat": "Oldhim is the oldest Guardian in Rathe. His blocks are as hard as the mountains."
             }
           }
-        ]
+        ],
+        "elementalMonsters": {
+          "rounds": [
+            3,
+            5
+          ],
+          "Ice": "rogue167",
+          "Lightning": "rogue168",
+          "Earth": "rogue169"
+        }
       }
     },
     "demonastery": {
@@ -637,7 +762,13 @@
           {
             "viserai_the_forsaken": "Descend to the forsaken crypt",
             "vynnset_iron_maiden": "Enter the iron chambers",
-            "lyath_goldmane_vile_savant": "Visit the savant's laboratory"
+            "lyath_goldmane_vile_savant": "Visit the savant's laboratory",
+            "rogue152": {
+              "route": "Enter the harrower’s cloister",
+              "threat": "When your attack hits a hero, they banish a random card from their hand.",
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "ser_boltyn_breaker_of_dawn": "Stand against the dawn assault",
@@ -645,7 +776,13 @@
           },
           {
             "baalghor_omen_of_the_end": "Wake what sleeps below",
-            "viserai_rune_blood": "Follow the trail of rune blood"
+            "viserai_rune_blood": "Follow the trail of rune blood",
+            "rogue153": {
+              "route": "Descend to Blasmophet’s pit",
+              "threat": "Your attacks with 6 or more power have dominate.",
+              "gold": 6,
+              "monster": true
+            }
           },
           {
             "chane_bound_by_shadow": {
@@ -3326,6 +3463,511 @@
         "dimenxxional_crossroads_yellow": 3,
         "otherworldly_sins_blue": 3,
         "deathly_delight_blue": 3
+      }
+    },
+    "rogue150": {
+      "name": "Ursur, the Soul Reaper",
+      "health": 18,
+      "intellect": 4,
+      "class": "Runeblade",
+      "traits": [
+        "Shadow",
+        "Demon"
+      ],
+      "rules": "Your first attack each turn gets +2 power if the defending hero has 3 or more cards in their graveyard.",
+      "art": "ursur_the_soul_reaper",
+      "dialogue": {
+        "intro": "A demon stalks the burning fields, reaping the souls of the fallen.",
+        "victory": "Ursur sinks back into the shadow it came from."
+      },
+      "gear": [],
+      "cards": {
+        "bloodfrenzy_gloomblade_red": 3,
+        "shadowake_gloomblade_red": 3,
+        "soul_reaping_red": 2,
+        "deathly_wail_red": 2,
+        "vexing_gloomblade_blue": 3,
+        "bounding_demigon_red": 3,
+        "bloodfrenzy_gloomblade_yellow": 3,
+        "murmuring_gloomblade_yellow": 3,
+        "embrace_ursur_blue": 3,
+        "murmuring_gloomblade_red": 3,
+        "shadowake_gloomblade_blue": 2
+      }
+    },
+    "rogue151": {
+      "name": "Bellona, Archangel of War",
+      "health": 22,
+      "intellect": 4,
+      "class": "Warrior",
+      "traits": [
+        "Light",
+        "Angel"
+      ],
+      "rules": "Your first attack each turn gets go again.",
+      "art": "bellona_archangel_of_war",
+      "dialogue": {
+        "intro": "An archangel descends over Solana’s walls. She will not let a stranger fight for Solana untested.",
+        "victory": "Bellona lowers her sword and rises back into the light."
+      },
+      "gear": [
+        "beaming_blade"
+      ],
+      "cards": {
+        "bolt_of_courage_red": 3,
+        "express_lightning_red": 3,
+        "glaring_impact_red": 3,
+        "beaming_bravado_red": 2,
+        "take_flight_blue": 3,
+        "bravery_of_the_blade_red": 3,
+        "take_flight_red": 3,
+        "battlefield_blitz_blue": 3,
+        "bolt_of_courage_yellow": 3,
+        "battlefield_blitz_yellow": 3,
+        "take_flight_yellow": 1
+      }
+    },
+    "rogue152": {
+      "name": "Nasreth, the Soul Harrower",
+      "health": 18,
+      "intellect": 4,
+      "class": "Runeblade",
+      "traits": [
+        "Shadow",
+        "Demon"
+      ],
+      "rules": "When your attack hits a hero, they banish a random card from their hand.",
+      "art": "nasreth_the_soul_harrower",
+      "dialogue": {
+        "intro": "A demon harrows the souls kept in the cloister. It turns its hunger on you.",
+        "victory": "Nasreth fades into the cloister walls."
+      },
+      "gear": [],
+      "cards": {
+        "rift_bind_red": 3,
+        "putrid_stirrings_red": 3,
+        "funeral_moon_red": 2,
+        "unhallowed_rites_yellow": 3,
+        "plundersong_gloomblade_red": 3,
+        "bounding_demigon_red": 3,
+        "vexing_gloomblade_blue": 3,
+        "vexing_gloomblade_yellow": 3,
+        "murmuring_gloomblade_blue": 3,
+        "sinspeaker_gloomblade_red": 3,
+        "widespread_ruin_red": 1
+      }
+    },
+    "rogue153": {
+      "name": "Blasmophet, Levia Consumed",
+      "health": 24,
+      "intellect": 4,
+      "class": "Brute",
+      "traits": [
+        "Shadow",
+        "Demon"
+      ],
+      "rules": "Your attacks with 6 or more power have dominate.",
+      "art": "blasmophet_levia_consumed",
+      "dialogue": {
+        "intro": "Levia is gone. Only Blasmophet remains, and it is starving.",
+        "victory": "Blasmophet sinks back into the pit, still hungry."
+      },
+      "gear": [
+        "hexagore_the_death_hydra"
+      ],
+      "cards": {
+        "feeding_frenzy_red": 3,
+        "gorging_shadowbeast_red": 3,
+        "satiate_bloodthirst_red": 3,
+        "shadow_of_blasmophet_red": 2,
+        "hellbound_assault_red": 2,
+        "endless_maw_yellow": 3,
+        "deadwood_rumbler_yellow": 3,
+        "dread_screamer_yellow": 3,
+        "battlefield_breaker_red": 3,
+        "shaden_death_hydra_yellow": 3,
+        "endless_maw_blue": 2
+      }
+    },
+    "rogue154": {
+      "name": "Vynserakai",
+      "health": 18,
+      "intellect": 4,
+      "class": "Ninja",
+      "traits": [
+        "Draconic",
+        "Dragon"
+      ],
+      "rules": "The first time each turn your attack hits a hero, deal 3 arcane damage to them.",
+      "art": "vynserakai",
+      "dialogue": {
+        "intro": "The Emperor’s fall has woken the old dragon of the caldera.",
+        "victory": "Vynserakai flies back into the smoke of the mountain."
+      },
+      "gear": [
+        "searing_emberblade"
+      ],
+      "cards": {
+        "lava_burst_red": 2,
+        "ignite_red": 2,
+        "blaze_headlong_red": 3,
+        "brand_with_cinderclaw_red": 3,
+        "cinderskin_devotion_yellow": 3,
+        "brand_with_cinderclaw_blue": 3,
+        "engulfing_flamewave_blue": 3,
+        "soaring_strike_blue": 3,
+        "soaring_strike_red": 3,
+        "soaring_strike_yellow": 3,
+        "mounting_anger_blue": 2
+      }
+    },
+    "rogue155": {
+      "name": "Dracona Optimai",
+      "health": 24,
+      "intellect": 4,
+      "class": "Illusionist",
+      "traits": [
+        "Draconic",
+        "Dragon"
+      ],
+      "rules": "At the start of your turn, reveal the top 3 cards of your deck. Deal 1 arcane damage to the opposing hero for each red card revealed.",
+      "art": "dracona_optimai",
+      "dialogue": {
+        "intro": "Dracona Optimai, greatest of the dragons, has come to see who rules Volcor now.",
+        "victory": "The great dragon spreads its wings and leaves Volcor to its war."
+      },
+      "gear": [
+        "storm_of_sandikai"
+      ],
+      "cards": {
+        "dunebreaker_cenipai_red": 3,
+        "blaze_headlong_red": 3,
+        "rake_the_embers_red": 2,
+        "ravenous_rabble_red": 2,
+        "embermaw_cenipai_red": 3,
+        "dustup_red": 3,
+        "billowing_mirage_red": 3,
+        "sweeping_blow_red": 3,
+        "invoke_nekria_red": 3,
+        "invoke_dracona_optimai_red": 3,
+        "invoke_yendurai_red": 2
+      }
+    },
+    "rogue156": {
+      "name": "The Jade Tiger",
+      "health": 18,
+      "intellect": 4,
+      "class": "Ninja",
+      "traits": [
+        "Mystic"
+      ],
+      "rules": "At the start of your turn, put a Crouching Tiger into your hand. Your Crouching Tigers get +1 power.",
+      "art": "sacred_art_jade_tiger_domain_blue",
+      "dialogue": {
+        "intro": "A great tiger spirit prowls the temple grounds. Lesser tigers follow at its heels.",
+        "victory": "The Jade Tiger fades back into the mist, its cubs with it."
+      },
+      "gear": [
+        "tiger_taming_khakkara"
+      ],
+      "cards": {
+        "tiger_form_incantation_red": 3,
+        "harmony_of_the_hunt_red": 3,
+        "companion_of_the_claw_red": 3,
+        "aspect_of_tiger_body_red": 2,
+        "sacred_art_jade_tiger_domain_blue": 2,
+        "tooth_and_claw_red": 2,
+        "harmony_of_the_hunt_yellow": 3,
+        "harmony_of_the_hunt_blue": 3,
+        "companion_of_the_claw_yellow": 3,
+        "companion_of_the_claw_blue": 3,
+        "tiger_form_incantation_blue": 3
+      }
+    },
+    "rogue157": {
+      "name": "Spectral Miragai",
+      "health": 22,
+      "intellect": 4,
+      "class": "Illusionist",
+      "traits": [
+        "Mystic"
+      ],
+      "rules": "At the start of your turn, create a Spectral Shield token. Your first attack each turn gets +1 power for each Spectral Shield you control, up to 3.",
+      "art": "manifestation_of_miragai_blue",
+      "dialogue": {
+        "intro": "A dragon made of mist and memory coils around the mountain. It is not quite alive, and not quite gone.",
+        "victory": "The spectral dragon dissolves into the mist."
+      },
+      "gear": [
+        "cosmo_scroll_of_ancestral_tapestry"
+      ],
+      "cards": {
+        "manifestation_of_miragai_blue": 3,
+        "spectral_prowler_red": 3,
+        "spectral_rider_red": 3,
+        "waxing_specter_red": 2,
+        "shimmering_specter_red": 2,
+        "phantasmal_haze_red": 2,
+        "haze_shelter_blue": 3,
+        "waxing_specter_yellow": 3,
+        "sacred_art_immortal_lunar_shrine_blue": 3,
+        "waxing_specter_blue": 3,
+        "waning_vengeance_blue": 3
+      }
+    },
+    "rogue158": {
+      "name": "Teklovossen, the Mechropotent",
+      "health": 22,
+      "intellect": 4,
+      "class": "Mechanologist",
+      "traits": [
+        "Shadow"
+      ],
+      "rules": "Your Mechanologist attack action cards get go again. Whenever your first attack each turn attacks a hero, they discard a random card.",
+      "art": "teklovossen_the_mechropotent",
+      "dialogue": {
+        "intro": "Teklovossen has fused himself with his greatest machine. What is left of the man is fuelled by Shadow.",
+        "victory": "The Mechropotent grinds to a halt. Teklovossen’s tower falls dark."
+      },
+      "gear": [
+        "plasma_barrel_shot",
+        "ironrot_helm",
+        "ironrot_plate",
+        "ironrot_gauntlet",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "full_tilt_red": 3,
+        "gas_guzzler_red": 3,
+        "razzle_dazzle_red": 3,
+        "lay_waste_red": 2,
+        "out_pace_red": 2,
+        "crankshaft_red": 2,
+        "big_bertha_red": 2,
+        "lay_waste_yellow": 3,
+        "moonshot_yellow": 3,
+        "payload_blue": 3,
+        "spring_a_leak_blue": 3,
+        "over_loop_blue": 1
+      }
+    },
+    "rogue159": {
+      "name": "The Cog Engine",
+      "health": 18,
+      "intellect": 4,
+      "class": "Mechanologist",
+      "traits": [],
+      "rules": "At the start of your turn, create a Golden Cog token. Your attacks get +1 power for each cog you control, up to 3.",
+      "art": "cog_in_the_machine_red",
+      "dialogue": {
+        "intro": "A great engine of cogs and gears runs the lower tiers. Someone has set it to keep intruders out.",
+        "victory": "The Cog Engine shudders to a stop."
+      },
+      "gear": [
+        "spitfire"
+      ],
+      "cards": {
+        "cog_in_the_machine_red": 3,
+        "copper_cog_blue": 3,
+        "teeth_of_the_cog_red": 3,
+        "cogwerx_zeppelin_red": 3,
+        "cogwerx_dovetail_red": 3,
+        "cogwerx_prong_bot_yellow": 2,
+        "cogwerx_workshop_blue": 2,
+        "teeth_of_the_cog_yellow": 3,
+        "cloud_skiff_yellow": 3,
+        "palantir_aeronought_red": 3,
+        "cloud_skiff_red": 2
+      }
+    },
+    "rogue160": {
+      "name": "The Grinding Gears",
+      "health": 22,
+      "intellect": 4,
+      "class": "Mechanologist",
+      "traits": [],
+      "rules": "At the start of your turn, destroy the top card of the opposing hero’s deck for each item you control, up to 2.",
+      "art": "grinding_gears_blue",
+      "dialogue": {
+        "intro": "The gears under the upper tiers grind everything that falls between them.",
+        "victory": "The gears jam and fall silent."
+      },
+      "gear": [
+        "teklo_plasma_pistol"
+      ],
+      "cards": {
+        "grinding_gears_blue": 3,
+        "clamp_press_blue": 2,
+        "hadron_collider_red": 2,
+        "mini_forcefield_red": 2,
+        "dissolving_shield_red": 2,
+        "expedite_red": 3,
+        "metex_red": 3,
+        "heist_red": 2,
+        "sprocket_rocket_red": 3,
+        "tough_old_wrench_yellow": 3,
+        "soup_up_blue": 3,
+        "urgent_delivery_red": 2
+      }
+    },
+    "rogue161": {
+      "name": "Arakni, Black Widow",
+      "health": 18,
+      "intellect": 4,
+      "class": "Assassin",
+      "traits": [
+        "Chaos"
+      ],
+      "rules": "Your first attack each turn can’t be defended by cards from hand.",
+      "art": "arakni_black_widow",
+      "dialogue": {
+        "intro": "In the dark of the Pits, Arakni has become something with too many legs.",
+        "victory": "The black widow skitters back into the dark."
+      },
+      "gear": [
+        "spiders_bite",
+        "spiders_bite"
+      ],
+      "cards": {
+        "mark_of_the_black_widow_red": 3,
+        "mark_the_prey_red": 3,
+        "plunge_the_prospect_red": 3,
+        "scuttle_the_canal_red": 3,
+        "razors_edge_red": 2,
+        "impulsive_desire_blue": 3,
+        "back_stab_blue": 3,
+        "infiltrate_red": 3,
+        "sedate_red": 3,
+        "sedate_yellow": 3,
+        "knife_through_blue": 1
+      }
+    },
+    "rogue162": {
+      "name": "Arakni, Tarantula",
+      "health": 22,
+      "intellect": 4,
+      "class": "Assassin",
+      "traits": [
+        "Chaos"
+      ],
+      "rules": "Whenever a dagger attack you control hits a hero, they lose 1 life.",
+      "art": "arakni_tarantula",
+      "dialogue": {
+        "intro": "The tarantula waits at the bottom of the nest, its daggers already wet.",
+        "victory": "The tarantula retreats into the cracks of the Pits."
+      },
+      "gear": [
+        "graven_call",
+        "hunters_klaive"
+      ],
+      "cards": {
+        "tarantula_toxin_red": 2,
+        "two_sides_to_the_blade_red": 3,
+        "knife_through_red": 3,
+        "kiss_of_death_red": 2,
+        "bite_red": 3,
+        "just_a_nick_red": 2,
+        "bite_yellow": 3,
+        "knife_through_blue": 3,
+        "bite_blue": 3,
+        "knife_through_yellow": 3,
+        "isolate_yellow": 3
+      }
+    },
+    "rogue167": {
+      "name": "The Endless Winter",
+      "health": 20,
+      "intellect": 4,
+      "class": "Guardian",
+      "traits": [
+        "Elemental",
+        "Ice"
+      ],
+      "rules": "At the start of your turn, create a Frostbite token under the opposing hero’s control.",
+      "art": "endless_winter_red",
+      "dialogue": {
+        "intro": "A winter that never ends has taken a shape of its own. It moves across the hills like a giant.",
+        "victory": "The blizzard blows itself out."
+      },
+      "gear": [
+        "winters_wail",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "endless_winter_red": 2,
+        "monolith_of_galcia_blue": 3,
+        "power_play_yellow": 3,
+        "chokeslam_blue": 3,
+        "thunder_quake_red": 3,
+        "bash_brute_red": 3,
+        "rubble_raiser_blue": 3,
+        "shoot_your_mouth_off_blue": 3,
+        "headbutt_blue": 3,
+        "wee_wrecking_ball_yellow": 3,
+        "buckling_blow_red": 1
+      }
+    },
+    "rogue168": {
+      "name": "The Living Storm",
+      "health": 20,
+      "intellect": 4,
+      "class": "Runeblade",
+      "traits": [
+        "Elemental",
+        "Lightning"
+      ],
+      "rules": "Whenever you play a Lightning card, deal 1 arcane damage to the opposing hero.",
+      "art": "tempest_aurora_red",
+      "dialogue": {
+        "intro": "A storm has woken and walks the hilltops on legs of lightning.",
+        "victory": "The storm breaks apart into rain."
+      },
+      "gear": [
+        "star_fall"
+      ],
+      "cards": {
+        "electryn_mindmeld_yellow": 3,
+        "rush_of_power_yellow": 3,
+        "rush_of_power_red": 3,
+        "voltbound_duality_yellow": 3,
+        "stinging_sprite_yellow": 3,
+        "stinging_sprite_blue": 3,
+        "prophetic_quickstep_yellow": 3,
+        "stinging_sprite_red": 3,
+        "singeing_flowstride_yellow": 3,
+        "path_of_same_ends_yellow": 3
+      }
+    },
+    "rogue169": {
+      "name": "The Wildwood Titan",
+      "health": 20,
+      "intellect": 4,
+      "class": "Guardian",
+      "traits": [
+        "Elemental",
+        "Earth"
+      ],
+      "rules": "At the start of your turn, gain 1 life. Your attacks get +1 power while you have more life than the opposing hero.",
+      "art": "strength_of_sequoia_red",
+      "dialogue": {
+        "intro": "An ancient forest has risen to its feet. It is in no hurry, and it does not tire.",
+        "victory": "The titan settles back into the earth and becomes a forest again."
+      },
+      "gear": [
+        "titans_fist",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "bash_brute_red": 3,
+        "shoot_your_mouth_off_yellow": 3,
+        "chokeslam_blue": 3,
+        "clash_of_bravado_yellow": 3,
+        "chokeslam_red": 3,
+        "bracken_rap_yellow": 3,
+        "story_beats_yellow": 3,
+        "full_of_bravado_yellow": 3,
+        "shoot_your_mouth_off_red": 3,
+        "lay_down_the_law_red": 3
       }
     }
   }

@@ -47,7 +47,29 @@
    ],
    "intro": "Shadow creeps across the frontier villages. Shiyana takes the face of one of Solana's defenders and rides out to meet it.",
    "complete": "The herald of Shadow falls, but the siege is far from broken. Like Shiyana before her mission, Solana needs allies, and the nearest power that could answer is Volcor.",
-   "finalBoss": "chane"
+   "finalBoss": "chane",
+   "monsters": {
+    "3": {
+     "rogue150": {
+      "route": "Face the demon in the wheat fields",
+      "threat": "Your first attack each turn gets +2 power if the defending hero has 3 or more cards in their graveyard.",
+      "gold": 6,
+      "monster": true,
+      "name": "Ursur, the Soul Reaper",
+      "health": 18
+     }
+    },
+    "5": {
+     "rogue151": {
+      "route": "Answer the archangel’s challenge",
+      "threat": "Your first attack each turn gets go again.",
+      "gold": 6,
+      "monster": true,
+      "name": "Bellona, Archangel of War",
+      "health": 22
+     }
+    }
+   }
   },
   "demonastery": {
    "name": "The Demonastery",

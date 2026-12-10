@@ -107,6 +107,10 @@ function FaBRoguelikeClientContent(): array {
     $campaign['shiyana'] = FaBRoguelikeCampaignData();
     foreach ($campaign['heroes'] as $id => $hero) {
         $campaign['heroTypes'][$id] = FaBRoguelikeClassTypes($hero['hero']);
+        // Elements a face plays (its talents and essences), so Aria can offer the elemental monsters it doesn't.
+        preg_match_all('/Essence of (\w+)(?: and (\w+))?/', (string)CardFunctional_text_plain($hero['hero']), $essence);
+        $campaign['heroElements'][$id] = array_values(array_unique(array_intersect(
+            array_merge((array)CardTypes($hero['hero']), $essence[1] ?? [], $essence[2] ?? []), ['Earth', 'Ice', 'Lightning'])));
     }
     foreach ($cards as $card) {
         if (!CardName($card)) continue;
@@ -294,6 +298,11 @@ function FaBRoguelikeEncounter(array $input): array {
     $boss = null;
     if ($shiyana && $act === null && $round === count($content['rounds']) - 1) {
         $boss = $campaignData['bosses'][$enemy] ?? null;
+        if ($boss !== null) $opponent = $boss;
+    }
+    // Monster fights the campaign adds to Solana's classic route.
+    if ($shiyana && $act === null && $boss === null && isset($campaignData['lands']['solana_frontier']['monsters'][(string)$round][$enemy])) {
+        $boss = FaBRoguelikeWorldData()['opponents'][$enemy] ?? null;
         if ($boss !== null) $opponent = $boss;
     }
     $scale = $shiyana ? intval($input['scale'] ?? 0) : 0;

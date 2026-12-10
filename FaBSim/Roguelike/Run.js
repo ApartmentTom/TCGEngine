@@ -332,7 +332,7 @@
             next.travel = [];
         }
         const reward = () => enemy.reward ? {mode: 'add', stock: [enemy.reward]} : events.offer(next,
-            {slots: detour ? ['Power', 'Power', 'Power'] : events.rewardSlots, rarity: detour ? 'Rare' : ''});
+            {slots: detour || enemy.monster ? ['Power', 'Power', 'Power'] : events.rewardSlots, rarity: detour || enemy.monster ? 'Rare' : ''});
         next.rewardFrame = won && !finalRound ? {...reward(), cave, detour, opponent} : null;
         update(next);
         if (reachedWorld) document.getElementById('fab-world-heading')?.focus();
@@ -369,7 +369,8 @@
                 const boss = shiyanaData.bosses[land.finalBoss];
                 return {[land.finalBoss]: scaled({name: boss.name, health: boss.health, route: boss.route})};
             }
-            return Object.fromEntries(Object.entries(row).map(([id, entry]) => [id, scaled(entry)]));
+            const monsters = !run.act ? land?.monsters?.[index] ?? {} : {};
+            return Object.fromEntries(Object.entries({...row, ...monsters}).map(([id, entry]) => [id, scaled(entry)]));
         });
     }
 
@@ -464,12 +465,26 @@
     }
 
     // A hero never meets their own card on the route, unless it's the only way forward.
-    function actRoute(hero, rounds) {
-        return rounds.map(entries => {
+    function actRoute(hero, rounds, act = null) {
+        const route = rounds.map(entries => {
             const ids = Object.keys(entries);
             const others = ids.filter(id => id !== hero && !id.startsWith(`${hero}_`));
             return others.length ? others : ids;
         });
+        // Aria: of its Ice, Lightning and Earth monsters, offer the two whose element the hero doesn't play.
+        const elemental = act?.elementalMonsters;
+        if (elemental) {
+            const played = content.heroElements?.[hero] ?? [];
+            const elements = ['Ice', 'Lightning', 'Earth'];
+            const unplayed = elements.filter(element => !played.includes(element));
+            const chosen = (unplayed.length >= 2 ? events.pick(unplayed, 2) : [...unplayed, ...events.pick(elements.filter(e => !unplayed.includes(e)), 2 - unplayed.length)])
+                .map(element => elemental[element]);
+            const all = elements.map(element => elemental[element]);
+            elemental.rounds.forEach((round, i) => {
+                route[round] = route[round].filter(id => !all.includes(id) || id === chosen[i]);
+            });
+        }
+        return route;
     }
 
     function beginRun(hero, background, campaign = 'solana_frontier') {
@@ -479,7 +494,7 @@
         if (act) {
             next.act = campaign;
             next.actArrival = Boolean(act.intro);
-            next.route = actRoute(hero, act.rounds);
+            next.route = actRoute(hero, act.rounds, act);
         }
         next.travel = [events.openingOffer(next)];
         update(next);
@@ -1030,7 +1045,7 @@
                     return;
                 }
                 const act = region.legacyAct ?? region.act;
-                const route = act.rounds.map(Object.keys);
+                const route = actRoute(run.hero, act.rounds, act);
                 const actArrival = Boolean(act.intro);
                 update({...run, act: id, actArrival, world: {...run.world, location: id}, round: 0, route, routeHistory: {},
                     finalOpponent: null, openingTravelDone: false, regionalHistory: {}, regionalHunts: {}, scouted: false, washedScent: false});
@@ -1264,7 +1279,7 @@
         if (run.act || run.shiyana) {
             paragraph(`${opponent.health} life${opponent.gold ? ` · ${opponent.gold} gold on victory` : ''}`);
             if (opponent.threat) paragraph(opponent.threat);
-            if (activeAct()?.detours?.[run.round]?.[id]) {
+            if (activeAct()?.detours?.[run.round]?.[id] || opponent.monster) {
                 paragraph(opponent.reward ? `Victory reward · ${content.cardNames[opponent.reward]}` : 'Victory reward · A rare power');
             }
             if (id === 'rogue004' && run.washedScent) paragraph('Bloodroot Ford weakens the Brawnhide’s first attack by 2.');
@@ -1450,7 +1465,9 @@
             shiyana: {...run.shiyana, stage: pending.stage, land: pending.land, scale: run.shiyana.history.length,
                 history: [...run.shiyana.history, {land: pending.land, face: pending.face}], pending: null}};
         const rounds = campaignRoundsFor(next, actRegion?.act?.rounds ?? content.rounds);
-        next.route = land.act ? actRoute(next.hero, rounds) : rounds.map(entries => events.pick(Object.keys(entries), 2));
+        const monsterIds = index => Object.keys(land.monsters?.[index] ?? {});
+        next.route = land.act ? actRoute(next.hero, rounds, actRegion.act)
+            : rounds.map((entries, index) => [...events.pick(Object.keys(entries).filter(id => !monsterIds(index).includes(id)), 2), ...monsterIds(index)]);
         const travel = [];
         if (firstLand) travel.push(events.openingOffer(next));
         for (const id of bought) {
