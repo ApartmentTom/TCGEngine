@@ -211,6 +211,76 @@
                         offer(run, {slots: ['Power', 'Power', 'Power'], rarity: 'Rare'})
                     ]}), run.deck.length > 1]
                 ]
+            },
+            // Volcor: Shiyana seeks aid at the Emperor's court as the empire falls.
+            ash_market: {
+                name: 'The Ash Market',
+                art: 'fresh_from_the_forge_red',
+                text: 'Below the Aether gate, merchants sell blades and scrolls to anyone heading for the palace.',
+                choices: run => [
+                    ['Browse the wares', () => ({market: market(run, 8)})],
+                    ['Change a card’s pitch color', () => ({steps: [pitchCardOffer(run)]}), pitchCards(run).length > 0]
+                ]
+            },
+            imperial_audience: {
+                name: 'The Petitioners’ Hall',
+                art: 'for_the_emperor_red',
+                text: 'Petitioners wait for days to be heard. A clerk sells copies of the court’s guard rota, and a priest offers blessings for the road.',
+                scoutingResult: 'The guard rota tells you who holds each road to the palace',
+                choices: run => [
+                    ['Buy the guard rota for 1 gold', () => ({gold: run.gold - 1, scouted: true, feedback: {scouting: true}}), run.gold >= 1],
+                    ['Accept the priest’s blessing and recover 3 life', () => recover(run, 3, 'The priest marks your brow with ash.')]
+                ]
+            },
+            palace_infirmary: {
+                name: 'The Palace Infirmary',
+                art: 'phoenix_flame_red',
+                text: 'Healers tend the wounded from both sides of the fighting. Nobody asks which side you are on.',
+                choices: run => [
+                    ['Pay 2 gold to recover 6 life', () => recover(run, 6, 'A healer closes your wounds for 2 gold.', {gold: run.gold - 2}), run.gold >= 2],
+                    ['Remove a card from your deck', () => outcome('You leave something behind with the wounded. Choose a card to remove.',
+                        {steps: [offer(run, {mode: 'remove', all: true})]}), run.deck.length > 1]
+                ]
+            },
+            emberforge: {
+                name: 'The Emberforge',
+                art: 'fresh_from_the_forge_red',
+                text: 'With the court in chaos, the imperial forge is unguarded. Its fires are still burning.',
+                choices: run => [
+                    ['Forge a piece of equipment (lose 2 life)', () => outcome('The heat is fierce, but the work is good. Choose a piece of equipment.',
+                        {health: hurt(run, 2), steps: [offer(run, {slots: ['Equipment', 'Equipment'], reroll: false})]}), run.health > 2],
+                    ['Take the forge’s gold and go (gain 4 gold)', () => outcome('You pocket 4 gold from the forge master’s strongbox.', {gold: run.gold + 4}, 'gold')]
+                ]
+            },
+            rebel_cache: {
+                name: 'The Rebel Cache',
+                art: 'uprising_red',
+                text: 'The rebels have left weapons and supplies in a burned-out house. Nobody is guarding them.',
+                choices: run => [
+                    ['Take the supplies (gain 3 gold)', () => outcome('You find 3 gold among the rebels’ supplies.', {gold: run.gold + 3}, 'gold')],
+                    ['Take a rebel’s weapon training', () => outcome('You study the rebels’ drills. Choose a card to add to your deck.',
+                        {steps: [offer(run, {slots: rewardSlots})]})]
+                ]
+            },
+            caldera_shrine: {
+                name: 'The Caldera Shrine',
+                art: 'rise_up_red',
+                text: 'An old shrine to the dragons stands on the path to the caldera. Its fire has never gone out.',
+                choices: run => [
+                    ['Rest by the eternal flame and recover 6 life', () => recover(run, 6, 'You rest by the shrine’s fire.')],
+                    ['Recover 2 life and pack a Sigil of Solace', () => recover(run, 2, 'You add a Sigil of Solace to your deck.',
+                        {deck: [...run.deck, 'sigil_of_solace_red']})]
+                ]
+            },
+            smugglers_tunnel: {
+                name: 'The Smugglers’ Tunnel',
+                art: 'smoke_out_red',
+                text: 'A tunnel leads around the caldera, but the air inside is thick with smoke.',
+                choices: run => [
+                    ['Take the main path', () => outcome('You climb the main path to the caldera.', {}, null)],
+                    ['Crawl through the tunnel for a power (lose 3 life)', () => outcome('The smoke burns your lungs, but the smugglers left something behind.',
+                        {health: hurt(run, 3), steps: [offer(run, {slots: ['Power', 'Power', 'Power']})]}), run.health > 3]
+                ]
             }
         };
 

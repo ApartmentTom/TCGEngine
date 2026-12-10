@@ -3290,6 +3290,7 @@ function DoDrawCard($player, $amount, bool $openingHand = false) {
     FaBSEADrew(intval($player),$drawn);
     FaBDYNDrawn(intval($player),$drawn);FaBDTDAdd(intval($player),'DRAWN',$drawn);
     if ($drawn && !$openingHand && intval(GetTurnPlayer()) === intval($player) && GetCurrentPhase() === 'MAIN' && !empty(FaBGetState()['roguelikeRun'])) {
+        if (FaBRoguelikeHasMask(intval($player), 'red_desert_edge')) FaBWTRAddEffect(intval($player), 'ROGUE_MASK_DREW', 1);
         $whetstones = FaBRoguelikePowerCount(intval($player), 'rogue601');
         if ($whetstones) FaBWTRAddEffect(intval($player), 'ROGUE_WHETSTONE', $drawn * $whetstones);
         $enemy = FaBDefaultDefender(intval($player));

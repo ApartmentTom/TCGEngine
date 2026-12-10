@@ -529,6 +529,7 @@ function FaBWTRCardDiscarded(int $player, string $cardID, int $uid = 0, ?object 
 function FaBWTRCardPitched(int $player, string $cardID): void {
     FaBUPRPitched($player,$cardID);
     FaBOUTPitch($player,$cardID);
+    if(!empty(FaBGetState()['roguelikeRun'])&&function_exists('FaBRoguelikeMasksPitched'))FaBRoguelikeMasksPitched(intval($player),$cardID);
     if ($cardID !== 'heart_of_fyendal_blue') return;
     foreach (FaBOpponents($player) as $opponent) if (FaBPENLifeMore($opponent,$player)) { FaBCRUGainLife($player,1); break; }
 }

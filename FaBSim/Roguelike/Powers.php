@@ -137,6 +137,7 @@ function FaBRoguelikePowersPlayed(int $player, object $card, string $from): void
         $tome = FaBRoguelikePowerCount($player, 'rogue607');
         if ($tome) FaBWTRAddEffect($player, 'NEXT_ATTACK', $tome);
     }
+    FaBRoguelikeMasksPlayed($player, $card);
 }
 
 function FaBRoguelikeAttackPower(int $player, object $attack): int {
@@ -237,6 +238,9 @@ function FaBRoguelikeMasksAttack(int $player, object $attack): void {
         FaBWTRAddEffect($player, 'ROGUE_MASK_LION', 1);
         FaBWTRTag($attack, 'ROGUE_MASK_LION');
     }
+    // Fang's masks look at whether the defending hero was marked when the attack was made.
+    if ((FaBRoguelikeHasMask($player, 'fealty') || FaBRoguelikeHasMask($player, 'dragons_due'))
+        && FaBHNTMarked(FaBDefaultDefender($player))) FaBWTRTag($attack, 'ROGUE_MASK_MARKED');
     // Wrecking Ball (Betsy): your attacks with cost 3 or more get overpower.
     if (FaBRoguelikeHasMask($player, 'wrecking_ball') && intval(CardCost($attack->CardID)) >= 3) FaBWTRTag($attack, 'OVERPOWER');
 }
@@ -248,12 +252,23 @@ function FaBRoguelikeMasksHit(int $player, object $attack): void {
         FaBWTRAddEffect($player, 'ROGUE_MASK_IRONSONG', 1);
         FaBWTRAddEffect($player, 'NEXT_ATTACK', 1);
     }
+    // Sellsword's Pay (Kassai): the first time your weapon hits each turn, create a Copper token.
+    if (FaBRoguelikeHasMask($player, 'sellswords_pay') && FaBRoguelikeIsWeaponAttack($attack) && !FaBARCEffect($player, 'ROGUE_MASK_PAY')) {
+        FaBWTRAddEffect($player, 'ROGUE_MASK_PAY', 1);
+        FaBHVYToken($player, 'copper', 1, $player, false);
+    }
+    // Dragon's Due (Fang): whenever you hit a marked hero, create a Quicken token.
+    if (FaBRoguelikeHasMask($player, 'dragons_due') && in_array('ROGUE_MASK_MARKED', (array)($attack->TurnEffects ?? []), true)) {
+        FaBHVYToken($player, 'quicken', 1, $player, false);
+    }
 }
 
 function FaBRoguelikeMasksPower(int $player, object $attack): int {
     $points = 0;
     // Champion's Purse (Olympia): your attacks get +1 power while you control 2 or more Gold tokens.
     if (FaBRoguelikeHasMask($player, 'champions_purse') && count(array_filter(explode('&', FaBHVYGold($player)))) >= 2) ++$points;
+    // Fealty (Fang): your attacks against a marked hero get +1 power.
+    if (FaBRoguelikeHasMask($player, 'fealty') && in_array('ROGUE_MASK_MARKED', (array)($attack->TurnEffects ?? []), true)) ++$points;
     // Lion's Charge (Boltyn): +1 while your first attack this turn is defended by an attack action card.
     if (in_array('ROGUE_MASK_LION', (array)($attack->TurnEffects ?? []), true)) {
         $link = intval($attack->ChainLink ?? FaBGetState()['chainLink'] ?? 0);
@@ -277,6 +292,12 @@ function FaBRoguelikeMasksWagerWon(int $player): void {
 function FaBRoguelikeMasksSetup(int $player): void {
     foreach (['hand_of_sol' => 'courage', 'heralds_ward' => 'spectral_shield', 'born_fighting' => 'might', 'old_money' => 'gold'] as $mask => $token) {
         if (FaBRoguelikeHasMask($player, $mask)) FaBWTRCreateArena($player, $token, true);
+    }
+    // Rekindled (Fai): start each match with a random red card from your deck in your hand.
+    if (FaBRoguelikeHasMask($player, 'rekindled')) {
+        $reds = array_values(array_filter(FaBChoiceRefs($player, 'Deck'),
+            fn($ref) => intval(CardPitch(FaBIdentityFromMZ($ref)['object']->CardID ?? '')) === 1));
+        if ($reds) FaBMoveChoice($player, $reds[EngineRandomInt(0, count($reds) - 1)], 'Deck', 'Hand');
     }
 }
 
@@ -303,4 +324,29 @@ function FaBRoguelikeMasksGoldDestroyed(int $player): void {
         FaBWTRAddEffect($player, 'ROGUE_MASK_ALLIN', 1);
         FaBWTRAddEffect($player, 'NEXT_ATTACK', 2);
     }
+}
+
+function FaBRoguelikeMasksPlayed(int $player, object $card): void {
+    if (!FaBHasType($card, 'Action') || FaBWTRIsAttackAction($card) || FaBARCEffect($player, 'ROGUE_MASK_NAA')) return;
+    // The first non-attack action card each turn (Court's Patience has already made it cheaper).
+    FaBWTRAddEffect($player, 'ROGUE_MASK_NAA', 1);
+    // Lordling's Flame (Kano): deal 1 arcane damage to the opposing hero.
+    if (FaBRoguelikeHasMask($player, 'lordlings_flame')) foreach (FaBOpponents($player) as $opponent) FaBARCDealArcane($player, $opponent, 1);
+}
+
+function FaBRoguelikeMasksPitched(int $player, string $cardID): void {
+    // Phoenix Ember (Fai): the first time you pitch a red card each turn, gain 1 resource.
+    if (FaBRoguelikeHasMask($player, 'phoenix_ember') && intval(CardPitch($cardID)) === 1 && !FaBARCEffect($player, 'ROGUE_MASK_EMBER')) {
+        FaBWTRAddEffect($player, 'ROGUE_MASK_EMBER', 1);
+        AddResources($player, intval(GetResources($player)) + 1);
+    }
+}
+
+function FaBRoguelikeMasksCost(int $player, string $cardID, bool $ability): int {
+    if (empty(FaBGetState()['roguelikeMasks'])) return 0;
+    // Red Desert Edge (Kassai): once you've drawn a card during your turn, your weapon attacks cost 1 less.
+    if ($ability) return -intval(FaBRoguelikeHasMask($player, 'red_desert_edge') && FaBHasType($cardID, 'Weapon') && FaBARCEffect($player, 'ROGUE_MASK_DREW'));
+    // Court's Patience (Kano): your first non-attack action card each turn costs 1 less.
+    return -intval(FaBRoguelikeHasMask($player, 'courts_patience') && FaBHasType($cardID, 'Action') && !FaBHasType($cardID, 'Attack')
+        && !FaBARCEffect($player, 'ROGUE_MASK_NAA'));
 }

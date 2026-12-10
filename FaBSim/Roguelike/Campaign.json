@@ -63,7 +63,7 @@
   "volcor": {
    "name": "Volcor",
    "moment": "The Emperor's assassination and civil war",
-   "available": false,
+   "available": true,
    "faces": [
     "fai",
     "fang",
@@ -71,7 +71,10 @@
     "cindra",
     "dromai",
     "kano"
-   ]
+   ],
+   "act": "volcor",
+   "intro": "Solana needs allies, and Volcor's Emperor has the largest army in Rathe. Shiyana takes the face of someone the court will let through its gates.",
+   "complete": "The Emperor is dead and Volcor is at war with itself. There will be no army for Solana from here."
   },
   "misteria": {
    "name": "Misteria",
@@ -228,37 +231,37 @@
    "face": "fai",
    "name": "Phoenix Ember",
    "text": "The first time you pitch a red card each turn, gain 1 resource.",
-   "implemented": false
+   "implemented": true
   },
   "rekindled": {
    "face": "fai",
    "name": "Rekindled",
    "text": "At the start of each match, put a random red card from your deck into your hand.",
-   "implemented": false
+   "implemented": true
   },
   "fealty": {
    "face": "fang",
    "name": "Fealty",
    "text": "Your attacks against a marked hero get +1 power.",
-   "implemented": false
+   "implemented": true
   },
   "dragons_due": {
    "face": "fang",
    "name": "Dragon's Due",
    "text": "Whenever you hit a marked hero, create a Quicken token.",
-   "implemented": false
+   "implemented": true
   },
   "red_desert_edge": {
    "face": "kassai",
    "name": "Red Desert Edge",
    "text": "If you've drawn a card during your turn, your weapon attacks cost 1 less.",
-   "implemented": false
+   "implemented": true
   },
   "sellswords_pay": {
    "face": "kassai",
    "name": "Sellsword's Pay",
    "text": "The first time your weapon hits each turn, create a Copper token.",
-   "implemented": false
+   "implemented": true
   },
   "dracai_blood": {
    "face": "cindra",
@@ -288,13 +291,13 @@
    "face": "kano",
    "name": "Lordling's Flame",
    "text": "The first time you play a non-attack action card each turn, deal 1 arcane damage to the opposing hero.",
-   "implemented": false
+   "implemented": true
   },
   "courts_patience": {
    "face": "kano",
    "name": "Court's Patience",
    "text": "Your first non-attack action card each turn costs 1 less.",
-   "implemented": false
+   "implemented": true
   },
   "ledger_of_ancestry": {
    "face": "enigma",

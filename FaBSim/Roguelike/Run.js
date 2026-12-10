@@ -445,7 +445,7 @@
             'Track Ira across the frontier.');
         for (const [id, region] of Object.entries(worldContent.regions)) {
             if (region.act) button(region.name, () => beginRun(hero, background, id), parent,
-                'Follow the missing hunting party and take on optional hunts.');
+                region.act.blurb ?? 'Follow the missing hunting party and take on optional hunts.');
         }
         button('Back', () => showBackground(hero));
         heading.focus();
@@ -463,6 +463,15 @@
             route: content.rounds.map(entries => events.pick(Object.keys(entries), 2))};
     }
 
+    // A hero never meets their own card on the route, unless it's the only way forward.
+    function actRoute(hero, rounds) {
+        return rounds.map(entries => {
+            const ids = Object.keys(entries);
+            const others = ids.filter(id => id !== hero && !id.startsWith(`${hero}_`));
+            return others.length ? others : ids;
+        });
+    }
+
     function beginRun(hero, background, campaign = 'solana_frontier') {
         const next = createRun(hero, background);
         next.campaign = campaign;
@@ -470,7 +479,7 @@
         if (act) {
             next.act = campaign;
             next.actArrival = Boolean(act.intro);
-            next.route = act.rounds.map(Object.keys);
+            next.route = actRoute(hero, act.rounds);
         }
         next.travel = [events.openingOffer(next)];
         update(next);
@@ -589,7 +598,7 @@
         if (frame.kind === 'regionalResult') {
             showRegionalResult(frame, remaining);
         } else if (frame.kind === 'cards') {
-            if (frame.openingReward) narrate(run.act ? 'Take one power with you into the Savage Lands.' : dialogue.tavern.reward);
+            if (frame.openingReward) narrate(run.act ? `Take one power with you into ${worldContent?.regions[run.act]?.name ?? 'the Savage Lands'}.` : dialogue.tavern.reward);
             showCardChoice(frame, (next, card) => {
                 if (frame.mode === 'pitchCard' && card) {
                     update({...run, travel: [{...events.pitchColorOffer(card), regionalEvent: frame.regionalEvent}, ...remaining]});
@@ -1441,7 +1450,7 @@
             shiyana: {...run.shiyana, stage: pending.stage, land: pending.land, scale: run.shiyana.history.length,
                 history: [...run.shiyana.history, {land: pending.land, face: pending.face}], pending: null}};
         const rounds = campaignRoundsFor(next, actRegion?.act?.rounds ?? content.rounds);
-        next.route = land.act ? rounds.map(Object.keys) : rounds.map(entries => events.pick(Object.keys(entries), 2));
+        next.route = land.act ? actRoute(next.hero, rounds) : rounds.map(entries => events.pick(Object.keys(entries), 2));
         const travel = [];
         if (firstLand) travel.push(events.openingOffer(next));
         for (const id of bought) {

@@ -178,6 +178,7 @@ function FaBRoguelikeBoneseerRitual(int $player): void {
 function FaBRoguelikeCost(int $player, string $cardID, bool $ability): int {
     $turnPlayer = intval(GetTurnPlayer());
     $cost = $turnPlayer !== $player && FaBRoguelikeHero($turnPlayer) === 'rogue024' ? 1 : 0;
+    if (function_exists('FaBRoguelikeMasksCost')) $cost += FaBRoguelikeMasksCost($player, $cardID, $ability);
     if ($ability) return $cost - FaBRoguelikePowerCount($player, 'rogue803');
     return $cost - intval(FaBRoguelikeHero($player) === 'rogue030' && FaBWTRBase($cardID) === 'pummel');
 }

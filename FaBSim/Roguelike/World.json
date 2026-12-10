@@ -131,7 +131,96 @@
       "labelBox": [
         4.8,
         3.2
-      ]
+      ],
+      "act": {
+        "title": "Volcor",
+        "background": "/TCGEngine/FaBSim/Assets/Playmats/Volcor.webp",
+        "blurb": "Seek aid at the Emperor's court as Volcor tears itself apart.",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/Volcor.webp",
+          "alt": "The fires of Mount Volcor light the palace carved into its slopes.",
+          "text": "The road to the Emperor's court climbs through ash and lava fields. Rebels hold the lowlands, the royal guard holds the palace stairs, and something is moving in the shadows of the court."
+        },
+        "story": [
+          null,
+          "The Aether gate is behind you. The lava fields smoke ahead, and the palace rises above them.",
+          "The bazaar below the palace is crowded with petitioners. Someone in the crowd is following you.",
+          "The bells ring out across Volcor. The Emperor is dead, and the palace has been sealed.",
+          "Fighting spreads through the streets. The rebels and the crown both want the throne.",
+          "The killer's trail leads beneath the palace. Frost creeps down from the north as raiders take their chance.",
+          "The silk trail ends at the caldera's edge. The assassin is waiting."
+        ],
+        "travel": [
+          [
+            "ash_market",
+            "imperial_audience"
+          ],
+          [],
+          [],
+          [
+            "palace_infirmary",
+            "emberforge"
+          ],
+          [
+            "rebel_cache"
+          ],
+          [],
+          [
+            "caldera_shrine",
+            "smugglers_tunnel"
+          ]
+        ],
+        "rounds": [
+          {
+            "kano": {
+              "route": "Pass the Aether gate",
+              "threat": "Kano's spells deal arcane damage, which your armour can't block."
+            },
+            "kassai_cintari_sellsword": "Take the caravan road",
+            "dromai": "Climb to the ash shrine"
+          },
+          {
+            "fai": "Cross the lava fields",
+            "cindra": "Climb the palace stairs"
+          },
+          {
+            "uzuri": {
+              "route": "Turn on your shadow in the bazaar",
+              "threat": "Uzuri is an assassin. Expect tricks rather than a fair fight."
+            },
+            "fang": "Seek an audience in the throne room"
+          },
+          {
+            "kano_dracai_of_aether": "Break the court mage's seals",
+            "arakni_web_of_deceit": "Follow the web of lies",
+            "kassai_of_the_golden_sand": "Cross the mercenaries' bridge"
+          },
+          {
+            "fai_rising_rebellion": "Cut through the rebel lines",
+            "cindra_dracai_of_retribution": "Stand against the royal reprisal"
+          },
+          {
+            "arakni_solitary_confinement": "Search the palace cells",
+            "iyslander": "Hold the north road against the frost raiders"
+          },
+          {
+            "arakni_huntsman": {
+              "route": "Corner the assassin on the caldera's edge",
+              "threat": "Arakni is the deadliest assassin in Rathe. Don't let your life run low before this fight."
+            }
+          }
+        ],
+        "detours": {
+          "2": {
+            "emperor_dracai_of_aesir": {
+              "route": "Slip into the Emperor's chambers",
+              "gold": 6,
+              "reward": "rogue709",
+              "threat": "The Emperor is a Warrior and a Wizard. His spells deal arcane damage."
+            }
+          }
+        }
+      }
     }
   },
   "opponents": {
@@ -448,6 +537,365 @@
         "pack_hunt_blue": 5,
         "wrecker_romp_blue": 5,
         "barraging_big_horn_blue": 4
+      }
+    },
+    "kano": {
+      "name": "Kano, the court's apprentice",
+      "health": 12,
+      "dialogue": {
+        "intro": "A young mage bars the Aether gate. He won't let a stranger near the court without a test of power.",
+        "victory": "Kano lowers his staff and waves you through the gate."
+      },
+      "gear": [
+        "crucible_of_aetherweave"
+      ],
+      "cards": {
+        "painful_premonition_red": 4,
+        "eternal_inferno_red": 3,
+        "scalding_rain_red": 3,
+        "trailblazing_aether_red": 3,
+        "sonic_boom_yellow": 3,
+        "pop_the_bubble_yellow": 3,
+        "tempest_aurora_blue": 3
+      }
+    },
+    "kassai_cintari_sellsword": {
+      "name": "Kassai, Cintari Sellsword",
+      "health": 13,
+      "dialogue": {
+        "intro": "A sellsword guards the caravan road, and her toll is a fight.",
+        "victory": "Kassai sheathes her sabers. The caravan road is yours."
+      },
+      "gear": [
+        "cintari_saber",
+        "cintari_saber"
+      ],
+      "cards": {
+        "plow_through_red": 4,
+        "engaged_swiftblade_red": 3,
+        "precision_press_red": 3,
+        "twist_and_turn_red": 3,
+        "diced_yellow": 3,
+        "in_the_swing_yellow": 3,
+        "take_the_upper_hand_blue": 3
+      }
+    },
+    "dromai": {
+      "name": "Dromai at the ash shrine",
+      "health": 13,
+      "dialogue": {
+        "intro": "Dromai looks up from her ash drawings. The dragons she sketched begin to move.",
+        "victory": "The ash dragons crumble. Dromai lets you pass the shrine."
+      },
+      "gear": [
+        "storm_of_sandikai"
+      ],
+      "cards": {
+        "billowing_mirage_red": 4,
+        "dust_from_the_red_desert_red": 3,
+        "sweeping_blow_red": 3,
+        "dust_from_the_chrome_caverns_red": 3,
+        "billowing_mirage_yellow": 3,
+        "sweeping_blow_yellow": 3,
+        "billowing_mirage_blue": 3
+      }
+    },
+    "fai": {
+      "name": "Fai of the rebellion",
+      "health": 15,
+      "dialogue": {
+        "intro": "The rebels' firebrand blocks the road through the lava fields. To him, any stranger near the palace is the Emperor's spy.",
+        "victory": "Fai backs off into the smoke, calling his rebels after him."
+      },
+      "gear": [
+        "searing_emberblade"
+      ],
+      "cards": {
+        "mark_with_magma_red": 3,
+        "lava_vein_loyalty_red": 3,
+        "mounting_anger_red": 3,
+        "enflame_the_firebrand_red": 3,
+        "mounting_anger_yellow": 3,
+        "rise_from_the_ashes_yellow": 3,
+        "cinderskin_devotion_blue": 3,
+        "engulfing_flamewave_blue": 3
+      }
+    },
+    "cindra": {
+      "name": "Cindra of the royal guard",
+      "health": 15,
+      "dialogue": {
+        "intro": "A royal guard waits on the palace stairs. Petitioners who come uninvited leave in ash.",
+        "victory": "Cindra steps aside, her eyes still on you."
+      },
+      "gear": [
+        "kunai_of_retribution",
+        "kunai_of_retribution"
+      ],
+      "cards": {
+        "rising_resentment_red": 3,
+        "enflame_the_firebrand_red": 3,
+        "soaring_strike_red": 3,
+        "spreading_flames_red": 3,
+        "mounting_anger_yellow": 3,
+        "rising_resentment_yellow": 3,
+        "brand_with_cinderclaw_blue": 3,
+        "cinderskin_devotion_blue": 3
+      }
+    },
+    "uzuri": {
+      "name": "Uzuri in the bazaar",
+      "health": 16,
+      "dialogue": {
+        "intro": "A shadow follows you through the bazaar. When you turn, she is already holding a knife.",
+        "victory": "Uzuri melts into the crowd. Whoever hired her will find another blade."
+      },
+      "gear": [
+        "nerve_scalpel",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "annihilate_the_armed_red": 3,
+        "mist_hunter_red": 3,
+        "plunder_the_poor_red": 3,
+        "spike_with_bloodrot_red": 3,
+        "eradicate_yellow": 3,
+        "malign_yellow": 3,
+        "orb_weaver_spinneret_blue": 3,
+        "unmake_the_underlings_blue": 3
+      }
+    },
+    "fang": {
+      "name": "Fang, the Emperor's blade",
+      "health": 16,
+      "dialogue": {
+        "intro": "The Emperor's own blade stands before the throne room. He doesn't care who you are.",
+        "victory": "Fang lowers his sword. Inside the throne room, the bells start to ring."
+      },
+      "gear": [
+        "obsidian_fire_vein",
+        "obsidian_fire_vein"
+      ],
+      "cards": {
+        "endear_devotion_red": 3,
+        "imperial_intent_red": 3,
+        "blistering_blade_red": 3,
+        "sizzling_steel_red": 3,
+        "out_for_blood_yellow": 3,
+        "ironsong_determination_yellow": 3,
+        "knife_through_butter_blue": 3,
+        "glint_the_quicksilver_blue": 3
+      }
+    },
+    "kano_dracai_of_aether": {
+      "name": "Kano, Dracai of Aether",
+      "health": 18,
+      "dialogue": {
+        "intro": "The Emperor is dead. His court mage has sealed the palace and blames every outsider.",
+        "victory": "Kano's seals break. The palace doors swing open."
+      },
+      "gear": [
+        "surgent_aethertide",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "rousing_aether_red": 4,
+        "perennial_aetherbloom_red": 4,
+        "scalding_rain_red": 3,
+        "prognosticate_red": 3,
+        "index_red": 3,
+        "rousing_aether_yellow": 3,
+        "blessing_of_aether_yellow": 3,
+        "stir_the_aetherwinds_blue": 3
+      }
+    },
+    "arakni_web_of_deceit": {
+      "name": "Arakni, Web of Deceit",
+      "health": 17,
+      "dialogue": {
+        "intro": "Silk lines the corridors. Someone has woven a web of lies around the Emperor's death.",
+        "victory": "The web tears. One thread leads down, towards the palace cells."
+      },
+      "gear": [
+        "hunters_klaive",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "bonds_of_attraction_red": 4,
+        "scuttle_the_canal_red": 4,
+        "spike_with_inertia_red": 3,
+        "mark_of_the_funnel_web_red": 3,
+        "annihilate_the_armed_red": 3,
+        "pick_to_pieces_yellow": 3,
+        "eradicate_yellow": 3,
+        "art_of_desire_mind_blue": 3
+      }
+    },
+    "kassai_of_the_golden_sand": {
+      "name": "Kassai of the Golden Sand",
+      "health": 18,
+      "dialogue": {
+        "intro": "With the Emperor dead, mercenaries hold the bridges for whoever pays most.",
+        "victory": "Kassai pockets her gold and opens the bridge."
+      },
+      "gear": [
+        "hot_streak",
+        "parry_blade",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "steel_on_steel_red": 4,
+        "rout_red": 4,
+        "spill_blood_red": 3,
+        "flurry_stance_red": 3,
+        "unsheathed_red": 3,
+        "twinning_blade_yellow": 3,
+        "agile_engagement_yellow": 3,
+        "steelblade_shunt_blue": 3
+      }
+    },
+    "fai_rising_rebellion": {
+      "name": "Fai, Rising Rebellion",
+      "health": 20,
+      "dialogue": {
+        "intro": "The rebellion has risen across Volcor. Fai leads the charge, and you stand in the way.",
+        "victory": "Fai's rebels sweep past, towards the palace."
+      },
+      "gear": [
+        "searing_emberblade",
+        "ironrot_helm",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "hot_on_their_heels_red": 4,
+        "ignite_red": 3,
+        "mounting_anger_red": 3,
+        "combustion_point_red": 3,
+        "rising_resentment_red": 3,
+        "engulfing_flamewave_yellow": 3,
+        "soaring_strike_yellow": 3,
+        "soaring_strike_blue": 3,
+        "engulfing_flamewave_blue": 3
+      }
+    },
+    "cindra_dracai_of_retribution": {
+      "name": "Cindra, Dracai of Retribution",
+      "health": 20,
+      "dialogue": {
+        "intro": "The crown strikes back. Cindra leads the royal reprisal through the burning streets.",
+        "victory": "Cindra turns away to hunt the Emperor's killer herself."
+      },
+      "gear": [
+        "kunai_of_retribution",
+        "kunai_of_retribution",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "engulfing_flamewave_red": 4,
+        "soaring_strike_red": 3,
+        "spreading_flames_red": 3,
+        "brand_with_cinderclaw_red": 3,
+        "blood_runs_deep_red": 3,
+        "engulfing_flamewave_yellow": 3,
+        "rising_resentment_yellow": 3,
+        "mounting_anger_blue": 3,
+        "rising_resentment_blue": 3
+      }
+    },
+    "arakni_solitary_confinement": {
+      "name": "Arakni in the palace cells",
+      "health": 19,
+      "dialogue": {
+        "intro": "The palace cells are empty but one. The prisoner inside has been expecting you.",
+        "victory": "The cell door swings open. A trail of silk leads up the caldera."
+      },
+      "gear": [
+        "mark_of_the_huntsman",
+        "ironrot_gauntlet"
+      ],
+      "cards": {
+        "plunder_the_poor_red": 4,
+        "already_dead_red": 3,
+        "rob_the_rich_red": 3,
+        "impulsive_desire_red": 3,
+        "double_trouble_red": 3,
+        "annihilate_the_armed_yellow": 3,
+        "spreading_plague_yellow": 3,
+        "rob_the_rich_blue": 3,
+        "wither_blue": 3
+      }
+    },
+    "iyslander": {
+      "name": "Iyslander's frost raiders",
+      "health": 19,
+      "dialogue": {
+        "intro": "Frost raiders from Isenloft have come down while Volcor is at war with itself.",
+        "victory": "Iyslander's storm breaks and the raiders pull back to the north."
+      },
+      "gear": [
+        "aether_conduit",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "aether_hail_red": 4,
+        "succumb_to_winter_red": 3,
+        "polar_cap_red": 3,
+        "ice_bolt_red": 3,
+        "encase_red": 3,
+        "polar_cap_yellow": 3,
+        "brain_freeze_yellow": 3,
+        "succumb_to_winter_blue": 3,
+        "icebind_blue": 3
+      }
+    },
+    "arakni_huntsman": {
+      "name": "Arakni, Huntsman",
+      "health": 22,
+      "dialogue": {
+        "intro": "At the caldera's edge, the assassin waits. Arakni killed the Emperor, and you are next on the list.",
+        "victory": "Arakni vanishes into the smoke. The empire burns, but no aid will come for Solana from here."
+      },
+      "gear": [
+        "hunters_klaive",
+        "hunters_klaive",
+        "ironrot_helm",
+        "ironrot_plate",
+        "ironrot_gauntlet",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "plunge_the_prospect_red": 3,
+        "plunder_the_poor_red": 3,
+        "sedate_red": 3,
+        "deadly_spinneret_red": 3,
+        "razors_edge_red": 3,
+        "tarantula_toxin_red": 3,
+        "desires_of_flesh_yellow": 3,
+        "double_trouble_yellow": 3,
+        "desires_of_flesh_blue": 3,
+        "scuttle_the_canal_blue": 3
+      }
+    },
+    "emperor_dracai_of_aesir": {
+      "name": "Emperor Dracai of Aesir",
+      "health": 15,
+      "dialogue": {
+        "intro": "The Emperor wakes to find a stranger at his door. He mistakes you for the assassin.",
+        "victory": "The Emperor stays his hand, but he has already let the real killer in."
+      },
+      "gear": [
+        "volzar_the_lightning_rod"
+      ],
+      "cards": {
+        "command_and_conquer_red": 2,
+        "for_the_emperor_red": 3,
+        "imperial_intent_red": 3,
+        "blistering_blade_red": 3,
+        "sizzling_steel_red": 3,
+        "draco_fire_red": 3,
+        "scalding_rain_red": 3,
+        "blessing_of_aether_red": 2,
+        "sonic_boom_yellow": 3
       }
     }
   }
