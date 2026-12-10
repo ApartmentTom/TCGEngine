@@ -516,6 +516,7 @@ function FaBWTRCardDiscarded(int $player, string $cardID, int $uid = 0, ?object 
     if (FaBHVYOwnedPower($player,(object)['CardID'=>$cardID]) < 6) return;
     if(FaBHVYHero($player,'kayo')&&!FaBHVYHero($player,'kayo_berserker_runt')&&intval(GetTurnPlayer())===$player&&GetCurrentPhase()==='MAIN'&&!FaBHVYCount($player,'KAYO_DISCARD')){FaBHVYAdd($player,'KAYO_DISCARD');FaBHVYToken($player,'might',1,$player,false);}
     FaBCRUAdd($player,'DISCARD_SIX');
+    if(!empty(FaBGetState()['roguelikeRun'])&&function_exists('FaBRoguelikeMasksDiscardSix'))FaBRoguelikeMasksDiscardSix($player);
     $hero = GetHero($player); $heroID = (string)($hero[0]->CardID ?? '');
     if (FaBWTRHeroActive($player) && in_array($heroID, ['rhinar','rhinar_reckless_rampage'], true) && intval(GetTurnPlayer()) === $player && GetCurrentPhase()==='MAIN') {
         FaBRequestIntimidate($player);

@@ -11,7 +11,7 @@ function FaBHVYGold(int $p): string {
 }
 function FaBHVYDestroyGold(int $p,string $r): bool {
     if(!in_array($r,explode('&',FaBHVYGold($p)),true))return false;
-    $f=FaBIdentityFromMZ($r);if(!$f)return false;FaBMONDestroy(intval($f['object']->UniqueID));return true;
+    $f=FaBIdentityFromMZ($r);if(!$f)return false;$gold=FaBWTRBase($f['object']->CardID)==='gold';FaBMONDestroy(intval($f['object']->UniqueID));if($gold)if(!empty(FaBGetState()['roguelikeRun'])&&function_exists('FaBRoguelikeMasksGoldDestroyed'))FaBRoguelikeMasksGoldDestroyed($p);return true;
 }
 function FaBHVYActionSource(): bool {
     $f=FaBIdentityFromMZ((string)DecisionQueueController::GetVariable('mzID'));
@@ -27,7 +27,7 @@ function FaBHVYToken(int $p,string $id,int $n=1,?int $controller=null,?bool $act
     $first=null;for($i=0;$i<max(0,$n);++$i){$o=FaBWTRCreateArena($p,$id,true,$owner);$first??=$o;}
     if($n>0&&$id==='runechant')FaBIARCreatedRunes($p,$n);
     if($n>0&&in_array($id,['agility','confidence','toughness','might','vigor'],true))FaBHVYAdd($p,'CONTROLLED_'.$id);
-    if($n>0&&$id==='gold'&&$controller===$p&&FaBHVYHero($p,'victor_goldmane')&&!FaBHVYCount($p,'VICTOR_DRAW')&&in_array(GetCurrentPhase(),['MAIN','END'],true)) {
+    if($n>0&&$id==='gold'&&$controller===$p&&(FaBHVYHero($p,'victor_goldmane')||(function_exists('FaBRoguelikeHasMask')&&FaBRoguelikeHasMask($p,'high_and_mighty')))&&!FaBHVYCount($p,'VICTOR_DRAW')&&in_array(GetCurrentPhase(),['MAIN','END'],true)) {
         FaBHVYAdd($p,'VICTOR_DRAW');DoDrawCard($p,1);
     }
     return $first;

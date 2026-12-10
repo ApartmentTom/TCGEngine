@@ -85,6 +85,7 @@ FaBSetState($initialState);
 if ($roguelike !== null) {
     FaBRoguelikeSetup(2);
     FaBRoguelikeEquipPowers(1, $roguelike['powers'] ?? []);
+    FaBRoguelikeMasksSetup(1);
 }
 // Run setup continuations only after every seat exists, before normal turn play.
 DecisionQueueController::SuspendAutoAdvance();

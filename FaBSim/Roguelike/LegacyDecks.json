@@ -40,6 +40,11 @@
     "vynnset": ["vynnset",["bloodfrenzy_gloomblade_red","rift_bind_red","seeds_of_agony_yellow","enshrine_sin_blue","shadowake_gloomblade_yellow","otherworldly_sins_red"]],
     "kassai": ["kassai",["draw_swords_red","draw_swords_yellow","driving_blade_red","out_for_blood_red","ironsong_response_yellow","biting_blade_blue"]],
     "olympia": ["olympia",["edge_ahead_red","hold_em_red","take_the_upper_hand_red","agile_engagement_red","vigorous_engagement_yellow","display_of_craftsmanship_blue"]],
-    "fang": ["fang",["hunt_a_killer_red","sworn_vengeance_red","point_of_engagement_blue","knife_through_butter_blue","blistering_blade_red","imperial_intent_red"]]
+    "fang": ["fang",["hunt_a_killer_red","sworn_vengeance_red","point_of_engagement_blue","knife_through_butter_blue","blistering_blade_red","imperial_intent_red"]],
+    "boltyn": ["boltyn",["bolt_of_courage_red","express_lightning_red","light_the_way_red","engulfing_light_yellow","take_flight_yellow","battlefield_blitz_yellow"]],
+    "prism": ["prism",["herald_of_protection_red","herald_of_rebirth_red","wartune_herald_red","herald_of_tenacity_yellow","spectral_prowler_red","celestial_resolve_blue"]],
+    "kayo": ["kayo",["pack_hunt_red","bare_fangs_red","predatory_assault_red","madcap_charger_red","high_pitched_howl_red","primeval_bellow_red"]],
+    "betsy": ["betsy",["big_bop_red","bigger_than_big_red","wallop_red","thunk_yellow","clash_of_mountains_yellow","edge_of_their_seats_red"]],
+    "victor_goldmane": ["victor_goldmane",["clash_of_mountains_red","strike_gold_red","performance_bonus_red","crush_the_weak_red","cartilage_crush_yellow","emerging_power_red"]]
   }
 }

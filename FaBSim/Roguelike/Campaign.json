@@ -156,25 +156,25 @@
    "face": "boltyn",
    "name": "Lion's Charge",
    "text": "Your first attack each turn gets +1 power while it is defended by an attack action card.",
-   "implemented": false
+   "implemented": true
   },
   "hand_of_sol": {
    "face": "boltyn",
    "name": "Hand of Sol",
    "text": "Start each match with a Courage token.",
-   "implemented": false
+   "implemented": true
   },
   "heralds_ward": {
    "face": "prism",
    "name": "Herald's Ward",
    "text": "Start each match with a Spectral Shield token.",
-   "implemented": false
+   "implemented": true
   },
   "radiant_veil": {
    "face": "prism",
    "name": "Radiant Veil",
    "text": "The first time each turn you would be dealt 3 or more damage, prevent 1 of it.",
-   "implemented": false
+   "implemented": true
   },
   "runic_reservoir": {
    "face": "viserai",
@@ -468,13 +468,13 @@
    "face": "kayo",
    "name": "Runt's Fury",
    "text": "The first time you discard a card with 6 or more power each turn, create a Might token.",
-   "implemented": false
+   "implemented": true
   },
   "born_fighting": {
    "face": "kayo",
    "name": "Born Fighting",
    "text": "Start each match with a Might token.",
-   "implemented": false
+   "implemented": true
   },
   "prized_fighter": {
    "face": "olympia",
@@ -492,25 +492,25 @@
    "face": "betsy",
    "name": "Wrecking Ball",
    "text": "Your attacks with cost 3 or more get overpower.",
-   "implemented": false
+   "implemented": true
   },
   "all_in": {
    "face": "betsy",
    "name": "All In",
    "text": "The first time each turn you destroy a Gold token, your next attack this turn gets +2 power.",
-   "implemented": false
+   "implemented": true
   },
   "high_and_mighty": {
    "face": "victor_goldmane",
    "name": "High and Mighty",
    "text": "The first time each turn you create a Gold token, draw a card.",
-   "implemented": false
+   "implemented": true
   },
   "old_money": {
    "face": "victor_goldmane",
    "name": "Old Money",
    "text": "Start each match with a Gold token.",
-   "implemented": false
+   "implemented": true
   },
   "shooting_star": {
    "face": "aurora",

@@ -232,6 +232,13 @@ function FaBRoguelikeMasksAttack(int $player, object $attack): void {
             FaBWTRTag($attack, 'GO_AGAIN');
         }
     }
+    // Lion's Charge (Boltyn): marks your first attack each turn; the power check looks at its defenders.
+    if (FaBRoguelikeHasMask($player, 'lions_charge') && !FaBARCEffect($player, 'ROGUE_MASK_LION')) {
+        FaBWTRAddEffect($player, 'ROGUE_MASK_LION', 1);
+        FaBWTRTag($attack, 'ROGUE_MASK_LION');
+    }
+    // Wrecking Ball (Betsy): your attacks with cost 3 or more get overpower.
+    if (FaBRoguelikeHasMask($player, 'wrecking_ball') && intval(CardCost($attack->CardID)) >= 3) FaBWTRTag($attack, 'OVERPOWER');
 }
 
 function FaBRoguelikeMasksHit(int $player, object $attack): void {
@@ -247,6 +254,14 @@ function FaBRoguelikeMasksPower(int $player, object $attack): int {
     $points = 0;
     // Champion's Purse (Olympia): your attacks get +1 power while you control 2 or more Gold tokens.
     if (FaBRoguelikeHasMask($player, 'champions_purse') && count(array_filter(explode('&', FaBHVYGold($player)))) >= 2) ++$points;
+    // Lion's Charge (Boltyn): +1 while your first attack this turn is defended by an attack action card.
+    if (in_array('ROGUE_MASK_LION', (array)($attack->TurnEffects ?? []), true)) {
+        $link = intval($attack->ChainLink ?? FaBGetState()['chainLink'] ?? 0);
+        foreach (FaBLiveSeats() as $seat) foreach (FaBChoiceRefs($seat, 'CombatChain') as $ref) {
+            $card = FaBIdentityFromMZ($ref)['object'] ?? null;
+            if ($card && ($card->Role ?? '') === 'DEFENSE' && intval($card->ChainLink ?? 0) === $link && FaBWTRIsAttackAction($card)) { ++$points; break 2; }
+        }
+    }
     return $points;
 }
 
@@ -255,5 +270,37 @@ function FaBRoguelikeMasksWagerWon(int $player): void {
     if (FaBRoguelikeHasMask($player, 'prized_fighter') && !FaBARCEffect($player, 'ROGUE_MASK_PRIZED')) {
         FaBWTRAddEffect($player, 'ROGUE_MASK_PRIZED', 1);
         FaBHVYToken($player, 'gold', 1, $player, false);
+    }
+}
+
+// Start-of-match masks: a token in play before the first turn.
+function FaBRoguelikeMasksSetup(int $player): void {
+    foreach (['hand_of_sol' => 'courage', 'heralds_ward' => 'spectral_shield', 'born_fighting' => 'might', 'old_money' => 'gold'] as $mask => $token) {
+        if (FaBRoguelikeHasMask($player, $mask)) FaBWTRCreateArena($player, $token, true);
+    }
+}
+
+function FaBRoguelikeMasksPrevent(int $player, int $amount): int {
+    // Radiant Veil (Prism): the first time each turn you would be dealt 3 or more damage, prevent 1 of it.
+    if ($amount >= 3 && FaBRoguelikeHasMask($player, 'radiant_veil') && !FaBARCEffect($player, 'ROGUE_MASK_VEIL')) {
+        FaBWTRAddEffect($player, 'ROGUE_MASK_VEIL', 1);
+        return $amount - 1;
+    }
+    return $amount;
+}
+
+function FaBRoguelikeMasksDiscardSix(int $player): void {
+    // Runt's Fury (Kayo): the first time you discard a card with 6 or more power each turn, create a Might token.
+    if (FaBRoguelikeHasMask($player, 'runts_fury') && !FaBARCEffect($player, 'ROGUE_MASK_RUNT')) {
+        FaBWTRAddEffect($player, 'ROGUE_MASK_RUNT', 1);
+        FaBHVYToken($player, 'might', 1, $player, false);
+    }
+}
+
+function FaBRoguelikeMasksGoldDestroyed(int $player): void {
+    // All In (Betsy): the first time each turn you destroy a Gold token, your next attack this turn gets +2 power.
+    if (FaBRoguelikeHasMask($player, 'all_in') && !FaBARCEffect($player, 'ROGUE_MASK_ALLIN')) {
+        FaBWTRAddEffect($player, 'ROGUE_MASK_ALLIN', 1);
+        FaBWTRAddEffect($player, 'NEXT_ATTACK', 2);
     }
 }

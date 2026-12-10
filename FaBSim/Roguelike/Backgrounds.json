@@ -66,5 +66,30 @@
     "royal_guard": ["The Royal Guard",["obsidian_fire_vein","obsidian_fire_vein"],["hunt_a_killer_blue","sworn_vengeance_blue","knife_through_butter_red","searing_gaze_red","stabbing_pain_red","sizzling_steel_red"]],
     "dragons_claw": ["The Dragon's Claw",["claw_of_vynserakai","obsidian_fire_vein"],["point_of_engagement_red","hunt_a_killer_yellow","sworn_vengeance_blue","hunt_a_killer_blue","smoldering_steel_red","searing_gaze_red"]],
     "quicksilver_hunter": ["The Quicksilver Hunter",["quicksilver_dagger","obsidian_fire_vein"],["knife_through_butter_yellow","hunt_a_killer_blue","sworn_vengeance_blue","point_of_engagement_blue","stabbing_pain_red","endear_devotion_red"]]
+  },
+  "boltyn": {
+    "raydns_squire": ["The Raydn Squire",["raydn_duskbane"],["cross_the_line_red","glaring_impact_red","valiant_thrust_yellow","bolt_of_courage_yellow","beaming_bravado_red","light_the_way_blue"]],
+    "dawn_lancer": ["The Dawn Lancer",["dawnblade"],["express_lightning_yellow","take_flight_red","battlefield_blitz_red","engulfing_light_red","glaring_impact_yellow","bolt_of_courage_blue"]],
+    "beacon_bearer": ["The Beacon Bearer",["beaming_blade"],["beaming_bravado_yellow","cross_the_line_yellow","valiant_thrust_red","express_lightning_blue","light_the_way_yellow","take_flight_blue"]]
+  },
+  "prism": {
+    "luminous_herald": ["The Luminous Herald",["luminaris"],["herald_of_ravages_red","herald_of_triumph_yellow","angelic_descent_red","celestial_reprimand_yellow","wartune_herald_yellow","herald_of_protection_blue"]],
+    "seer_of_reality": ["The Seer of Reality",["iris_of_reality"],["phantasmal_haze_red","spectral_rider_red","power_of_make_believe_yellow","coalescence_mirage_red","shimmering_specter_yellow","veiled_intentions_blue"]],
+    "refracted_mind": ["The Refracted Mind",["reality_refractor"],["spectral_prowler_yellow","coalescence_mirage_yellow","phantasmal_haze_yellow","herald_of_rebirth_blue","spectral_manifestations_red","vengeful_apparition_blue"]]
+  },
+  "kayo": {
+    "mandible_brawler": ["The Mandible Brawler",["mandible_claw"],["aggressive_pounce_red","bear_hug_red","beast_mode_yellow","pound_town_red","bonebreaker_bellow_yellow","flex_strength_blue"]],
+    "savage_runt": ["The Savage Runt",["savage_claw"],["headstrong_stampede_red","assault_and_battery_red","buckwild_yellow","give_em_a_piece_of_your_mind_red","awakening_bellow_red","madcap_charger_blue"]],
+    "meataxe_mauler": ["The Meataxe Mauler",["mini_meataxe"],["riled_up_red","madcap_muscle_red","pulping_yellow","rawhide_rumble_red","breakneck_battery_red","pack_hunt_blue"]]
+  },
+  "betsy": {
+    "pile_driver": ["The Pile Driver",["pile_driver"],["big_bop_yellow","bigger_than_big_yellow","wallop_yellow","crush_the_weak_red","cartilage_crush_red","tension_in_the_air_blue"]],
+    "anvilheim_hauler": ["The Anvilheim Hauler",["sledge_of_anvilheim"],["thunk_red","clash_of_mountains_red","buckling_blow_red","crush_confidence_red","grind_them_down_yellow","emerging_power_blue"]],
+    "high_riser": ["The High Riser",["high_riser"],["big_bop_blue","bigger_than_big_blue","wallop_blue","command_respect_red","concuss_red","stonewall_confidence_yellow"]]
+  },
+  "victor_goldmane": {
+    "goldmane_heir": ["The Goldmane Heir",["millers_grindstone","aurum_aegis"],["strike_gold_yellow","performance_bonus_yellow","clash_of_mountains_yellow","debilitate_yellow","grind_them_down_red","withstand_blue"]],
+    "iron_wall": ["The Iron Wall",["shield_beater"],["flatten_the_field_red","rubble_raiser_red","strike_gold_blue","command_respect_yellow","steadfast_blue","buckling_blow_red"]],
+    "arena_patron": ["The Arena Patron",["titans_fist"],["concuss_red","thump_red","performance_bonus_blue","clash_of_mountains_blue","buckling_blow_yellow","starting_stake_yellow"]]
   }
 }

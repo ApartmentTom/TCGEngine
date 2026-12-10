@@ -2678,6 +2678,7 @@ function DoDamage($player, $sourceMZ, $targetPlayer, $amount, $damageType = 'PHY
     if($damageType==='ARCANE')$amount=FaBROSShelterFallback($targetPlayer,$amount,false);
     $beforePrevention=$amount;$amount=FaBDYNWard($targetPlayer,$amount);$amount=FaBOUTVambrace($beforePrevention,$amount,(string)$damageType);
     $beforePrevention=$amount;$amount=FaBMONPrevent($targetPlayer,$amount);$amount=FaBOUTVambrace($beforePrevention,$amount,(string)$damageType);
+    if(!empty(FaBGetState()['roguelikeRun'])&&function_exists('FaBRoguelikeMasksPrevent'))$amount=FaBRoguelikeMasksPrevent(intval($targetPlayer),intval($amount));
     $beforePrevention=$amount;$amount=FaBBoltynPrevent($targetPlayer,$amount);$amount=FaBOUTVambrace($beforePrevention,$amount,(string)$damageType);
     }
     if($amount>0)FaBCRUAdd($targetPlayer,'DAMAGED',$amount);

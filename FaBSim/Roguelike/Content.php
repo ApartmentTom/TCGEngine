@@ -155,6 +155,11 @@ function FaBRoguelikeContent(): array {
         'kassai' => ['blood_on_her_hands_yellow', 'raise_an_army_yellow', 'blade_flurry_red', 'twinning_blade_yellow', 'swordmasters_shine_red', 'glint_the_quicksilver_blue', 'out_for_blood_yellow', 'slice_and_dice_red'],
         'olympia' => ['up_the_ante_blue', 'visit_the_golden_anvil_blue', 'commanding_performance_red', 'fatal_engagement_yellow', 'escalate_bloodshed_red', 'cut_the_deck_red', 'spoils_of_war_red', 'toe_the_line_red'],
         'fang' => ['hunts_end_red', 'fresh_from_the_forge_red', 'long_whisker_loyalty_red', 'affirm_loyalty_red', 'fire_and_brimstone_red', 'endear_devotion_red', 'searing_gaze_red', 'stabbing_pain_red'],
+        'boltyn' => ['lumina_ascension_yellow', 'v_of_the_vanguard_yellow', 'bolting_blade_yellow', 'spirit_of_war_red', 'banneret_of_courage_yellow', 'bravery_of_the_blade_red', 'battlefield_beacon_yellow', 'beckoning_light_red'],
+        'prism' => ['arc_light_sentinel_yellow', 'herald_of_judgment_yellow', 'herald_of_erudition_yellow', 'herald_of_sekem_red', 'herald_of_victoria_yellow', 'merciful_retribution_yellow', 'war_cry_of_themis_yellow', 'herald_of_triumph_red'],
+        'kayo' => ['ready_to_roll_blue', 'reckless_charge_blue', 'massacre_red', 'beast_within_yellow', 'bam_bam_yellow', 'feral_instinct_yellow', 'challenge_the_alpha_yellow', 'reckless_stampede_red'],
+        'betsy' => ['bet_big_red', 'drink_em_under_the_table_red', 'pec_perfect_red', 'clash_of_bravado_yellow', 'trounce_red', 'debilitate_red', 'chokeslam_red', 'thunder_quake_red'],
+        'victor_goldmane' => ['the_golden_son_yellow', 'visit_goldmane_estate_blue', 'clash_of_bravado_yellow', 'clash_of_heads_yellow', 'clash_of_chests_yellow', 'imperial_ledger_red', 'fools_gold_yellow', 'pec_perfect_red'],
     ];
     $heroes = [];
     foreach ($source['starters'] as $id => [$hero, $cards]) {
@@ -163,7 +168,7 @@ function FaBRoguelikeContent(): array {
         foreach ($backgrounds[$id] as $key => [$name, $gear, $extra]) {
             $heroBackgrounds[$key] = ['name' => $name, 'gear' => $gear, 'cards' => $extra];
         }
-        $heroes[$id] = ['name' => ucfirst($id), 'hero' => $hero, 'startHealth' => (int)CardHealth($hero), 'core' => $cards,
+        $heroes[$id] = ['name' => ucwords(str_replace('_', ' ', $id)), 'hero' => $hero, 'startHealth' => (int)CardHealth($hero), 'core' => $cards,
             'backgrounds' => $heroBackgrounds, 'rewards' => $rewardPools[$id]];
     }
     $routes = [
