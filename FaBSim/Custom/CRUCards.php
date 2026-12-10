@@ -43,6 +43,7 @@ function FaBCRUGainLife(int $p,int $n): void {
     if(FaBPENReplaceGain($p,$n))return;
     $gained = FaBApplyLifeGain($p, $n);
     if ($gained > 0) FaBROSLife($p, $gained);
+    if ($gained > 0) if(!empty(FaBGetState()['roguelikeRun'])&&function_exists('FaBRoguelikeMasksGainedLife'))FaBRoguelikeMasksGainedLife($p, $gained);
 }
 function FaBCRUKavdaen(): void {
     $seats=FaBLiveSeats();if(count($seats)<2)return;

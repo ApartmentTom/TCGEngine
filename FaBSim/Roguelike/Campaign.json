@@ -52,13 +52,16 @@
   "demonastery": {
    "name": "The Demonastery",
    "moment": "The War of the Monarchs: inside the Demonastery",
-   "available": false,
+   "available": true,
    "faces": [
     "viserai",
     "vynnset",
     "levia",
     "chane"
-   ]
+   ],
+   "act": "demonastery",
+   "intro": "Before the siege of Solana can be broken, someone has to learn what the Shadow is planning. Shiyana takes a face the Demonastery will let through its gates.",
+   "complete": "Chane falls back into shadow. Shiyana slips out of the Demonastery carrying its secrets, and the siege of Solana can be fought on better terms."
   },
   "volcor": {
    "name": "Volcor",
@@ -79,14 +82,17 @@
   "misteria": {
    "name": "Misteria",
    "moment": "Part the Mistveil: the veil thins",
-   "available": false,
+   "available": true,
    "faces": [
     "enigma",
     "zen",
     "nuu",
     "katsu",
     "benji"
-   ]
+   ],
+   "act": "misteria",
+   "intro": "Volcor may not be the only place to find allies. In Misteria's mountains, the monks have powers Solana could use. Shiyana takes a face the monasteries will open their doors to.",
+   "complete": "Nuu fades back into the mist. The monks of Misteria have their own war with the spirits to fight; Solana will have to manage without them."
   },
   "metrix": {
    "name": "Metrix",
@@ -134,7 +140,7 @@
   "aria": {
    "name": "Aria",
    "moment": "Rosetta and the omens in the sky",
-   "available": false,
+   "available": true,
    "faces": [
     "aurora",
     "oscilio",
@@ -145,7 +151,10 @@
     "oldhim",
     "iyslander",
     "bravo"
-   ]
+   ],
+   "act": "aria",
+   "intro": "For its last stand, Solana needs more than soldiers. In Aria, the elements themselves can be called to war. Shiyana takes the face of one of Aria's champions.",
+   "complete": "Oldhim has seen what Shiyana is under every face, and still he lets her go. Aria's storms will gather over Solana."
   }
  },
  "masks": {
@@ -189,49 +198,49 @@
    "face": "viserai",
    "name": "Runic Reservoir",
    "text": "Start each match with 2 Runechant tokens.",
-   "implemented": false
+   "implemented": true
   },
   "sutcliffes_design": {
    "face": "viserai",
    "name": "Sutcliffe's Design",
    "text": "At the end of your turn, if you played 2 or more non-attack action cards this turn, create a Runechant token.",
-   "implemented": false
+   "implemented": true
   },
   "blood_offering": {
    "face": "vynnset",
    "name": "Blood Offering",
-   "text": "At the start of your turn, you may lose 1 life. If you do, create a Runechant token.",
-   "implemented": false
+   "text": "At the start of your turn, if you have more than 5 life, lose 1 life and create a Runechant token.",
+   "implemented": true
   },
   "sinners_reward": {
    "face": "vynnset",
    "name": "Sinner's Reward",
    "text": "The first time each turn a card is banished from your hand, gain 1 resource.",
-   "implemented": false
+   "implemented": true
   },
   "redeemed_hunger": {
    "face": "levia",
    "name": "Redeemed Hunger",
    "text": "Your attacks with 6 or more power get +1 power.",
-   "implemented": false
+   "implemented": true
   },
   "blasmophets_weight": {
    "face": "levia",
    "name": "Blasmophet's Weight",
    "text": "Your attacks with 6 or more power get dominate.",
-   "implemented": false
+   "implemented": true
   },
   "disciple_of_pain": {
    "face": "chane",
    "name": "Disciple of Pain",
-   "text": "At the start of your turn, you may lose 1 life. If you do, draw a card.",
-   "implemented": false
+   "text": "At the start of your turn, if you have more than 5 life, lose 1 life and draw a card.",
+   "implemented": true
   },
   "embras_bargain": {
    "face": "chane",
    "name": "Embra's Bargain",
    "text": "Your non-attack action cards cost 1 less. Whenever you play one, lose 1 life.",
-   "implemented": false
+   "implemented": true
   },
   "phoenix_ember": {
    "face": "fai",
@@ -308,62 +317,62 @@
   "ledger_of_ancestry": {
    "face": "enigma",
    "name": "Ledger of Ancestry",
-   "text": "Once per turn, pay 3: create a Spectral Shield token.",
-   "implemented": false
+   "text": "At the start of your turn, if you control no Spectral Shield token, create one.",
+   "implemented": true
   },
   "passing_spirits": {
    "face": "enigma",
    "name": "Passing Spirits",
    "text": "The first time each turn an aura you control is destroyed, draw a card.",
-   "implemented": false
+   "implemented": true
   },
   "tigers_stance": {
    "face": "zen",
    "name": "Tiger's Stance",
-   "text": "Once per turn, pay 3: create a Crouching Tiger in your hand.",
-   "implemented": false
+   "text": "Start each match with a Crouching Tiger in your hand.",
+   "implemented": true
   },
   "flowing_strikes": {
    "face": "zen",
    "name": "Flowing Strikes",
    "text": "After you play a 0-cost attack, your next attack this turn costs 1 less.",
-   "implemented": false
+   "implemented": true
   },
   "alluring_strike": {
    "face": "nuu",
    "name": "Alluring Strike",
    "text": "Your first attack each turn can't be defended by blue cards.",
-   "implemented": false
+   "implemented": true
   },
   "sustained_patron": {
    "face": "nuu",
    "name": "Sustained Patron",
    "text": "Whenever a card is banished from the opponent's deck, gain 1 life.",
-   "implemented": false
+   "implemented": true
   },
   "calm_before_the_storm": {
    "face": "katsu",
    "name": "Calm Before the Storm",
-   "text": "The first time an attack action card hits each turn, you may discard a card with cost 0. If you do, draw a card.",
-   "implemented": false
+   "text": "The first time your attack action card hits each turn, draw a card if you have a card with cost 0 in hand.",
+   "implemented": true
   },
   "mugenshi_discipline": {
    "face": "katsu",
    "name": "Mugenshi Discipline",
    "text": "Your attack action cards with cost 0 get +1 power if you've hit this turn.",
-   "implemented": false
+   "implemented": true
   },
   "piercing_wind": {
    "face": "benji",
    "name": "Piercing Wind",
    "text": "Your first attack each turn with 2 or less power can't be defended by cards from hand.",
-   "implemented": false
+   "implemented": true
   },
   "light_feet": {
    "face": "benji",
    "name": "Light Feet",
    "text": "Your attacks with 2 or less base power get +1 power.",
-   "implemented": false
+   "implemented": true
   },
   "head_start": {
    "face": "dash",
@@ -524,110 +533,110 @@
   "shooting_star": {
    "face": "aurora",
    "name": "Shooting Star",
-   "text": "Once per turn, if you've played 2 or more cards this turn, pay 2: create an Embodiment of Lightning token.",
-   "implemented": false
+   "text": "When you play your second card each turn, create an Embodiment of Lightning token.",
+   "implemented": true
   },
   "emissarys_spark": {
    "face": "aurora",
    "name": "Emissary's Spark",
    "text": "Start each match with an Embodiment of Lightning token.",
-   "implemented": false
+   "implemented": true
   },
   "constant_current": {
    "face": "oscilio",
    "name": "Constant Current",
-   "text": "Once per turn, you may discard an instant to draw a card.",
-   "implemented": false
+   "text": "The first time each turn you play an instant, draw a card.",
+   "implemented": true
   },
   "static_discharge": {
    "face": "oscilio",
    "name": "Static Discharge",
    "text": "Whenever you play an instant during the opponent's turn, deal 1 arcane damage to them.",
-   "implemented": false
+   "implemented": true
   },
   "thorn_of_the_rose": {
    "face": "verdance",
    "name": "Thorn of the Rose",
    "text": "Whenever you gain life during your turn, deal 1 arcane damage to the opposing hero.",
-   "implemented": false
+   "implemented": true
   },
   "candlehold_bloom": {
    "face": "verdance",
    "name": "Candlehold Bloom",
    "text": "Start each match with an Embodiment of Earth token.",
-   "implemented": false
+   "implemented": true
   },
   "harbingers_growth": {
    "face": "florian",
    "name": "Harbinger's Growth",
    "text": "The first time you create an aura token each turn, create an extra copy of it.",
-   "implemented": false
+   "implemented": true
   },
   "every_leaf_must_fall": {
    "face": "florian",
    "name": "Every Leaf Must Fall",
    "text": "Whenever an aura you control is destroyed, gain 1 life.",
-   "implemented": false
+   "implemented": true
   },
   "frostbite_volley": {
    "face": "lexi",
    "name": "Frostbite Volley",
    "text": "Whenever you play a card from arsenal, create a Frostbite token under the opponent's control.",
-   "implemented": false
+   "implemented": true
   },
   "huntresss_eye": {
    "face": "lexi",
    "name": "Huntress's Eye",
    "text": "Your attacks played from arsenal get +1 power.",
-   "implemented": false
+   "implemented": true
   },
   "rosetta_thorn": {
    "face": "briar",
    "name": "Rosetta Thorn",
    "text": "The second time you play a non-attack action card each turn, create an Embodiment of Lightning token.",
-   "implemented": false
+   "implemented": true
   },
   "bramble_spark": {
    "face": "briar",
    "name": "Bramble Spark",
    "text": "Once per turn, your next attack action card gets +1 power if you've played a non-attack action card this turn.",
-   "implemented": false
+   "implemented": true
   },
   "winters_wail": {
    "face": "oldhim",
    "name": "Winter's Wail",
-   "text": "Your first equipment block each turn gets +1 defense.",
-   "implemented": false
+   "text": "Your first defense reaction each turn gets +1 defense.",
+   "implemented": true
   },
   "glacial_footing": {
    "face": "oldhim",
    "name": "Glacial Footing",
    "text": "Start each match with a Frostbite token under the opponent's control.",
-   "implemented": false
+   "implemented": true
   },
   "stormbind": {
    "face": "iyslander",
    "name": "Stormbind",
    "text": "Whenever you play a blue card during the opponent's turn, create a Frostbite token under their control.",
-   "implemented": false
+   "implemented": true
   },
   "frozen_reflexes": {
    "face": "iyslander",
    "name": "Frozen Reflexes",
-   "text": "You may play blue non-attack action cards from your arsenal as though they were instants.",
-   "implemented": false
+   "text": "The first time each turn you play a blue card during the opponent's turn, draw a card.",
+   "implemented": true
   },
   "showstopper": {
    "face": "bravo",
    "name": "Showstopper",
-   "text": "Once per turn, pay 2: your attack action cards with cost 3 or more get dominate this turn.",
-   "implemented": false
+   "text": "Your attack action cards with cost 3 or more get dominate.",
+   "implemented": true
   },
   "star_of_the_show": {
    "face": "bravo",
    "name": "Star of the Show",
    "text": "Your attack action cards with cost 3 or more get +1 power.",
-   "implemented": false
+   "implemented": true
   }
  },
  "influence": {

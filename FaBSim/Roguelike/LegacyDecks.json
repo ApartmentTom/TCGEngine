@@ -51,6 +51,19 @@
     "riptide": ["riptide",["murkmire_grapnel_red","withering_shot_red","sedation_shot_red","infecting_shot_red","spellbane_trap_red","hamstring_shot_red"]],
     "maxx_nitro": ["maxx_nitro",["full_tilt_red","gas_guzzler_red","razzle_dazzle_red","lay_waste_red","out_pace_red","hyper_driver_red"]],
     "data_doll_mkii": ["data_doll_mkii",["boom_grenade_red","mini_forcefield_red","metex_red","expedite_red","hadron_collider_red","overload_script_red"]],
-    "teklovossen": ["teklovossen",["fender_bender_red","panel_beater_red","scramble_pulse_red","crankshaft_red","gas_up_red","overblast_red"]]
+    "teklovossen": ["teklovossen",["fender_bender_red","panel_beater_red","scramble_pulse_red","crankshaft_red","gas_up_red","overblast_red"]],
+    "enigma": ["enigma",["waxing_specter_red","waning_vengeance_red","waxing_specter_yellow","moon_chakra_red","haze_shelter_blue","shimmering_specter_red"]],
+    "zen": ["zen",["harmony_of_the_hunt_red","companion_of_the_claw_red","tiger_form_incantation_yellow","tiger_form_incantation_red","open_the_center_blue","flex_claws_red"]],
+    "nuu": ["nuu",["hiss_red","venomous_bite_red","tide_chakra_yellow","intimate_inducement_red","mark_of_the_funnel_web_blue","extinguish_the_flames_red"]],
+    "katsu": ["katsu",["bittering_thorns_red","head_jab_red","descendent_gustwave_yellow","grow_wings_red","twin_twisters_blue","become_the_bottle_red"]],
+    "benji": ["benji_the_piercing_wind",["descendent_gustwave_red","deadly_duo_red","bittering_thorns_yellow","qi_unleashed_red","head_jab_blue","become_the_bottle_red"]],
+    "oscilio": ["oscilio",["tap_lessons_past_red","meteoric_impact_red","tap_lessons_past_yellow","strike_twice_red","tap_lessons_past_blue","arc_ramp_red"]],
+    "verdance": ["verdance",["sowing_thorns_red","voltic_veil_red","exploding_aether_yellow","rousing_aether_red","perennial_aetherbloom_blue","singe_red"]],
+    "florian": ["florian",["stir_the_wildwood_red","rites_of_replenishment_red","explosive_growth_yellow","drowning_dire_red","drowning_dire_blue","chorus_of_rotwood_red"]],
+    "briar": ["briar",["stir_the_wildwood_red","arcanic_shockwave_red","rites_of_replenishment_yellow","stunning_swipe_red","explosive_growth_blue","singeing_flowstride_red"]],
+    "oldhim": ["oldhim",["entangle_red","log_fall_red","bracken_rap_yellow","snow_under_red","mulch_blue","glacial_footsteps_red"]],
+    "iyslander": ["iyslander",["ice_bolt_red","polar_cap_red","polar_cap_yellow","brain_freeze_red","aether_hail_blue","frosting_red"]],
+    "chane": ["chane",["shadowake_gloomblade_red","rip_through_reality_red","embrace_ursur_yellow","rifted_torment_red","shadowake_gloomblade_blue","bounding_demigon_red"]],
+    "levia": ["levia",["feeding_frenzy_red","gorging_shadowbeast_red","deadwood_rumbler_yellow","satiate_bloodthirst_red","satiate_bloodthirst_blue","shaden_swing_red"]]
   }
 }

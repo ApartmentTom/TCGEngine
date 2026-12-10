@@ -396,6 +396,265 @@
           }
         ]
       }
+    },
+    "misteria": {
+      "name": "Misteria",
+      "x": 69.5,
+      "y": 30.5,
+      "act": {
+        "title": "Misteria",
+        "background": "/TCGEngine/FaBSim/Assets/Playmats/Misteria.webp",
+        "blurb": "Climb into the misty mountains, where the veil between life and spirit is thinning.",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/Misteria.webp",
+          "alt": "Temples cling to misty mountainsides above a river valley.",
+          "text": "High in the mountains of Misteria, the veil between the living and the spirits has started to thin. The monasteries here have kept their secrets for a thousand years, and they will not share them with an outsider."
+        },
+        "story": [
+          null,
+          "The shrine gate is behind you. The mountain path climbs into the clouds.",
+          "Spirits drift between the trees. Not all of them are friendly.",
+          "At the old temples, the monks are arguing about the veil.",
+          "The higher temples are guarded by masters of the old arts.",
+          "The veil is thinnest here. The dead walk beside the living.",
+          "At the top of the mountain, someone is waiting in the mist."
+        ],
+        "travel": [
+          [
+            "tea_house",
+            "prayer_wheels"
+          ],
+          [],
+          [],
+          [
+            "healing_spring",
+            "forgotten_armoury"
+          ],
+          [
+            "scroll_library"
+          ],
+          [],
+          [
+            "spirit_shrine",
+            "cliff_path"
+          ]
+        ],
+        "rounds": [
+          {
+            "enigma": {
+              "route": "Visit the shrine gate",
+              "threat": "Enigma conjures spectral shields to protect herself."
+            },
+            "zen": {
+              "route": "Take the mountain path",
+              "threat": "Zen strings together combo attacks. Each one makes the next stronger."
+            },
+            "ira_crimson_haze": {
+              "route": "Follow the red mist",
+              "threat": "Ira is a fast, aggressive ninja."
+            }
+          },
+          {
+            "nuu": "Walk into the mist",
+            "yoji_royal_protector": "Cross the royal bridge"
+          },
+          {
+            "enigma_new_moon": "Watch the new moon rise",
+            "malice": "Cross the old graveyard"
+          },
+          {
+            "zen_tamer_of_purpose": "Climb to the tiger temple",
+            "enigma_ledger_of_ancestry": "Read the ledger of ancestors"
+          },
+          {
+            "ira_scarlet_revenger": "Answer the scarlet challenge",
+            "pleiades": "Climb the temple steps"
+          },
+          {
+            "malice_domina_of_the_dead": "Walk among the restless dead"
+          },
+          {
+            "nuu_alluring_desire": {
+              "route": "Enter the mist at the summit",
+              "threat": "Nuu attacks from hiding and banishes what you use to defend."
+            }
+          }
+        ]
+      }
+    },
+    "aria": {
+      "name": "Aria",
+      "x": 76.5,
+      "y": 48.5,
+      "act": {
+        "title": "Aria",
+        "background": "/TCGEngine/FaBSim/Assets/Playmats/Rosetta.webp",
+        "blurb": "Read the omens across Aria's skies and win the elements to Solana's cause.",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/Rosetta.webp",
+          "alt": "Rolling green hills beneath a sky streaked with stars and lightning.",
+          "text": "Strange omens fill Aria's skies. Comets fall, storms walk the hills, and the old powers of earth, ice and lightning are stirring. Somewhere among them is the strength Solana needs."
+        },
+        "story": [
+          null,
+          "The hills are alive with storms and blossoms. Every path leads past someone with power to spare.",
+          "Lightning plays across the hilltops. The storm callers are watching.",
+          "Stars fall into the valley. The stargazers want to know what they mean.",
+          "The elements are gathering. Their champions want to test you.",
+          "The omens point north, towards the cold and the old powers.",
+          "At the edge of the ice, Aria's oldest guardian is waiting."
+        ],
+        "travel": [
+          [
+            "rosetta_fair",
+            "stargazers_tower"
+          ],
+          [],
+          [],
+          [
+            "healers_grove",
+            "storm_forge"
+          ],
+          [
+            "elemental_circle"
+          ],
+          [],
+          [
+            "frozen_lake",
+            "ice_bridge"
+          ]
+        ],
+        "rounds": [
+          {
+            "oscilio": {
+              "route": "Climb the storm hill",
+              "threat": "Oscilio's spells deal arcane damage, which your armour can't block."
+            },
+            "verdance": {
+              "route": "Visit the rose garden",
+              "threat": "Verdance heals herself and turns her healing into damage."
+            },
+            "florian": {
+              "route": "Walk through the rotwood",
+              "threat": "Florian fills the arena with auras that grow over time."
+            }
+          },
+          {
+            "briar": "Pass the thorn gate",
+            "aurora": "Climb to the hilltop"
+          },
+          {
+            "zyggy": "Follow the falling stars",
+            "oscilio_scion_of_the_third_age": "Visit the scion of the storm"
+          },
+          {
+            "verdance_thorn_of_the_rose": "Return to the rose garden",
+            "briar_warden_of_thorns": "Enter the warden’s thicket",
+            "aurora_shooting_star": "Chase the shooting star"
+          },
+          {
+            "zyggy_starlight": "Climb the starlit ridge",
+            "oscilio_forked_continuum": "Walk into the forked storm"
+          },
+          {
+            "bravo_star_of_the_show": "Join the travelling show",
+            "aurora_legacy_of_tempest": "Face the tempest"
+          },
+          {
+            "oldhim_grandfather_of_eternity": {
+              "route": "Walk to the edge of the ice",
+              "threat": "Oldhim is the oldest Guardian in Rathe. His blocks are as hard as the mountains."
+            }
+          }
+        ]
+      }
+    },
+    "demonastery": {
+      "name": "The Demonastery",
+      "x": 56.5,
+      "y": 40.5,
+      "act": {
+        "title": "The Demonastery",
+        "background": "/TCGEngine/FaBSim/Assets/Playmats/Demonastery.webp",
+        "blurb": "Slip into the Demonastery as Light and Shadow go to war around it.",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/Demonastery.webp",
+          "alt": "The dark towers of the Demonastery rise against a blood red sky.",
+          "text": "The armies of Light are marching on the Demonastery. Inside its walls, the Shadow is gathering its strength to strike at Solana. Someone needs to find out what is coming, from the inside."
+        },
+        "story": [
+          null,
+          "The outer gate is behind you. Cultists hurry through the cloisters.",
+          "Light's army is breaking through the walls. Nobody is sure which side you are on.",
+          "Deep in the halls, the Shadow is feeding.",
+          "The Demonastery's masters gather to defend the inner sanctum.",
+          "Something ancient is waking beneath the Demonastery.",
+          "At the heart of the Demonastery, Chane is waiting."
+        ],
+        "travel": [
+          [
+            "cult_market",
+            "whispering_cell"
+          ],
+          [],
+          [],
+          [
+            "blood_font",
+            "shadow_armoury"
+          ],
+          [
+            "forbidden_library"
+          ],
+          [],
+          [
+            "solanian_camp",
+            "dimensional_rift"
+          ]
+        ],
+        "rounds": [
+          {
+            "viserai": {
+              "route": "Slip past the runeblade at the gate",
+              "threat": "Viserai builds up Runechants, then attacks with them."
+            },
+            "vynnset": {
+              "route": "Cross the cloister",
+              "threat": "Vynnset banishes cards and grows stronger from the Shadow."
+            },
+            "levia": {
+              "route": "Pass the feeding pits",
+              "threat": "Levia's attacks hit very hard. She pays for them with blood debt."
+            }
+          },
+          {
+            "viserai_between_worlds": "Enter the hall between worlds",
+            "lyath_goldmane": "Cross the Reviled barracks"
+          },
+          {
+            "boltyn": "Meet the Light at the breach",
+            "prism_advent_of_thrones": "Witness the heralds of Light"
+          },
+          {
+            "viserai_the_forsaken": "Descend to the forsaken crypt",
+            "vynnset_iron_maiden": "Enter the iron chambers",
+            "lyath_goldmane_vile_savant": "Visit the savant's laboratory"
+          },
+          {
+            "ser_boltyn_breaker_of_dawn": "Stand against the dawn assault",
+            "prism_awakener_of_sol": "Face Sol's awakener"
+          },
+          {
+            "baalghor_omen_of_the_end": "Wake what sleeps below",
+            "viserai_rune_blood": "Follow the trail of rune blood"
+          },
+          {
+            "chane_bound_by_shadow": {
+              "route": "Enter the heart of the Demonastery",
+              "threat": "Chane is bound to the Shadow itself. His power grows the longer the fight goes on."
+            }
+          }
+        ]
+      }
     }
   },
   "opponents": {
@@ -1816,6 +2075,953 @@
         "junkyard_dogg_yellow": 3,
         "hydraulic_press_blue": 3,
         "teklovossens_workshop_blue": 3
+      }
+    },
+    "enigma": {
+      "name": "Enigma at the shrine gate",
+      "health": 12,
+      "dialogue": {
+        "intro": "Enigma guards the shrine gate. She won't let a stranger pass without seeing what they are made of.",
+        "victory": "Enigma lets her shields fade and opens the gate."
+      },
+      "gear": [
+        "cosmo_scroll_of_ancestral_tapestry"
+      ],
+      "cards": {
+        "power_of_make_believe_red": 4,
+        "coalescence_mirage_red": 3,
+        "phantasmaclasm_red": 3,
+        "spectral_rider_red": 3,
+        "dissolve_reality_yellow": 3,
+        "single_minded_determination_yellow": 3,
+        "vengeful_apparition_blue": 3
+      }
+    },
+    "zen": {
+      "name": "Zen on the mountain path",
+      "health": 13,
+      "dialogue": {
+        "intro": "A young monk practises on the mountain path. He wants a sparring partner.",
+        "victory": "Zen bows. \"Your form needs work.\""
+      },
+      "gear": [
+        "tiger_taming_khakkara"
+      ],
+      "cards": {
+        "companion_of_the_claw_red": 4,
+        "wind_chakra_red": 3,
+        "harmony_of_the_hunt_red": 3,
+        "tiger_form_incantation_red": 3,
+        "companion_of_the_claw_yellow": 3,
+        "harmony_of_the_hunt_yellow": 3,
+        "companion_of_the_claw_blue": 3
+      }
+    },
+    "ira_crimson_haze": {
+      "name": "Ira, Crimson Haze",
+      "health": 13,
+      "dialogue": {
+        "intro": "A red mist rolls down the slope, and a ninja steps out of it.",
+        "victory": "Ira vanishes back into the haze."
+      },
+      "gear": [
+        "harmonized_kodachi",
+        "harmonized_kodachi"
+      ],
+      "cards": {
+        "hundred_winds_red": 4,
+        "grow_claws_red": 3,
+        "bonds_of_ancestry_red": 3,
+        "become_the_cup_red": 3,
+        "aspect_of_tiger_soul_yellow": 3,
+        "breed_anger_yellow": 3,
+        "whelming_gustwave_blue": 3
+      }
+    },
+    "nuu": {
+      "name": "Nuu in the mist",
+      "health": 15,
+      "dialogue": {
+        "intro": "A figure in the mist offers to guide you. Her price is a fight.",
+        "victory": "Nuu smiles and melts back into the fog."
+      },
+      "gear": [
+        "beckoning_mistblade"
+      ],
+      "cards": {
+        "sirens_call_red": 3,
+        "hiss_red": 3,
+        "intimate_inducement_red": 3,
+        "tide_chakra_red": 3,
+        "tide_chakra_yellow": 3,
+        "venomous_bite_yellow": 3,
+        "hiss_blue": 3,
+        "intimate_inducement_blue": 3
+      }
+    },
+    "yoji_royal_protector": {
+      "name": "Yoji, Royal Protector",
+      "health": 15,
+      "dialogue": {
+        "intro": "The royal protector holds the bridge. Nobody crosses into the temples without his leave.",
+        "victory": "Yoji steps aside. \"The monks will see you now.\""
+      },
+      "gear": [
+        "titans_fist",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "shoot_your_mouth_off_red": 3,
+        "primed_to_fight_red": 3,
+        "clash_of_mountains_red": 3,
+        "debilitate_red": 3,
+        "seismic_stir_yellow": 3,
+        "annexation_of_grandeur_yellow": 3,
+        "crush_confidence_blue": 3,
+        "pint_of_strong_and_stout_blue": 3
+      }
+    },
+    "enigma_new_moon": {
+      "name": "Enigma, New Moon",
+      "health": 16,
+      "dialogue": {
+        "intro": "Under the new moon, Enigma is stronger, and less patient.",
+        "victory": "The moon sets, and Enigma lets you go."
+      },
+      "gear": [
+        "iris_of_reality"
+      ],
+      "cards": {
+        "erode_authority_red": 3,
+        "phantasmal_haze_red": 3,
+        "veiled_intentions_red": 3,
+        "blessing_of_spirits_red": 3,
+        "clear_conscience_yellow": 3,
+        "phantasmal_haze_yellow": 3,
+        "astral_etchings_blue": 3,
+        "phantasmal_haze_blue": 3
+      }
+    },
+    "malice": {
+      "name": "Malice among the graves",
+      "health": 16,
+      "dialogue": {
+        "intro": "A necromancer is raising the dead from the old graveyard.",
+        "victory": "The dead fall still, and Malice retreats into the dark."
+      },
+      "gear": [
+        "ironrot_helm"
+      ],
+      "cards": {
+        "malignant_migration_red": 3,
+        "ominous_toll_red": 3,
+        "shadowrealm_strength_red": 3,
+        "bone_mass_red": 3,
+        "forsaken_strike_yellow": 3,
+        "ominous_toll_yellow": 3,
+        "shadowrealm_solace_blue": 3,
+        "malignant_migration_blue": 3
+      }
+    },
+    "zen_tamer_of_purpose": {
+      "name": "Zen, Tamer of Purpose",
+      "health": 18,
+      "dialogue": {
+        "intro": "The master of the tiger temple has tamed spirits fiercer than you.",
+        "victory": "Zen sheathes his claws and lets you climb on."
+      },
+      "gear": [
+        "tiger_taming_khakkara",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "wind_chakra_red": 4,
+        "harmony_of_the_hunt_red": 4,
+        "tooth_and_claw_red": 3,
+        "tiger_form_incantation_red": 3,
+        "companion_of_the_claw_red": 3,
+        "tiger_form_incantation_yellow": 3,
+        "wind_chakra_yellow": 3,
+        "harmony_of_the_hunt_blue": 3
+      }
+    },
+    "enigma_ledger_of_ancestry": {
+      "name": "Enigma, Ledger of Ancestry",
+      "health": 18,
+      "dialogue": {
+        "intro": "Enigma reads your name from the ledger of ancestors. It isn't the face you're wearing.",
+        "victory": "Enigma closes the ledger. She will keep your secret, for now."
+      },
+      "gear": [
+        "cosmo_scroll_of_ancestral_tapestry",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "erode_authority_red": 4,
+        "astral_etchings_red": 4,
+        "spectral_manifestations_red": 3,
+        "phantasmal_haze_red": 3,
+        "sigil_of_solitude_red": 3,
+        "clear_conscience_yellow": 3,
+        "sigil_of_solitude_yellow": 3,
+        "coalescence_mirage_blue": 3
+      }
+    },
+    "ira_scarlet_revenger": {
+      "name": "Ira, Scarlet Revenger",
+      "health": 20,
+      "dialogue": {
+        "intro": "Ira has come back for revenge, and brought her scarlet blades.",
+        "victory": "Ira wipes her blades and disappears into the trees."
+      },
+      "gear": [
+        "harmonized_kodachi",
+        "harmonized_kodachi",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "recoil_red": 4,
+        "stoke_vengeance_red": 3,
+        "leg_tap_red": 3,
+        "blackout_kick_red": 3,
+        "head_leads_the_tail_red": 3,
+        "rapid_reflex_yellow": 3,
+        "pouncing_qi_yellow": 3,
+        "twin_twisters_blue": 3,
+        "grow_claws_blue": 3
+      }
+    },
+    "pleiades": {
+      "name": "Pleiades on the temple steps",
+      "health": 19,
+      "dialogue": {
+        "intro": "A guardian of the temple steps blocks the way up. She has never been moved.",
+        "victory": "Pleiades steps aside, just once."
+      },
+      "gear": [
+        "shield_beater",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "cries_of_encore_red": 4,
+        "primed_to_fight_red": 3,
+        "crushing_headache_red": 3,
+        "renounce_grandeur_red": 3,
+        "embolden_red": 3,
+        "energy_of_the_audience_yellow": 3,
+        "grind_them_down_yellow": 3,
+        "turning_point_blue": 3,
+        "uplifting_performance_blue": 3
+      }
+    },
+    "malice_domina_of_the_dead": {
+      "name": "Malice, Domina of the Dead",
+      "health": 20,
+      "dialogue": {
+        "intro": "The veil is thin enough for Malice to command whole armies of the dead.",
+        "victory": "The dead crumble to dust. Malice withdraws beyond the veil."
+      },
+      "gear": [
+        "ironrot_helm",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "bone_mass_red": 4,
+        "commit_to_corruption_red": 3,
+        "ominous_toll_red": 3,
+        "acrid_stench_red": 3,
+        "shadowrealm_strength_red": 3,
+        "commit_to_corruption_yellow": 3,
+        "malignant_migration_yellow": 3,
+        "bridge_of_damnation_blue": 3,
+        "bone_mass_blue": 3
+      }
+    },
+    "nuu_alluring_desire": {
+      "name": "Nuu, Alluring Desire",
+      "health": 22,
+      "dialogue": {
+        "intro": "At the summit, Nuu has been waiting. She knows exactly who you are under that face.",
+        "victory": "Nuu sinks back into the mist. Misteria keeps its secrets."
+      },
+      "gear": [
+        "beckoning_mistblade",
+        "graven_call",
+        "ironrot_helm",
+        "ironrot_plate",
+        "ironrot_gauntlet",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "sirens_call_red": 3,
+        "venomous_bite_red": 3,
+        "hiss_red": 3,
+        "tide_chakra_red": 3,
+        "intimate_inducement_red": 3,
+        "spike_with_bloodrot_red": 3,
+        "gorgons_gaze_yellow": 3,
+        "intimate_inducement_yellow": 3,
+        "serpents_kiss_blue": 3,
+        "intimate_inducement_blue": 3
+      }
+    },
+    "oscilio": {
+      "name": "Oscilio in the storm",
+      "health": 12,
+      "dialogue": {
+        "intro": "A wizard calls down lightning on the hilltop. He wants to see if you can stand it.",
+        "victory": "The storm passes, and Oscilio nods you on."
+      },
+      "gear": [
+        "volzar_the_lightning_rod"
+      ],
+      "cards": {
+        "lightning_overload_red": 4,
+        "arc_ramp_red": 3,
+        "meteoric_impact_red": 3,
+        "nebula_duality_red": 3,
+        "comet_collision_yellow": 3,
+        "arc_ramp_yellow": 3,
+        "meteoric_impact_blue": 3
+      }
+    },
+    "verdance": {
+      "name": "Verdance in the rose garden",
+      "health": 13,
+      "dialogue": {
+        "intro": "The rose garden has a keeper, and she does not like strangers among her flowers.",
+        "victory": "Verdance waves you through her garden."
+      },
+      "gear": [
+        "staff_of_verdant_shoots"
+      ],
+      "cards": {
+        "sowing_thorns_red": 4,
+        "light_up_the_leaves_red": 3,
+        "sap_red": 3,
+        "dampen_red": 3,
+        "zap_yellow": 3,
+        "aether_quickening_yellow": 3,
+        "painful_premonition_blue": 3
+      }
+    },
+    "florian": {
+      "name": "Florian in the rotwood",
+      "health": 13,
+      "dialogue": {
+        "intro": "The rotwood grows around you. Florian means for you to stay.",
+        "victory": "The rotwood falls back, and Florian lets you go."
+      },
+      "gear": [
+        "rosetta_thorn"
+      ],
+      "cards": {
+        "chorus_of_rotwood_red": 4,
+        "rites_of_replenishment_red": 3,
+        "verdant_tide_red": 3,
+        "explosive_growth_red": 3,
+        "bramble_spark_yellow": 3,
+        "explosive_growth_yellow": 3,
+        "rites_of_replenishment_blue": 3
+      }
+    },
+    "briar": {
+      "name": "Briar at the thorn gate",
+      "health": 15,
+      "dialogue": {
+        "intro": "Briar guards the thorn gate. Earth and lightning answer to her.",
+        "victory": "Briar opens the thorns to let you pass."
+      },
+      "gear": [
+        "rosetta_thorn"
+      ],
+      "cards": {
+        "voltbound_duality_red": 3,
+        "quick_succession_red": 3,
+        "electryn_joltstep_red": 3,
+        "singeing_flowstride_red": 3,
+        "rush_of_power_yellow": 3,
+        "path_of_same_ends_yellow": 3,
+        "explosive_growth_blue": 3,
+        "path_of_same_ends_blue": 3
+      }
+    },
+    "aurora": {
+      "name": "Aurora on the hilltop",
+      "health": 15,
+      "dialogue": {
+        "intro": "Aurora stands on the hilltop, sword raised to the storm.",
+        "victory": "Aurora lowers her sword. \"The storm favours you today.\""
+      },
+      "gear": [
+        "star_fall"
+      ],
+      "cards": {
+        "singeing_flowstride_red": 3,
+        "quick_succession_red": 3,
+        "crackling_red": 3,
+        "blossoming_spellblade_red": 3,
+        "path_of_same_ends_yellow": 3,
+        "dashing_flashfoot_yellow": 3,
+        "voltbound_duality_blue": 3,
+        "mercurial_skies_blue": 3
+      }
+    },
+    "zyggy": {
+      "name": "Zyggy under the stars",
+      "health": 16,
+      "dialogue": {
+        "intro": "A star has fallen into the valley, and Zyggy is guarding it.",
+        "victory": "Zyggy lets you see the fallen star before you leave."
+      },
+      "gear": [
+        "luminaris"
+      ],
+      "cards": {
+        "blink_of_an_eye_red": 3,
+        "shattering_flowtide_red": 3,
+        "cosmic_duality_red": 3,
+        "ebbing_arcstride_red": 3,
+        "pulsing_cardia_yellow": 3,
+        "polarus_pulse_ray_yellow": 3,
+        "pulsing_cardia_blue": 3,
+        "polarus_pulse_ray_blue": 3
+      }
+    },
+    "oscilio_scion_of_the_third_age": {
+      "name": "Oscilio, Scion of the Third Age",
+      "health": 16,
+      "dialogue": {
+        "intro": "The scion of the storm has heard about you. He wants a demonstration.",
+        "victory": "Oscilio is satisfied, and lets you go."
+      },
+      "gear": [
+        "seerstone"
+      ],
+      "cards": {
+        "meteoric_impact_red": 3,
+        "comet_collision_red": 3,
+        "tap_lessons_past_red": 3,
+        "enion_surge_red": 3,
+        "arc_ramp_yellow": 3,
+        "nebula_duality_yellow": 3,
+        "nebula_duality_blue": 3,
+        "meteoric_impact_blue": 3
+      }
+    },
+    "verdance_thorn_of_the_rose": {
+      "name": "Verdance, Thorn of the Rose",
+      "health": 18,
+      "dialogue": {
+        "intro": "Verdance has grown thorns since you last met.",
+        "victory": "Verdance lets her thorns wither."
+      },
+      "gear": [
+        "staff_of_verdant_shoots",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "light_up_the_leaves_red": 4,
+        "sowing_thorns_red": 4,
+        "photon_splicing_red": 3,
+        "aether_flare_red": 3,
+        "aether_dart_red": 3,
+        "read_the_ripples_yellow": 3,
+        "cindering_foresight_yellow": 3,
+        "pry_blue": 3
+      }
+    },
+    "briar_warden_of_thorns": {
+      "name": "Briar, Warden of Thorns",
+      "health": 18,
+      "dialogue": {
+        "intro": "The warden's thicket closes around you.",
+        "victory": "The thicket parts. Briar watches you go."
+      },
+      "gear": [
+        "rosetta_thorn",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "stunning_swipe_red": 4,
+        "blossoming_spellblade_red": 4,
+        "quick_succession_red": 3,
+        "bramble_spark_red": 3,
+        "mercurial_skies_red": 3,
+        "rush_of_power_yellow": 3,
+        "electryn_mindmeld_yellow": 3,
+        "stinging_sprite_blue": 3
+      }
+    },
+    "aurora_shooting_star": {
+      "name": "Aurora, Shooting Star",
+      "health": 17,
+      "dialogue": {
+        "intro": "Aurora streaks across the sky and lands in front of you.",
+        "victory": "Aurora takes off again, leaving a trail of light."
+      },
+      "gear": [
+        "star_fall",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "mercurial_skies_red": 4,
+        "quick_succession_red": 4,
+        "destructive_fleetfoot_red": 3,
+        "verdant_tide_red": 3,
+        "stinging_sprite_red": 3,
+        "inspire_lightning_yellow": 3,
+        "electryn_mindmeld_yellow": 3,
+        "rites_of_lightning_blue": 3
+      }
+    },
+    "zyggy_starlight": {
+      "name": "Zyggy, Starlight",
+      "health": 20,
+      "dialogue": {
+        "intro": "Zyggy has gathered the light of a hundred fallen stars.",
+        "victory": "The starlight fades, and Zyggy lets you climb on."
+      },
+      "gear": [
+        "luminaris",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "blink_of_an_eye_red": 4,
+        "pulsing_cardia_red": 3,
+        "fraying_lifeforce_red": 3,
+        "scattering_conflux_red": 3,
+        "polarus_pulse_ray_red": 3,
+        "polarus_pulse_ray_yellow": 3,
+        "pulsing_cardia_yellow": 3,
+        "shattering_flowtide_blue": 3,
+        "ebbing_arcstride_blue": 3
+      }
+    },
+    "oscilio_forked_continuum": {
+      "name": "Oscilio, Forked Continuum",
+      "health": 20,
+      "dialogue": {
+        "intro": "The storm forks around Oscilio. He is in two places at once.",
+        "victory": "The storm closes, and only one Oscilio is left."
+      },
+      "gear": [
+        "volzar_the_lightning_rod",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "meteoric_impact_red": 4,
+        "lightning_overload_red": 3,
+        "comet_collision_red": 3,
+        "nebula_duality_red": 3,
+        "tap_lessons_past_red": 3,
+        "meteoric_impact_yellow": 3,
+        "lightning_overload_yellow": 3,
+        "meteoric_impact_blue": 3,
+        "tap_lessons_past_blue": 3
+      }
+    },
+    "bravo_star_of_the_show": {
+      "name": "Bravo, Star of the Show",
+      "health": 20,
+      "dialogue": {
+        "intro": "A travelling show has come to Aria, and its star wants a challenger.",
+        "victory": "Bravo takes a bow. The crowd cheers you on your way."
+      },
+      "gear": [
+        "anothos",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "oaken_old_red": 4,
+        "strength_of_sequoia_red": 3,
+        "biting_gale_red": 3,
+        "turn_timber_red": 3,
+        "glacial_footsteps_red": 3,
+        "mulch_yellow": 3,
+        "glacial_footsteps_yellow": 3,
+        "emerging_avalanche_blue": 3,
+        "snow_under_blue": 3
+      }
+    },
+    "aurora_legacy_of_tempest": {
+      "name": "Aurora, Legacy of Tempest",
+      "health": 20,
+      "dialogue": {
+        "intro": "The tempest has a champion, and she is waiting for you.",
+        "victory": "The tempest blows itself out."
+      },
+      "gear": [
+        "star_fall",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "tempestuous_kiss_red": 4,
+        "singeing_flowstride_red": 3,
+        "stunning_swipe_red": 3,
+        "voltbound_duality_red": 3,
+        "path_of_same_ends_red": 3,
+        "electryn_mindmeld_yellow": 3,
+        "voltbound_duality_yellow": 3,
+        "voltbound_duality_blue": 3,
+        "stinging_sprite_blue": 3
+      }
+    },
+    "oldhim_grandfather_of_eternity": {
+      "name": "Oldhim, Grandfather of Eternity",
+      "health": 22,
+      "dialogue": {
+        "intro": "At the edge of the ice, Oldhim has stood for longer than anyone remembers. He will judge whether Aria's powers go to Solana.",
+        "victory": "Oldhim steps aside, and the ice cracks open to the south."
+      },
+      "gear": [
+        "winters_wail",
+        "ironrot_helm",
+        "ironrot_plate",
+        "ironrot_gauntlet",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "snow_under_red": 3,
+        "oaken_old_red": 3,
+        "mulch_red": 3,
+        "turn_timber_red": 3,
+        "seeds_of_strength_red": 3,
+        "log_fall_red": 3,
+        "snow_under_yellow": 3,
+        "mulch_yellow": 3,
+        "strength_of_sequoia_blue": 3,
+        "turn_timber_blue": 3
+      }
+    },
+    "viserai": {
+      "name": "Viserai at the gate",
+      "health": 12,
+      "dialogue": {
+        "intro": "A runeblade guards the outer gate. He has seen many spies.",
+        "victory": "Viserai lets you pass. He has bigger worries."
+      },
+      "gear": [
+        "nebula_blade"
+      ],
+      "cards": {
+        "malefic_incantation_red": 4,
+        "swarming_gloomveil_red": 3,
+        "shrill_of_skullform_red": 3,
+        "caress_of_the_reaper_red": 3,
+        "arcanic_cunning_yellow": 3,
+        "runic_fellingsong_yellow": 3,
+        "runic_disposition_blue": 3
+      }
+    },
+    "vynnset": {
+      "name": "Vynnset in the cloister",
+      "health": 13,
+      "dialogue": {
+        "intro": "Vynnset prowls the cloister, hungry for souls.",
+        "victory": "Vynnset slinks back into the shadows."
+      },
+      "gear": [
+        "galaxxi_black"
+      ],
+      "cards": {
+        "funeral_moon_red": 4,
+        "rifted_torment_red": 3,
+        "shadowake_gloomblade_red": 3,
+        "putrid_stirrings_red": 3,
+        "deathly_delight_yellow": 3,
+        "rift_bind_yellow": 3,
+        "become_the_shadow_lord_blue": 3
+      }
+    },
+    "levia": {
+      "name": "Levia in the feeding pits",
+      "health": 13,
+      "dialogue": {
+        "intro": "The feeding pits belong to Levia, and she is always hungry.",
+        "victory": "Levia goes back to her feast."
+      },
+      "gear": [
+        "ravenous_meataxe"
+      ],
+      "cards": {
+        "shadow_of_blasmophet_red": 4,
+        "feasting_shadowbeast_red": 3,
+        "slithering_shadowpede_red": 3,
+        "hellbound_assault_red": 3,
+        "gorging_shadowbeast_yellow": 3,
+        "deadwood_rumbler_yellow": 3,
+        "blood_dripping_frenzy_blue": 3
+      }
+    },
+    "viserai_between_worlds": {
+      "name": "Viserai, Between Worlds",
+      "health": 15,
+      "dialogue": {
+        "intro": "In the hall between worlds, Viserai is neither here nor there.",
+        "victory": "Viserai drifts back into the other world."
+      },
+      "gear": [
+        "reaping_blade"
+      ],
+      "cards": {
+        "eloquent_eulogy_red": 3,
+        "unhallowed_rites_red": 3,
+        "otherworldly_sins_red": 3,
+        "deathly_wail_red": 3,
+        "enshrine_sin_yellow": 3,
+        "bounding_demigon_yellow": 3,
+        "otherworldly_sins_blue": 3,
+        "rift_bind_blue": 3
+      }
+    },
+    "lyath_goldmane": {
+      "name": "Lyath Goldmane",
+      "health": 15,
+      "dialogue": {
+        "intro": "The Reviled barracks are run by Lyath. He welcomes nobody.",
+        "victory": "Lyath shrugs and goes back to his drills."
+      },
+      "gear": [
+        "lionclaw_maul",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "test_of_iron_grip_red": 3,
+        "crush_confidence_red": 3,
+        "command_respect_red": 3,
+        "mangle_red": 3,
+        "truth_or_trickery_yellow": 3,
+        "spew_obscenities_yellow": 3,
+        "two_steps_ahead_blue": 3,
+        "thump_blue": 3
+      }
+    },
+    "boltyn": {
+      "name": "Boltyn leading the charge",
+      "health": 16,
+      "dialogue": {
+        "intro": "Boltyn leads Light's charge through the breach. To him, everyone inside is the enemy.",
+        "victory": "Boltyn charges past, deeper into the Demonastery."
+      },
+      "gear": [
+        "raydn_duskbane"
+      ],
+      "cards": {
+        "beaming_bravado_red": 3,
+        "v_for_valor_red": 3,
+        "glaring_impact_red": 3,
+        "resounding_courage_red": 3,
+        "roaring_beam_yellow": 3,
+        "engulfing_light_yellow": 3,
+        "express_lightning_blue": 3,
+        "glaring_impact_blue": 3
+      }
+    },
+    "prism_advent_of_thrones": {
+      "name": "Prism, Advent of Thrones",
+      "health": 16,
+      "dialogue": {
+        "intro": "The heralds of Light gather around Prism. They mistake you for a cultist.",
+        "victory": "Prism calls her heralds back. \"Go, then.\""
+      },
+      "gear": [
+        "luminaris"
+      ],
+      "cards": {
+        "herald_of_rebirth_red": 3,
+        "herald_of_tenacity_red": 3,
+        "herald_of_triumph_red": 3,
+        "herald_of_sekem_red": 3,
+        "wartune_herald_yellow": 3,
+        "herald_of_triumph_yellow": 3,
+        "herald_of_rebirth_blue": 3,
+        "herald_of_triumph_blue": 3
+      }
+    },
+    "viserai_the_forsaken": {
+      "name": "Viserai, the Forsaken",
+      "health": 18,
+      "dialogue": {
+        "intro": "In the forsaken crypt, Viserai has given himself wholly to the Shadow.",
+        "victory": "Viserai sinks into the crypt floor."
+      },
+      "gear": [
+        "reaping_blade",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "embrace_ursur_red": 4,
+        "demonbound_gloomblade_red": 4,
+        "requiem_for_the_damned_red": 3,
+        "putrid_stirrings_red": 3,
+        "shadowake_gloomblade_red": 3,
+        "vexing_gloomblade_yellow": 3,
+        "promise_of_power_yellow": 3,
+        "demonbound_gloomblade_blue": 3
+      }
+    },
+    "vynnset_iron_maiden": {
+      "name": "Vynnset, Iron Maiden",
+      "health": 18,
+      "dialogue": {
+        "intro": "The iron chambers hold Vynnset at her most terrible.",
+        "victory": "The iron chambers fall silent."
+      },
+      "gear": [
+        "flail_of_agony",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "seeping_shadows_red": 4,
+        "widespread_ruin_red": 4,
+        "bounding_demigon_red": 3,
+        "funeral_moon_red": 3,
+        "deathly_wail_red": 3,
+        "dimenxxional_gateway_yellow": 3,
+        "bloodfrenzy_gloomblade_yellow": 3,
+        "embrace_ursur_blue": 3
+      }
+    },
+    "lyath_goldmane_vile_savant": {
+      "name": "Lyath Goldmane, Vile Savant",
+      "health": 17,
+      "dialogue": {
+        "intro": "The vile savant wants a new subject for his experiments.",
+        "victory": "Lyath slams his laboratory door behind you."
+      },
+      "gear": [
+        "lionclaw_maul",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "story_beats_red": 4,
+        "staunch_response_red": 4,
+        "crush_confidence_red": 3,
+        "disenchantment_of_the_old_ones_red": 3,
+        "cartilage_crush_red": 3,
+        "spew_obscenities_yellow": 3,
+        "truth_or_trickery_yellow": 3,
+        "two_steps_ahead_blue": 3
+      }
+    },
+    "ser_boltyn_breaker_of_dawn": {
+      "name": "Ser Boltyn, Breaker of Dawn",
+      "health": 20,
+      "dialogue": {
+        "intro": "The dawn assault breaks over the Demonastery, led by Ser Boltyn.",
+        "victory": "Boltyn's assault rolls on past you."
+      },
+      "gear": [
+        "raydn_duskbane",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "v_for_valor_red": 4,
+        "cross_the_line_red": 3,
+        "express_lightning_red": 3,
+        "glaring_impact_red": 3,
+        "bravery_of_the_blade_red": 3,
+        "cross_the_line_yellow": 3,
+        "prayer_of_bellona_yellow": 3,
+        "beaming_bravado_blue": 3,
+        "express_lightning_blue": 3
+      }
+    },
+    "prism_awakener_of_sol": {
+      "name": "Prism, Awakener of Sol",
+      "health": 20,
+      "dialogue": {
+        "intro": "Sol's awakener fills the hall with blinding light.",
+        "victory": "The light fades, and Prism moves on."
+      },
+      "gear": [
+        "luminaris",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "herald_of_ravages_red": 4,
+        "herald_of_sekem_red": 3,
+        "wartune_herald_red": 3,
+        "herald_of_triumph_red": 3,
+        "herald_of_protection_red": 3,
+        "war_cry_of_themis_yellow": 3,
+        "herald_of_rebirth_yellow": 3,
+        "herald_of_triumph_blue": 3,
+        "herald_of_tenacity_blue": 3
+      }
+    },
+    "baalghor_omen_of_the_end": {
+      "name": "Baal'ghor, Omen of the End",
+      "health": 20,
+      "dialogue": {
+        "intro": "Something has woken beneath the Demonastery. Baal'ghor is the end of all things.",
+        "victory": "Baal'ghor sinks back into the depths. It will wake again."
+      },
+      "gear": [
+        "ironrot_helm",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "shadowrealm_strength_red": 4,
+        "putrid_stirrings_red": 3,
+        "requiem_for_the_damned_red": 3,
+        "bloodsong_gloomblade_red": 3,
+        "deathly_delight_red": 3,
+        "vexing_gloomblade_yellow": 3,
+        "acrid_stench_yellow": 3,
+        "bridge_of_damnation_blue": 3,
+        "rip_through_reality_blue": 3
+      }
+    },
+    "viserai_rune_blood": {
+      "name": "Viserai, Rune Blood",
+      "health": 20,
+      "dialogue": {
+        "intro": "The trail of rune blood leads to Viserai at his most powerful.",
+        "victory": "The runes on the floor go dark."
+      },
+      "gear": [
+        "nebula_blade",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "runic_fellingsong_red": 4,
+        "amplify_the_arknight_red": 3,
+        "runerager_swarm_red": 3,
+        "sky_fire_lanterns_red": 3,
+        "consuming_volition_red": 3,
+        "runic_fellingsong_yellow": 3,
+        "deadwood_dirge_yellow": 3,
+        "drowning_dire_blue": 3,
+        "drawn_to_the_dark_dimension_blue": 3
+      }
+    },
+    "chane_bound_by_shadow": {
+      "name": "Chane, Bound by Shadow",
+      "health": 22,
+      "dialogue": {
+        "intro": "Chane waits at the heart of the Demonastery. He has been expecting you since you crossed the gate.",
+        "victory": "Chane falls back into the darkness. The Demonastery shakes around you."
+      },
+      "gear": [
+        "galaxxi_black",
+        "ironrot_helm",
+        "ironrot_plate",
+        "ironrot_gauntlet",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "bloodfrenzy_gloomblade_red": 3,
+        "widespread_ruin_red": 3,
+        "enshrine_sin_red": 3,
+        "bloodsong_gloomblade_red": 3,
+        "eloquent_eulogy_red": 3,
+        "otherworldly_sins_red": 3,
+        "rifted_torment_yellow": 3,
+        "dimenxxional_crossroads_yellow": 3,
+        "otherworldly_sins_blue": 3,
+        "deathly_delight_blue": 3
       }
     }
   }

@@ -166,6 +166,19 @@ function FaBRoguelikeContent(): array {
         'maxx_nitro' => ['high_octane_red', 'maximum_velocity_red', 'bios_update_red', 'heist_red', 'ghost_protocol_architect_red', 'big_shot_red', 'bull_bar_red', 'hit_the_gas_blue'],
         'data_doll_mkii' => ['micro_processor_blue', 'plasma_mainline_red', 'quantum_processor_yellow', 'prismatic_lens_yellow', 'null_time_zone_blue', 'grinding_gears_blue', 'clamp_press_blue', 'heist_red'],
         'teklovossen' => ['high_octane_red', 'dissolution_sphere_yellow', 'quantum_processor_yellow', 'convection_amplifier_red', 'signal_jammer_blue', 'heavy_metal_hardcore_red', 'bios_update_red', 'heist_red'],
+        'enigma' => ['moon_chakra_blue', 'three_visits_red', 'wax_and_wane_blue', 'manifestation_of_miragai_blue', 'sacred_art_immortal_lunar_shrine_blue', 'fractal_creation_blue', 'phantasmal_symbiosis_yellow', 'miraging_metamorph_red'],
+        'zen' => ['shapeless_form_blue', 'tooth_and_claw_red', 'sacred_art_jade_tiger_domain_blue', 'shifting_winds_of_the_mystic_beast_blue', 'wind_chakra_blue', 'bonds_of_ancestry_yellow', 'crane_dance_yellow', 'recoil_blue'],
+        'nuu' => ['serpents_kiss_blue', 'sacred_art_undercurrent_desires_blue', 'tide_chakra_blue', 'sirens_call_red', 'back_stab_blue', 'bite_blue', 'whittle_from_bone_blue', 'plunder_the_poor_yellow'],
+        'katsu' => ['lord_of_wind_blue', 'mugenshi_release_yellow', 'retrace_the_past_blue', 'visit_the_floating_dojo_blue', 'bonds_of_ancestry_red', 'blackout_kick_yellow', 'spinning_wheel_kick_yellow', 'rushing_river_yellow'],
+        'benji' => ['spring_tidings_yellow', 'wander_with_purpose_yellow', 'spinning_wheel_kick_blue', 'dragon_power_red', 'spinning_wheel_kick_red', 'recoil_blue', 'blackout_kick_red', 'bonds_of_ancestry_yellow'],
+        'oscilio' => ['sigil_of_brilliance_yellow', 'core_reaction_yellow', 'flash_bolt_blue', 'null_shock_yellow', 'core_reaction_blue', 'astral_bridge_red', 'arc_ramp_blue', 'consign_to_cosmos_shock_yellow'],
+        'verdance' => ['heartbeat_of_candlehold_blue', 'ring_of_roses_yellow', 'rampant_growth_life_yellow', 'light_up_the_leaves_red', 'glyph_overlay_blue', 'cindering_foresight_blue', 'dampen_yellow', 'aether_spindle_blue'],
+        'florian' => ['germinate_blue', 'explosive_growth_blue', 'thistle_bloom_life_yellow', 'splintering_deadwood_red', 'runic_reclamation_red', 'snuff_out_red', 'vantage_point_red', 'splintering_deadwood_yellow'],
+        'briar' => ['anthem_of_spring_blue', 'force_of_nature_blue', 'stinging_sprite_yellow', 'electryn_mindmeld_yellow', 'rites_of_lightning_red', 'explosive_growth_red', 'rites_of_lightning_blue', 'stinging_sprite_blue'],
+        'oldhim' => ['endless_winter_red', 'northern_winds_blue', 'oaken_old_red', 'biting_gale_blue', 'monolith_of_galcia_blue', 'turn_timber_blue', 'awakening_blue', 'biting_gale_red'],
+        'iyslander' => ['frost_hex_blue', 'ice_eternal_blue', 'sigil_of_permafrost_yellow', 'succumb_to_winter_blue', 'sigil_of_permafrost_red', 'succumb_to_winter_red', 'voltic_veil_red', 'encase_red'],
+        'chane' => ['eclipse_blue', 'soul_reaping_red', 'deathly_delight_red', 'unhallowed_rites_red', 'unhallowed_rites_yellow', 'unhallowed_rites_blue', 'deathly_wail_blue', 'vexing_gloomblade_blue'],
+        'levia' => ['doomsday_blue', 'soul_harvest_blue', 'wall_breaker_blue', 'ram_raider_blue', 'consuming_lash_yellow', 'hellbound_assault_blue', 'endless_maw_yellow', 'endless_maw_blue'],
     ];
     $heroes = [];
     foreach ($source['starters'] as $id => [$hero, $cards]) {

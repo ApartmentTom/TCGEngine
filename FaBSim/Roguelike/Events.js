@@ -25,7 +25,7 @@
 
         function cardPool(run, type, rarity, slot, any) {
             const tag = run.allWeapons ? 'AllWeps' : legacy.backgroundTags[run.background];
-            if (type === 'Talent' && !any && !['fai', 'lexi', 'aurora', 'vynnset', 'fang', 'boltyn', 'prism'].includes(run.hero)) type = 'Class';
+            if (type === 'Talent' && !any && !['fai', 'lexi', 'aurora', 'vynnset', 'fang', 'boltyn', 'prism', 'enigma', 'zen', 'nuu', 'oscilio', 'verdance', 'florian', 'briar', 'oldhim', 'iyslander', 'chane', 'levia'].includes(run.hero)) type = 'Class';
             if (type === 'Power') {
                 return Object.entries(legacy.powers).filter(([, row]) => row.offered && (!rarity || row.rarity === rarity)).map(([id]) => id);
             }
@@ -421,6 +421,216 @@
                 choices: run => [
                     ['Take the stairs', () => outcome('You climb the stairs to the top of the tower.', {}, null)],
                     ['Ride the lift for a power (lose 3 life)', () => outcome('The lift jolts to a stop near the top. You climb out bruised, holding something useful.',
+                        {health: hurt(run, 3), steps: [offer(run, {slots: ['Power', 'Power', 'Power']})]}), run.health > 3]
+                ]
+            },
+            // Misteria
+            tea_house: {
+                name: "The Mountain Tea House",
+                art: "wind_chakra_red",
+                text: "Travellers trade supplies over bowls of tea before the climb.",
+                choices: run => [
+                    ['Browse the wares', () => ({market: market(run, 8)})],
+                    ['Change a card’s pitch color', () => ({steps: [pitchCardOffer(run)]}), pitchCards(run).length > 0]
+                ]
+            },
+            prayer_wheels: {
+                name: "The Prayer Wheels",
+                art: "bonds_of_ancestry_red",
+                text: "A monk turns the prayer wheels. For an offering, she tells travellers who waits on each path.",
+                scoutingResult: "The monk tells you who waits on each path",
+                choices: run => [
+                    ['Pay 1 gold to learn who waits on each route', () => ({gold: run.gold - 1, scouted: true, feedback: {scouting: true}}), run.gold >= 1],
+                    ['Rest a while and recover 3 life', () => recover(run, 3, 'You rest before moving on.')]
+                ]
+            },
+            healing_spring: {
+                name: "The Healing Spring",
+                art: "spring_tidings_yellow",
+                text: "Warm water bubbles up between the rocks. The monks guard it carefully.",
+                choices: run => [
+                    ['Pay 2 gold to recover 6 life', () => recover(run, 6, 'Your wounds are tended for 2 gold.', {gold: run.gold - 2}), run.gold >= 2],
+                    ['Remove a card from your deck', () => outcome('You leave something behind. Choose a card to remove.',
+                        {steps: [offer(run, {mode: 'remove', all: true})]}), run.deck.length > 1]
+                ]
+            },
+            forgotten_armoury: {
+                name: "The Forgotten Armoury",
+                art: "tiger_taming_khakkara",
+                text: "An abandoned temple still has its armoury, though the roof has fallen in.",
+                choices: run => [
+                    ['Take some equipment (lose 2 life)', () => outcome('It costs you, but you find something useful. Choose a piece of equipment.',
+                        {health: hurt(run, 2), steps: [offer(run, {slots: ['Equipment', 'Equipment'], reroll: false})]}), run.health > 2],
+                    ['Sell what you can carry (gain 4 gold)', () => outcome('You sell what you can carry for 4 gold.', {gold: run.gold + 4}, 'gold')]
+                ]
+            },
+            scroll_library: {
+                name: "The Scroll Library",
+                art: "astral_etchings_red",
+                text: "Old scrolls on the fighting arts fill a hidden library. Someone has left a purse between the shelves.",
+                choices: run => [
+                    ['Take the hidden purse (gain 4 gold)', () => outcome('You find 4 gold hidden away.', {gold: run.gold + 4}, 'gold')],
+                    ['Study what you find', () => outcome('You learn something new. Choose a card to add to your deck.',
+                        {steps: [offer(run, {slots: rewardSlots})]})]
+                ]
+            },
+            spirit_shrine: {
+                name: "The Spirit Shrine",
+                art: "sacred_art_jade_tiger_domain_blue",
+                text: "A shrine to the ancestors stands where the veil is thinnest. Incense still burns.",
+                choices: run => [
+                    ['Rest and recover 6 life', () => recover(run, 6, 'You rest and recover.')],
+                    ['Recover 2 life and pack a Sigil of Solace', () => recover(run, 2, 'You add a Sigil of Solace to your deck.',
+                        {deck: [...run.deck, 'sigil_of_solace_red']})]
+                ]
+            },
+            cliff_path: {
+                name: "The Cliff Path",
+                art: "flying_kick_red",
+                text: "A narrow ledge leads straight to the summit. One slip would be costly.",
+                choices: run => [
+                    ['Take the safe way', () => outcome('You take the long way round.', {}, null)],
+                    ['Take the risk for a power (lose 3 life)', () => outcome('It hurts, but you come away with something useful.',
+                        {health: hurt(run, 3), steps: [offer(run, {slots: ['Power', 'Power', 'Power']})]}), run.health > 3]
+                ]
+            },
+            // Aria
+            rosetta_fair: {
+                name: "The Rosetta Fair",
+                art: "sowing_thorns_red",
+                text: "Merchants from every corner of Aria sell their wares in Rosetta's market.",
+                choices: run => [
+                    ['Browse the wares', () => ({market: market(run, 8)})],
+                    ['Change a card’s pitch color', () => ({steps: [pitchCardOffer(run)]}), pitchCards(run).length > 0]
+                ]
+            },
+            stargazers_tower: {
+                name: "The Stargazers' Tower",
+                art: "meteoric_impact_red",
+                text: "Stargazers read the omens in the sky. For a coin, they read the roads as well.",
+                scoutingResult: "The stargazers tell you who waits on each road",
+                choices: run => [
+                    ['Pay 1 gold to learn who waits on each route', () => ({gold: run.gold - 1, scouted: true, feedback: {scouting: true}}), run.gold >= 1],
+                    ['Rest a while and recover 3 life', () => recover(run, 3, 'You rest before moving on.')]
+                ]
+            },
+            healers_grove: {
+                name: "The Healers' Grove",
+                art: "rites_of_replenishment_red",
+                text: "Healers tend a grove of flowering trees. Their care is not free.",
+                choices: run => [
+                    ['Pay 2 gold to recover 6 life', () => recover(run, 6, 'Your wounds are tended for 2 gold.', {gold: run.gold - 2}), run.gold >= 2],
+                    ['Remove a card from your deck', () => outcome('You leave something behind. Choose a card to remove.',
+                        {steps: [offer(run, {mode: 'remove', all: true})]}), run.deck.length > 1]
+                ]
+            },
+            storm_forge: {
+                name: "The Storm Forge",
+                art: "electryn_mindmeld_yellow",
+                text: "A smith forges equipment with lightning. Getting close is dangerous.",
+                choices: run => [
+                    ['Take some equipment (lose 2 life)', () => outcome('It costs you, but you find something useful. Choose a piece of equipment.',
+                        {health: hurt(run, 2), steps: [offer(run, {slots: ['Equipment', 'Equipment'], reroll: false})]}), run.health > 2],
+                    ['Sell what you can carry (gain 4 gold)', () => outcome('You sell what you can carry for 4 gold.', {gold: run.gold + 4}, 'gold')]
+                ]
+            },
+            elemental_circle: {
+                name: "The Elemental Circle",
+                art: "force_of_nature_blue",
+                text: "A circle of standing stones hums with power. An offering has been left at its centre.",
+                choices: run => [
+                    ['Take the hidden purse (gain 4 gold)', () => outcome('You find 4 gold hidden away.', {gold: run.gold + 4}, 'gold')],
+                    ['Study what you find', () => outcome('You learn something new. Choose a card to add to your deck.',
+                        {steps: [offer(run, {slots: rewardSlots})]})]
+                ]
+            },
+            frozen_lake: {
+                name: "The Frozen Lake",
+                art: "oaken_old_red",
+                text: "A still lake lies on the way north. Its waters are said to heal.",
+                choices: run => [
+                    ['Rest and recover 6 life', () => recover(run, 6, 'You rest and recover.')],
+                    ['Recover 2 life and pack a Sigil of Solace', () => recover(run, 2, 'You add a Sigil of Solace to your deck.',
+                        {deck: [...run.deck, 'sigil_of_solace_red']})]
+                ]
+            },
+            ice_bridge: {
+                name: "The Ice Bridge",
+                art: "glacial_footsteps_red",
+                text: "A bridge of ice spans the gorge. It creaks under every step.",
+                choices: run => [
+                    ['Take the safe way', () => outcome('You take the long way round.', {}, null)],
+                    ['Take the risk for a power (lose 3 life)', () => outcome('It hurts, but you come away with something useful.',
+                        {health: hurt(run, 3), steps: [offer(run, {slots: ['Power', 'Power', 'Power']})]}), run.health > 3]
+                ]
+            },
+            // The Demonastery
+            cult_market: {
+                name: "The Cultists' Market",
+                art: "putrid_stirrings_red",
+                text: "Even the Demonastery has a market, though its wares are best not asked about.",
+                choices: run => [
+                    ['Browse the wares', () => ({market: market(run, 8)})],
+                    ['Change a card’s pitch color', () => ({steps: [pitchCardOffer(run)]}), pitchCards(run).length > 0]
+                ]
+            },
+            whispering_cell: {
+                name: "The Whispering Cell",
+                art: "deathly_wail_red",
+                text: "A prisoner whispers through the bars. He knows every face in the Demonastery, for a price.",
+                scoutingResult: "The prisoner tells you who waits in each hall",
+                choices: run => [
+                    ['Pay 1 gold to learn who waits on each route', () => ({gold: run.gold - 1, scouted: true, feedback: {scouting: true}}), run.gold >= 1],
+                    ['Rest a while and recover 3 life', () => recover(run, 3, 'You rest before moving on.')]
+                ]
+            },
+            blood_font: {
+                name: "The Blood Font",
+                art: "bloodfrenzy_gloomblade_red",
+                text: "A font of dark blood heals wounds, but the cultists charge for it.",
+                choices: run => [
+                    ['Pay 2 gold to recover 6 life', () => recover(run, 6, 'Your wounds are tended for 2 gold.', {gold: run.gold - 2}), run.gold >= 2],
+                    ['Remove a card from your deck', () => outcome('You leave something behind. Choose a card to remove.',
+                        {steps: [offer(run, {mode: 'remove', all: true})]}), run.deck.length > 1]
+                ]
+            },
+            shadow_armoury: {
+                name: "The Shadow Armoury",
+                art: "galaxxi_black",
+                text: "Weapons and armour of the Shadow lie in racks. They are cold to the touch.",
+                choices: run => [
+                    ['Take some equipment (lose 2 life)', () => outcome('It costs you, but you find something useful. Choose a piece of equipment.',
+                        {health: hurt(run, 2), steps: [offer(run, {slots: ['Equipment', 'Equipment'], reroll: false})]}), run.health > 2],
+                    ['Sell what you can carry (gain 4 gold)', () => outcome('You sell what you can carry for 4 gold.', {gold: run.gold + 4}, 'gold')]
+                ]
+            },
+            forbidden_library: {
+                name: "The Forbidden Library",
+                art: "rift_bind_red",
+                text: "Books of forbidden lore line the walls. One of them is hollow.",
+                choices: run => [
+                    ['Take the hidden purse (gain 4 gold)', () => outcome('You find 4 gold hidden away.', {gold: run.gold + 4}, 'gold')],
+                    ['Study what you find', () => outcome('You learn something new. Choose a card to add to your deck.',
+                        {steps: [offer(run, {slots: rewardSlots})]})]
+                ]
+            },
+            solanian_camp: {
+                name: "A Solanian Field Camp",
+                art: "sigil_of_solace_red",
+                text: "Solana's soldiers have made camp in a broken hall. They treat you as one of their own.",
+                choices: run => [
+                    ['Rest and recover 6 life', () => recover(run, 6, 'You rest and recover.')],
+                    ['Recover 2 life and pack a Sigil of Solace', () => recover(run, 2, 'You add a Sigil of Solace to your deck.',
+                        {deck: [...run.deck, 'sigil_of_solace_red']})]
+                ]
+            },
+            dimensional_rift: {
+                name: "A Dimensional Rift",
+                art: "dimenxxional_gateway_red",
+                text: "A rift tears through the floor. Something useful glitters on the other side.",
+                choices: run => [
+                    ['Take the safe way', () => outcome('You take the long way round.', {}, null)],
+                    ['Take the risk for a power (lose 3 life)', () => outcome('It hurts, but you come away with something useful.',
                         {health: hurt(run, 3), steps: [offer(run, {slots: ['Power', 'Power', 'Power']})]}), run.health > 3]
                 ]
             }

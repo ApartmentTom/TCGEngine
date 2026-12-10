@@ -958,6 +958,7 @@ function FaBMoveUID(int $uid, string $toZone, ?int $targetPlayer = null, bool $a
     if ($newObj !== null) FaBCRUAfterMove($targetPlayer,$newObj,$found['zone'],$toZone);
     if($newObj!==null)FaBEVRAfterMove($targetPlayer,$newObj,$found['zone'],$toZone);
     if($newObj!==null)FaBMONAfterMove($targetPlayer,$newObj,$found['zone'],$toZone);
+    if($newObj!==null)if(!empty(FaBGetState()['roguelikeRun'])&&function_exists('FaBRoguelikeMasksMoved'))FaBRoguelikeMasksMoved(intval($found['player']),$newObj,(string)$found['zone'],$toZone);
     if($newObj!==null)FaBSEAAfterMove($targetPlayer,$newObj,$found['zone'],$toZone,$source);if($newObj!==null)FaBMPGAfterMove($targetPlayer,$newObj,$found['zone'],$toZone);if($newObj!==null)FaBSUPAfterMove($targetPlayer,$newObj,$found['zone'],$toZone,$source);if($newObj!==null)FaBPENAfterMove($targetPlayer,$newObj,$found['zone'],$toZone,$source);if($newObj!==null)FaBOMNAfterMove($targetPlayer,$newObj,$found['zone'],$toZone,$source);if($newObj!==null)FaBIARAfterMove($targetPlayer,$newObj,$found['zone'],$toZone);
     return $newObj;
 }
@@ -1000,6 +1001,7 @@ function FaBMoveStackUID(int $uid, string $toZone, int $targetPlayer, bool $anim
     if ($newObj !== null) FaBCRUAfterMove($targetPlayer,$newObj,$found['zone'],$toZone);
     if($newObj!==null)FaBEVRAfterMove($targetPlayer,$newObj,$found['zone'],$toZone);
     if($newObj!==null)FaBMONAfterMove($targetPlayer,$newObj,$found['zone'],$toZone);
+    if($newObj!==null)if(!empty(FaBGetState()['roguelikeRun'])&&function_exists('FaBRoguelikeMasksMoved'))FaBRoguelikeMasksMoved(intval($found['player']),$newObj,(string)$found['zone'],$toZone);
     if($newObj!==null)FaBSEAAfterMove($targetPlayer,$newObj,$found['zone'],$toZone,$source);if($newObj!==null)FaBMPGAfterMove($targetPlayer,$newObj,$found['zone'],$toZone);if($newObj!==null)FaBSUPAfterMove($targetPlayer,$newObj,$found['zone'],$toZone,$source);if($newObj!==null)FaBPENAfterMove($targetPlayer,$newObj,$found['zone'],$toZone,$source);if($newObj!==null)FaBOMNAfterMove($targetPlayer,$newObj,$found['zone'],$toZone,$source);if($newObj!==null)FaBIARAfterMove($targetPlayer,$newObj,$found['zone'],$toZone);
     return $newObj;
 }
