@@ -547,16 +547,37 @@
         "victory": "Kano lowers his staff and waves you through the gate."
       },
       "gear": [
-        "crucible_of_aetherweave"
+        "crucible_of_aetherweave",
+        "talismanic_lens",
+        "spellfire_cloak",
+        "hold_focus",
+        "unflinching_foothold"
       ],
       "cards": {
-        "painful_premonition_red": 4,
-        "eternal_inferno_red": 3,
-        "scalding_rain_red": 3,
-        "trailblazing_aether_red": 3,
-        "sonic_boom_yellow": 3,
-        "pop_the_bubble_yellow": 3,
-        "tempest_aurora_blue": 3
+        "absorb_in_aether_red": 2,
+        "aether_quickening_red": 2,
+        "arcane_twining_red": 2,
+        "cindering_foresight_red": 1,
+        "emeritus_scolding_red": 2,
+        "painful_premonition_red": 1,
+        "photon_splicing_red": 2,
+        "reverberate_red": 2,
+        "scalding_rain_red": 2,
+        "scar_for_a_scar_red": 2,
+        "snapback_red": 2,
+        "stir_the_aetherwinds_red": 2,
+        "voltic_bolt_red": 2,
+        "emeritus_scolding_yellow": 2,
+        "aether_quickening_blue": 2,
+        "arcane_twining_blue": 2,
+        "chorus_of_the_amphitheater_blue": 2,
+        "emeritus_scolding_blue": 2,
+        "energy_potion_blue": 2,
+        "painful_premonition_blue": 2,
+        "photon_splicing_blue": 2,
+        "rousing_aether_blue": 2,
+        "scalding_rain_blue": 2,
+        "voltic_bolt_blue": 2
       }
     },
     "kassai_cintari_sellsword": {
