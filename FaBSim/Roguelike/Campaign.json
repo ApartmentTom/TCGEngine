@@ -691,27 +691,33 @@
     "victory": "Chane's shackles crumble to ash, and he retreats into the rift. The frontier can breathe, for now."
    },
    "gear": [
-    "galaxxi_black",
-    "ironrot_helm",
-    "ironrot_plate",
-    "ironrot_gauntlet",
-    "ironrot_legs"
+    "nebula_blade",
+    "crown_of_dichotomy",
+    "runebleed_robe",
+    "runehold_release",
+    "sutcliffes_suede_hides"
    ],
    "cards": {
-    "dimenxxional_gateway_red": 2,
-    "soul_reaping_red": 2,
-    "eclipse_blue": 1,
-    "rift_bind_red": 3,
-    "seeds_of_agony_red": 3,
-    "bloodfrenzy_gloomblade_red": 3,
-    "shadowake_gloomblade_red": 3,
-    "rip_through_reality_red": 2,
-    "enshrine_sin_yellow": 2,
+    "arcane_polarity_red": 2,
+    "blessing_of_occult_red": 2,
     "deathly_wail_red": 2,
-    "murmuring_gloomblade_yellow": 2,
-    "putrid_stirrings_red": 2,
-    "unhallowed_rites_blue": 2,
-    "piercing_shadow_vise_blue": 1
+    "envelop_in_darkness_red": 2,
+    "malefic_incantation_red": 2,
+    "oasis_respite_red": 2,
+    "putrid_stirrings_red": 1,
+    "read_the_runes_red": 2,
+    "reduce_to_runechant_red": 2,
+    "sigil_of_suffering_red": 2,
+    "deathly_wail_yellow": 2,
+    "malefic_incantation_blue": 2,
+    "read_the_runes_yellow": 2,
+    "reduce_to_runechant_yellow": 2,
+    "spellblade_assault_yellow": 2,
+    "deathly_wail_blue": 2,
+    "envelop_in_darkness_blue": 2,
+    "flying_high_blue": 2,
+    "oath_of_the_arknight_blue": 2,
+    "spellblade_assault_blue": 2
    }
   }
  }

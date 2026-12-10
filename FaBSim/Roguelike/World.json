@@ -666,22 +666,37 @@
         "victory": "Rhinar retreats into the canopy. The hunting trail is open again."
       },
       "gear": [
-        "romping_club",
-        "ironrot_helm",
-        "ironrot_plate",
-        "ironrot_gauntlet",
-        "ironrot_legs"
+        "ravenous_meataxe",
+        "beaten_trackers",
+        "monstrous_veil",
+        "predatory_plating",
+        "skera_strapping"
       ],
       "cards": {
-        "alpha_rampage_red": 2,
-        "barraging_beatdown_red": 3,
-        "bloodrush_bellow_yellow": 2,
-        "predatory_assault_red": 3,
-        "savage_feast_red": 3,
-        "savage_swing_red": 3,
-        "wrecker_romp_blue": 3,
-        "pack_hunt_blue": 3,
-        "smash_instinct_blue": 3
+        "aggressive_pounce_red": 2,
+        "arcane_polarity_red": 2,
+        "bare_fangs_red": 2,
+        "barraging_beatdown_red": 2,
+        "clash_of_agility_red": 2,
+        "clash_of_might_red": 1,
+        "pack_hunt_red": 2,
+        "pulping_red": 2,
+        "rawhide_rumble_red": 2,
+        "rough_up_red": 2,
+        "savage_feast_red": 2,
+        "wild_ride_red": 2,
+        "agile_windup_yellow": 2,
+        "assault_and_battery_yellow": 2,
+        "barraging_beatdown_yellow": 2,
+        "bear_hug_yellow": 2,
+        "buckwild_yellow": 1,
+        "mighty_windup_yellow": 2,
+        "smash_with_big_tree_yellow": 1,
+        "strongest_survive_yellow": 2,
+        "vigorous_smashup_yellow": 2,
+        "barraging_beatdown_blue": 2,
+        "vigorous_smashup_blue": 1,
+        "wrecker_romp_blue": 2
       }
     },
     "rogue036": {
@@ -1212,18 +1227,39 @@
         "victory": "The web tears. One thread leads down, towards the palace cells."
       },
       "gear": [
-        "hunters_klaive",
-        "ironrot_legs"
+        "mark_of_the_huntsman",
+        "mark_of_the_huntsman",
+        "blossom_of_spring",
+        "danger_digits",
+        "topsy_turvy"
       ],
       "cards": {
-        "bonds_of_attraction_red": 4,
-        "scuttle_the_canal_red": 4,
-        "spike_with_inertia_red": 3,
-        "mark_of_the_funnel_web_red": 3,
-        "annihilate_the_armed_red": 3,
-        "pick_to_pieces_yellow": 3,
-        "eradicate_yellow": 3,
-        "art_of_desire_mind_blue": 3
+        "arcane_polarity_red": 2,
+        "art_of_desire_body_red": 2,
+        "bite_red": 2,
+        "concoct_disorder_red": 2,
+        "double_trouble_red": 2,
+        "hurl_red": 1,
+        "infect_red": 2,
+        "lair_of_the_spider_red": 2,
+        "mark_of_the_black_widow_red": 2,
+        "mark_of_the_funnel_web_red": 2,
+        "mark_the_prey_red": 2,
+        "nimblism_red": 2,
+        "oasis_respite_red": 2,
+        "orb_weaver_spinneret_red": 2,
+        "pick_up_the_point_red": 1,
+        "public_bounty_red": 1,
+        "pursue_to_the_edge_of_oblivion_red": 2,
+        "pursue_to_the_pits_of_despair_red": 1,
+        "ravenous_rabble_red": 2,
+        "razor_reflex_red": 1,
+        "razors_edge_red": 2,
+        "shred_red": 4,
+        "stains_of_the_redback_red": 2,
+        "nights_embrace_blue": 1,
+        "reapers_call_blue": 2,
+        "relentless_pursuit_blue": 1
       }
     },
     "kassai_of_the_golden_sand": {
@@ -1348,19 +1384,37 @@
         "victory": "Iyslander's storm breaks and the raiders pull back to the north."
       },
       "gear": [
-        "aether_conduit",
-        "ironrot_plate"
+        "crucible_of_aetherweave",
+        "spellfire_cloak",
+        "unflinching_foothold"
       ],
       "cards": {
-        "aether_hail_red": 4,
-        "succumb_to_winter_red": 3,
-        "polar_cap_red": 3,
-        "ice_bolt_red": 3,
-        "encase_red": 3,
-        "polar_cap_yellow": 3,
-        "brain_freeze_yellow": 3,
-        "succumb_to_winter_blue": 3,
-        "icebind_blue": 3
+        "aether_icevein_red": 1,
+        "aethersling_red": 1,
+        "chest_puff_red": 2,
+        "fyendals_fighting_spirit_red": 2,
+        "ice_bolt_red": 2,
+        "look_tuff_red": 2,
+        "on_the_horizon_red": 2,
+        "ravenous_rabble_red": 2,
+        "save_the_thought_red": 1,
+        "scar_for_a_scar_red": 2,
+        "turn_to_mindfire_red": 2,
+        "unmovable_red": 1,
+        "voltic_bolt_red": 2,
+        "wounded_bull_red": 2,
+        "aether_hail_blue": 1,
+        "arcane_twining_blue": 2,
+        "arctic_incarceration_blue": 2,
+        "frost_spike_blue": 1,
+        "frosting_blue": 2,
+        "ice_bolt_blue": 2,
+        "ice_eternal_blue": 2,
+        "photon_splicing_blue": 2,
+        "pyroglyphic_protection_blue": 1,
+        "stir_the_aetherwinds_blue": 2,
+        "voltic_bolt_blue": 2,
+        "winters_bite_blue": 2
       }
     },
     "arakni_huntsman": {
@@ -1421,17 +1475,36 @@
         "victory": "Benji grins, salutes, and vanishes back into the pipework."
       },
       "gear": [
-        "harmonized_kodachi",
-        "harmonized_kodachi"
+        "edge_of_autumn",
+        "blood_scent",
+        "mask_of_many_faces",
+        "pouncing_paws",
+        "tearing_shuko"
       ],
       "cards": {
-        "take_the_tempo_red": 4,
-        "preach_modesty_red": 3,
-        "gentle_breeze_red": 3,
-        "mauling_qi_red": 3,
-        "flying_kick_yellow": 3,
-        "torrent_of_tempo_yellow": 3,
-        "dragon_power_blue": 3
+        "arcane_polarity_red": 2,
+        "bittering_thorns_red": 2,
+        "bluster_buff_red": 2,
+        "chest_puff_red": 2,
+        "flying_kick_red": 1,
+        "growl_red": 1,
+        "life_of_the_party_red": 2,
+        "oasis_respite_red": 2,
+        "pouncing_qi_red": 2,
+        "ravenous_rabble_red": 2,
+        "reinforce_the_line_red": 2,
+        "scar_for_a_scar_red": 2,
+        "smash_up_red": 1,
+        "soulbead_strike_red": 2,
+        "wax_on_red": 2,
+        "biting_breeze_yellow": 2,
+        "growl_yellow": 2,
+        "tiger_eye_reflex_yellow": 2,
+        "flying_kick_blue": 2,
+        "pouncing_qi_blue": 2,
+        "seek_vengeance_blue": 2,
+        "snatch_blue": 1,
+        "soulbead_strike_blue": 2
       }
     },
     "scurv_stowaway": {
@@ -1503,17 +1576,35 @@
         "victory": "Riptide slips back under the surface. The channel is clear, for now."
       },
       "gear": [
-        "redspine_manta"
+        "talishar_the_lost_prince",
+        "concealed_pathogen",
+        "unflinching_foothold"
       ],
       "cards": {
-        "boltn_shot_red": 3,
-        "searing_shot_red": 3,
-        "battering_bolt_red": 3,
-        "rainbow_goo_trap_red": 3,
-        "falcon_wing_yellow": 3,
-        "point_the_tip_yellow": 3,
-        "spire_sniping_blue": 3,
-        "echoing_trap_blue": 3
+        "bloodrot_trap_red": 2,
+        "chest_puff_red": 2,
+        "frailty_trap_red": 2,
+        "fyendals_fighting_spirit_red": 2,
+        "inertia_trap_red": 2,
+        "look_tuff_red": 2,
+        "pummel_red": 2,
+        "raging_onslaught_red": 2,
+        "razor_reflex_red": 1,
+        "scar_for_a_scar_red": 1,
+        "sirens_of_safe_harbor_red": 2,
+        "take_cover_red": 2,
+        "tripwire_trap_red": 2,
+        "wounded_bull_red": 2,
+        "boulder_trap_yellow": 2,
+        "pitfall_trap_yellow": 2,
+        "tarpit_trap_yellow": 2,
+        "battlefront_bastion_blue": 2,
+        "courageous_crossing_blue": 2,
+        "fyendals_fighting_spirit_blue": 2,
+        "quickening_sand_blue": 2,
+        "raging_onslaught_blue": 2,
+        "rockslide_trap_blue": 2,
+        "sirens_of_safe_harbor_blue": 2
       }
     },
     "uzuri_switchblade": {
@@ -1728,23 +1819,37 @@
         "victory": "Riptide sinks back into the dark. Whatever he knew about the contract, he takes it with him."
       },
       "gear": [
-        "dreadbore",
-        "ironrot_helm",
-        "ironrot_plate",
-        "ironrot_gauntlet",
-        "ironrot_legs"
+        "talishar_the_lost_prince",
+        "concealed_sedative",
+        "hope_merchants_hood",
+        "unflinching_foothold",
+        "unyielding_grip"
       ],
       "cards": {
-        "sedation_shot_red": 3,
-        "ridge_rider_shot_red": 3,
-        "mage_hunter_arrow_red": 3,
-        "hamstring_shot_red": 3,
-        "hemorrhage_bore_red": 3,
-        "tiger_trap_red": 3,
-        "ridge_rider_shot_yellow": 3,
-        "pitfall_trap_yellow": 3,
-        "murkmire_grapnel_blue": 3,
-        "take_aim_blue": 3
+        "battlefront_bastion_red": 2,
+        "chest_puff_red": 2,
+        "crash_down_the_gates_red": 2,
+        "frailty_trap_red": 2,
+        "fyendals_fighting_spirit_red": 2,
+        "inertia_trap_red": 2,
+        "look_tuff_red": 2,
+        "oasis_respite_red": 2,
+        "rally_the_coast_guard_red": 2,
+        "take_cover_red": 2,
+        "tripwire_trap_red": 2,
+        "wounded_bull_red": 2,
+        "wreck_havoc_red": 2,
+        "boulder_trap_yellow": 2,
+        "pendulum_trap_yellow": 1,
+        "pitfall_trap_yellow": 2,
+        "pummel_yellow": 2,
+        "tarpit_trap_yellow": 2,
+        "courageous_crossing_blue": 2,
+        "down_but_not_out_blue": 2,
+        "frail_swingline_blue": 2,
+        "quickening_sand_blue": 2,
+        "right_behind_you_blue": 2,
+        "rockslide_trap_blue": 2
       }
     },
     "maxx_nitro": {
@@ -1775,16 +1880,36 @@
         "victory": "Dash scribbles a note and waves you out of the workshop."
       },
       "gear": [
-        "teklo_plasma_pistol"
+        "plasma_barrel_shot",
+        "achilles_accelerator",
+        "blossom_of_spring",
+        "mbrio_base_vizier",
+        "punching_gloves"
       ],
       "cards": {
-        "sky_skimmer_red": 4,
-        "urgent_delivery_red": 3,
-        "lay_waste_red": 3,
-        "maximum_velocity_red": 3,
-        "liquid_cooled_mayhem_yellow": 3,
-        "dissolution_sphere_yellow": 3,
-        "sprocket_rocket_blue": 3
+        "dive_through_data_red": 2,
+        "fender_bender_red": 2,
+        "hyper_driver_red": 1,
+        "jump_start_red": 2,
+        "out_pace_red": 2,
+        "payload_red": 1,
+        "rev_up_red": 2,
+        "scramble_pulse_red": 1,
+        "t_bone_red": 2,
+        "throttle_red": 2,
+        "under_loop_red": 2,
+        "zero_to_sixty_red": 2,
+        "zipper_hit_red": 2,
+        "jump_start_yellow": 1,
+        "penetration_script_yellow": 2,
+        "zero_to_sixty_yellow": 2,
+        "zipper_hit_yellow": 2,
+        "big_bertha_blue": 2,
+        "crankshaft_blue": 2,
+        "t_bone_blue": 2,
+        "teklo_trebuchet_2000_blue": 2,
+        "throttle_blue": 2,
+        "zipper_hit_blue": 2
       }
     },
     "puffin": {
@@ -1878,17 +2003,34 @@
         "victory": "Lexi shrugs and crosses your name off. \"Wrong address.\""
       },
       "gear": [
-        "voltaire_strike_twice"
+        "death_dealer",
+        "blossom_of_spring",
+        "bulls_eye_bracers",
+        "glacial_horns"
       ],
       "cards": {
-        "arc_bending_red": 3,
-        "falcon_wing_red": 3,
-        "head_shot_red": 3,
-        "rune_snare_red": 3,
-        "pathing_helix_yellow": 3,
-        "call_in_the_big_guns_yellow": 3,
-        "boltn_shot_blue": 3,
-        "read_the_glide_path_blue": 3
+        "arc_bending_red": 2,
+        "arcane_polarity_red": 2,
+        "arctic_incarceration_red": 2,
+        "dazzling_crescendo_red": 2,
+        "entwine_lightning_red": 2,
+        "flowing_stormstrike_red": 2,
+        "lightning_form_red": 2,
+        "lightning_surge_red": 2,
+        "second_strike_red": 2,
+        "snap_shot_red": 2,
+        "swift_shot_red": 2,
+        "take_cover_red": 2,
+        "voltic_impact_red": 2,
+        "weave_lightning_red": 2,
+        "dazzling_crescendo_yellow": 2,
+        "snap_shot_yellow": 2,
+        "winters_bite_yellow": 1,
+        "energy_potion_blue": 2,
+        "heavens_claws_blue": 2,
+        "overcharge_blue": 2,
+        "snap_shot_blue": 2,
+        "winters_bite_blue": 2
       }
     },
     "dash_inventor_extraordinaire": {
@@ -2085,16 +2227,34 @@
         "victory": "Enigma lets her shields fade and opens the gate."
       },
       "gear": [
-        "cosmo_scroll_of_ancestral_tapestry"
+        "cosmo_scroll_of_ancestral_tapestry",
+        "silent_stilettos",
+        "wave_of_reality"
       ],
       "cards": {
-        "power_of_make_believe_red": 4,
-        "coalescence_mirage_red": 3,
-        "phantasmaclasm_red": 3,
-        "spectral_rider_red": 3,
-        "dissolve_reality_yellow": 3,
-        "single_minded_determination_yellow": 3,
-        "vengeful_apparition_blue": 3
+        "astral_etchings_red": 2,
+        "chest_puff_red": 2,
+        "moon_chakra_red": 2,
+        "oasis_respite_red": 2,
+        "on_the_horizon_red": 2,
+        "spectral_manifestations_red": 2,
+        "test_of_strength_red": 2,
+        "unmovable_red": 2,
+        "waning_vengeance_red": 2,
+        "waxing_specter_red": 2,
+        "springboard_somersault_yellow": 2,
+        "a_drop_in_the_ocean_blue": 1,
+        "big_blue_sky_blue": 2,
+        "clear_conscience_blue": 2,
+        "fluid_motion_blue": 2,
+        "homage_to_ancestors_blue": 1,
+        "mistborn_protector_blue": 2,
+        "inner_chi_blue": 2,
+        "second_tenet_of_chi_tide_blue": 2,
+        "second_tenet_of_chi_wind_blue": 2,
+        "shimmering_mirage_blue": 2,
+        "spectral_prowler_blue": 2,
+        "unmovable_blue": 2
       }
     },
     "zen": {
@@ -2125,17 +2285,36 @@
         "victory": "Ira vanishes back into the haze."
       },
       "gear": [
-        "harmonized_kodachi",
-        "harmonized_kodachi"
+        "edge_of_autumn",
+        "blood_scent",
+        "mask_of_the_swarming_claw",
+        "pouncing_paws",
+        "tearing_shuko"
       ],
       "cards": {
-        "hundred_winds_red": 4,
-        "grow_claws_red": 3,
-        "bonds_of_ancestry_red": 3,
-        "become_the_cup_red": 3,
-        "aspect_of_tiger_soul_yellow": 3,
-        "breed_anger_yellow": 3,
-        "whelming_gustwave_blue": 3
+        "arcane_polarity_red": 2,
+        "aspect_of_tiger_body_red": 2,
+        "bittering_thorns_red": 2,
+        "blessing_of_qi_red": 2,
+        "bluster_buff_red": 2,
+        "flying_kick_red": 2,
+        "growl_red": 2,
+        "humble_red": 2,
+        "on_the_horizon_red": 1,
+        "pouncing_qi_red": 2,
+        "razor_reflex_red": 1,
+        "reinforce_the_line_red": 2,
+        "scar_for_a_scar_red": 2,
+        "sirens_of_safe_harbor_red": 2,
+        "untamed_red": 2,
+        "sirens_of_safe_harbor_yellow": 2,
+        "tiger_eye_reflex_yellow": 2,
+        "feign_vengeance_blue": 2,
+        "flying_kick_blue": 2,
+        "pouncing_qi_blue": 2,
+        "qi_unleashed_blue": 2,
+        "seek_vengeance_blue": 2,
+        "sirens_of_safe_harbor_blue": 2
       }
     },
     "nuu": {
@@ -2373,16 +2552,39 @@
         "victory": "The storm passes, and Oscilio nods you on."
       },
       "gear": [
-        "volzar_the_lightning_rod"
+        "volzar_meteor_storm",
+        "constella_waves",
+        "garland_of_spring",
+        "twinkle_toes",
+        "voltic_vanguard"
       ],
       "cards": {
-        "lightning_overload_red": 4,
-        "arc_ramp_red": 3,
-        "meteoric_impact_red": 3,
-        "nebula_duality_red": 3,
-        "comet_collision_yellow": 3,
-        "arc_ramp_yellow": 3,
-        "meteoric_impact_blue": 3
+        "arc_ramp_red": 1,
+        "arcane_polarity_red": 2,
+        "cloud_cover_red": 2,
+        "comet_collision_red": 2,
+        "comet_storm_shock_red": 2,
+        "core_reaction_red": 2,
+        "cosmic_flare_red": 1,
+        "electrostatic_discharge_red": 2,
+        "entwine_lightning_red": 2,
+        "flash_bolt_red": 2,
+        "flittering_charge_red": 2,
+        "flittering_forcefield_red": 1,
+        "fyendals_fighting_spirit_red": 1,
+        "lightning_press_red": 2,
+        "lightning_surge_red": 2,
+        "meteoric_impact_red": 2,
+        "ravenous_rabble_red": 2,
+        "scar_for_a_scar_red": 2,
+        "second_strike_red": 2,
+        "snatch_red": 2,
+        "strike_twice_red": 2,
+        "voltic_veil_red": 2,
+        "constella_contemplation_yellow": 2,
+        "constella_uplift_yellow": 2,
+        "sigil_of_lightning_blue": 1,
+        "starlight_road_blue": 2
       }
     },
     "verdance": {
@@ -2413,16 +2615,36 @@
         "victory": "The rotwood falls back, and Florian lets you go."
       },
       "gear": [
-        "rosetta_thorn"
+        "nebula_blade",
+        "garland_of_spring",
+        "helm_of_lignum_vitae",
+        "unyielding_grip",
+        "well_grounded"
       ],
       "cards": {
-        "chorus_of_rotwood_red": 4,
-        "rites_of_replenishment_red": 3,
-        "verdant_tide_red": 3,
-        "explosive_growth_red": 3,
-        "bramble_spark_yellow": 3,
-        "explosive_growth_yellow": 3,
-        "rites_of_replenishment_blue": 3
+        "amplify_the_arknight_red": 2,
+        "arcane_polarity_red": 2,
+        "arcane_seeds_life_red": 2,
+        "autumns_touch_red": 2,
+        "chorus_of_rotwood_red": 2,
+        "colors_of_aria_red": 2,
+        "fyendals_fighting_spirit_red": 1,
+        "harvest_season_red": 2,
+        "on_the_horizon_red": 2,
+        "read_the_runes_red": 2,
+        "reduce_to_runechant_red": 2,
+        "rootbound_carapace_red": 2,
+        "runeblood_incantation_red": 2,
+        "sigil_of_suffering_red": 2,
+        "autumns_touch_yellow": 2,
+        "reduce_to_runechant_yellow": 2,
+        "rootbound_carapace_yellow": 2,
+        "amplify_the_arknight_blue": 2,
+        "autumns_touch_blue": 2,
+        "destructive_tendencies_blue": 1,
+        "fruits_of_the_forest_blue": 2,
+        "oath_of_the_arknight_blue": 2,
+        "sigil_of_silphidae_blue": 2
       }
     },
     "briar": {
@@ -2433,17 +2655,31 @@
         "victory": "Briar opens the thorns to let you pass."
       },
       "gear": [
-        "rosetta_thorn"
+        "star_fall",
+        "garland_of_spring",
+        "swiftstrike_bracers"
       ],
       "cards": {
-        "voltbound_duality_red": 3,
-        "quick_succession_red": 3,
-        "electryn_joltstep_red": 3,
-        "singeing_flowstride_red": 3,
-        "rush_of_power_yellow": 3,
-        "path_of_same_ends_yellow": 3,
-        "explosive_growth_blue": 3,
-        "path_of_same_ends_blue": 3
+        "arcane_polarity_red": 2,
+        "arcane_seeds_life_red": 2,
+        "arcanic_shockwave_red": 2,
+        "burn_up_shock_red": 2,
+        "entwine_lightning_red": 2,
+        "lightning_press_red": 2,
+        "lightning_surge_red": 2,
+        "nimblism_red": 2,
+        "path_of_same_ends_red": 2,
+        "quick_succession_red": 2,
+        "ravenous_rabble_red": 2,
+        "rush_of_power_red": 2,
+        "scar_for_a_scar_red": 2,
+        "second_strike_red": 2,
+        "sigil_of_suffering_red": 2,
+        "snatch_red": 2,
+        "sprout_strength_red": 2,
+        "stinging_sprite_red": 2,
+        "weave_lightning_red": 2,
+        "quick_succession_yellow": 2
       }
     },
     "aurora": {
@@ -2454,17 +2690,36 @@
         "victory": "Aurora lowers her sword. \"The storm favours you today.\""
       },
       "gear": [
-        "star_fall"
+        "star_fall",
+        "beckoning_haunt",
+        "blossom_of_spring",
+        "flash_of_brilliance",
+        "twinkle_toes"
       ],
       "cards": {
-        "singeing_flowstride_red": 3,
-        "quick_succession_red": 3,
-        "crackling_red": 3,
-        "blossoming_spellblade_red": 3,
-        "path_of_same_ends_yellow": 3,
-        "dashing_flashfoot_yellow": 3,
-        "voltbound_duality_blue": 3,
-        "mercurial_skies_blue": 3
+        "arcane_polarity_red": 1,
+        "arcanic_shockwave_red": 2,
+        "burn_up_shock_red": 2,
+        "cloud_cover_red": 2,
+        "electrostatic_discharge_red": 2,
+        "entwine_lightning_red": 2,
+        "fyendals_fighting_spirit_red": 2,
+        "jack_be_quick_red": 1,
+        "lightning_surge_red": 2,
+        "nimblism_red": 2,
+        "path_of_same_ends_red": 2,
+        "ravenous_rabble_red": 2,
+        "rush_of_power_red": 2,
+        "scar_for_a_scar_red": 2,
+        "second_strike_red": 2,
+        "snatch_red": 2,
+        "stinging_sprite_red": 2,
+        "visionary_of_orbits_red": 1,
+        "weave_lightning_red": 2,
+        "quick_succession_yellow": 2,
+        "sigil_of_voltaris_blue": 2,
+        "stinging_sprite_blue": 2,
+        "voltbound_duality_blue": 1
       }
     },
     "zyggy": {
@@ -2675,23 +2930,30 @@
         "victory": "Oldhim steps aside, and the ice cracks open to the south."
       },
       "gear": [
-        "winters_wail",
-        "ironrot_helm",
-        "ironrot_plate",
-        "ironrot_gauntlet",
-        "ironrot_legs"
+        "sledge_of_anvilheim"
       ],
       "cards": {
-        "snow_under_red": 3,
-        "oaken_old_red": 3,
-        "mulch_red": 3,
-        "turn_timber_red": 3,
-        "seeds_of_strength_red": 3,
-        "log_fall_red": 3,
-        "snow_under_yellow": 3,
-        "mulch_yellow": 3,
-        "strength_of_sequoia_blue": 3,
-        "turn_timber_blue": 3
+        "arcane_polarity_red": 2,
+        "colors_of_aria_red": 2,
+        "disenchantment_of_the_old_ones_red": 2,
+        "glacial_footsteps_red": 2,
+        "oasis_respite_red": 2,
+        "rootbound_carapace_red": 2,
+        "staunch_response_red": 2,
+        "clash_of_arms_yellow": 2,
+        "clash_of_chests_yellow": 2,
+        "clash_of_heads_yellow": 2,
+        "clash_of_legs_yellow": 2,
+        "clash_of_shields_yellow": 2,
+        "autumns_touch_blue": 2,
+        "debilitate_blue": 2,
+        "disable_blue": 2,
+        "fertile_ground_blue": 2,
+        "fruits_of_the_forest_blue": 2,
+        "glacial_footsteps_blue": 2,
+        "grind_them_down_blue": 2,
+        "thunder_quake_blue": 2,
+        "winters_grasp_blue": 2
       }
     },
     "viserai": {
@@ -2722,16 +2984,35 @@
         "victory": "Vynnset slinks back into the shadows."
       },
       "gear": [
-        "galaxxi_black"
+        "scepter_of_pain",
+        "beckoning_haunt",
+        "bloodied_oval",
+        "garland_of_spring",
+        "hope_merchants_hood",
+        "sutcliffes_suede_hides"
       ],
       "cards": {
-        "funeral_moon_red": 4,
-        "rifted_torment_red": 3,
-        "shadowake_gloomblade_red": 3,
-        "putrid_stirrings_red": 3,
-        "deathly_delight_yellow": 3,
-        "rift_bind_yellow": 3,
-        "become_the_shadow_lord_blue": 3
+        "beseech_the_demigon_red": 2,
+        "deathly_delight_red": 2,
+        "deathly_wail_red": 2,
+        "envelop_in_darkness_red": 2,
+        "fasting_carcass_red": 2,
+        "malefic_incantation_red": 2,
+        "otherworldly_sins_red": 2,
+        "pull_from_beyond_red": 1,
+        "pummel_red": 2,
+        "putrid_stirrings_red": 2,
+        "reduce_to_runechant_red": 2,
+        "runeblood_incantation_red": 2,
+        "deathly_wail_yellow": 2,
+        "malefic_incantation_blue": 2,
+        "promise_of_power_yellow": 2,
+        "pummel_yellow": 1,
+        "reduce_to_runechant_yellow": 2,
+        "deathly_wail_blue": 2,
+        "deep_recesses_of_existence_blue": 1,
+        "oath_of_the_arknight_blue": 2,
+        "timesnap_potion_blue": 1
       }
     },
     "levia": {
@@ -2742,16 +3023,39 @@
         "victory": "Levia goes back to her feast."
       },
       "gear": [
-        "ravenous_meataxe"
+        "hell_hammer",
+        "buzzard_helm",
+        "embraforged_gauntlet",
+        "hooves_of_the_shadowbeast",
+        "predatory_plating"
       ],
       "cards": {
-        "shadow_of_blasmophet_red": 4,
-        "feasting_shadowbeast_red": 3,
-        "slithering_shadowpede_red": 3,
-        "hellbound_assault_red": 3,
-        "gorging_shadowbeast_yellow": 3,
-        "deadwood_rumbler_yellow": 3,
-        "blood_dripping_frenzy_blue": 3
+        "boneyard_marauder_red": 2,
+        "cleave_the_heavens_red": 2,
+        "countdown_to_extinction_red": 2,
+        "dam_the_shadowake_red": 2,
+        "dread_screamer_red": 2,
+        "endless_maw_red": 2,
+        "feasting_shadowbeast_red": 2,
+        "feeding_frenzy_red": 2,
+        "graveling_growl_red": 2,
+        "test_of_agility_red": 1,
+        "vigorous_smashup_red": 2,
+        "agile_windup_yellow": 2,
+        "consuming_strength_yellow": 1,
+        "dread_screamer_yellow": 1,
+        "engulfing_shadows_yellow": 2,
+        "graveling_growl_yellow": 2,
+        "vigorous_smashup_yellow": 2,
+        "clash_of_agility_blue": 1,
+        "cleave_the_heavens_blue": 2,
+        "deadwood_rumbler_blue": 2,
+        "dread_screamer_blue": 2,
+        "goremass_summoning_blue": 2,
+        "smashback_alehorn_blue": 2,
+        "soul_harvest_blue": 1,
+        "vigorous_smashup_blue": 2,
+        "wrecker_romp_blue": 2
       }
     },
     "viserai_between_worlds": {
