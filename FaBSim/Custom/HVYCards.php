@@ -30,6 +30,7 @@ function FaBHVYToken(int $p,string $id,int $n=1,?int $controller=null,?bool $act
     if($n>0&&$id==='gold'&&$controller===$p&&(FaBHVYHero($p,'victor_goldmane')||(function_exists('FaBRoguelikeHasMask')&&FaBRoguelikeHasMask($p,'high_and_mighty')))&&!FaBHVYCount($p,'VICTOR_DRAW')&&in_array(GetCurrentPhase(),['MAIN','END'],true)) {
         FaBHVYAdd($p,'VICTOR_DRAW');DoDrawCard($p,1);
     }
+    if($n>0&&$controller===$p&&!$wager)if(!empty(FaBGetState()['roguelikeRun'])&&function_exists('FaBRoguelikeMasksTokenCreated'))FaBRoguelikeMasksTokenCreated($p,$id,$owner);
     return $first;
 }
 function FaBHVYOwnedPower(int $p,object $o): int {return FaBMONBasePower($p,$o)+FaBMPGOutsidePower($p,$o);}

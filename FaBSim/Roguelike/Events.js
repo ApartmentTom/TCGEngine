@@ -351,6 +351,78 @@
                     ['Squeeze through the grate for a power (lose 3 life)', () => outcome('The bars scrape you raw, but you pull something free.',
                         {health: hurt(run, 3), steps: [offer(run, {slots: ['Power', 'Power', 'Power']})]}), run.health > 3]
                 ]
+            },
+            // Metrix: Shiyana climbs Teklovossen's city in search of siege engines for Solana.
+            parts_bazaar: {
+                name: 'The Parts Bazaar',
+                art: 'scrap_trader_red',
+                text: 'Stalls of gears, cogs and second-hand weapons fill the lower tiers.',
+                choices: run => [
+                    ['Browse the wares', () => ({market: market(run, 8)})],
+                    ['Change a card’s pitch color', () => ({steps: [pitchCardOffer(run)]}), pitchCards(run).length > 0]
+                ]
+            },
+            racing_book: {
+                name: 'The Racing Book',
+                art: 'zero_to_sixty_red',
+                text: 'A bookmaker takes bets on the street races. For a coin, he’ll tell you who is out on the tracks tonight.',
+                scoutingResult: 'The bookmaker tells you who is out on each route tonight',
+                choices: run => [
+                    ['Pay 1 gold for the bookmaker’s tips', () => ({gold: run.gold - 1, scouted: true, feedback: {scouting: true}}), run.gold >= 1],
+                    ['Bet 2 gold on a race', () => roll(1, 2) === 1
+                        ? outcome('Your racer crosses the line first. You collect 5 gold for your 2 gold bet.', {gold: run.gold + 3}, 'gold')
+                        : outcome('Your racer crashes on the last bend. You lose your 2 gold.', {gold: run.gold - 2}, null), run.gold >= 2]
+                ]
+            },
+            repair_bay: {
+                name: 'The Repair Bay',
+                art: 'medkit_blue',
+                text: 'Mechanics patch up racers and their machines. They’ll patch you up too, for a price.',
+                choices: run => [
+                    ['Pay 2 gold to recover 6 life', () => recover(run, 6, 'The mechanics patch you up for 2 gold.', {gold: run.gold - 2}), run.gold >= 2],
+                    ['Remove a card from your deck', () => outcome('You strip out a part you don’t need. Choose a card to remove.',
+                        {steps: [offer(run, {mode: 'remove', all: true})]}), run.deck.length > 1]
+                ]
+            },
+            salvage_yard: {
+                name: 'The Salvage Yard',
+                art: 'dumpster_dive_red',
+                text: 'Broken machines are piled high behind the racing tracks. Some of the parts are still good.',
+                choices: run => [
+                    ['Salvage some equipment (lose 2 life)', () => outcome('You cut yourself on the scrap, but find something useful. Choose a piece of equipment.',
+                        {health: hurt(run, 2), steps: [offer(run, {slots: ['Equipment', 'Equipment'], reroll: false})]}), run.health > 2],
+                    ['Sell scrap metal (gain 4 gold)', () => outcome('A scrap dealer pays 4 gold for your haul.', {gold: run.gold + 4}, 'gold')]
+                ]
+            },
+            rooftop_garden: {
+                name: 'The Rooftop Garden',
+                art: 'sigil_of_solace_red',
+                text: 'Above the smog, a quiet garden grows on the roof of an old factory.',
+                choices: run => [
+                    ['Rest in the garden and recover 5 life', () => recover(run, 5, 'You rest among the plants, far above the noise.')],
+                    ['Study the city from above', () => outcome('From up here you can see how Metrix fits together. Choose a card to add to your deck.',
+                        {steps: [offer(run, {slots: rewardSlots})]})]
+                ]
+            },
+            power_plant: {
+                name: 'The Power Plant',
+                art: 'induction_chamber_red',
+                text: 'Teklovossen’s tower draws its power from this plant. A spare battery hums on the workbench.',
+                choices: run => [
+                    ['Recharge and recover 6 life', () => recover(run, 6, 'The warmth of the generators eases your wounds.')],
+                    ['Recover 2 life and pack a Sigil of Solace', () => recover(run, 2, 'You add a Sigil of Solace to your deck.',
+                        {deck: [...run.deck, 'sigil_of_solace_red']})]
+                ]
+            },
+            maintenance_lift: {
+                name: 'The Maintenance Lift',
+                art: 'high_octane_red',
+                text: 'An unguarded maintenance lift runs straight up the tower. The cables look badly worn.',
+                choices: run => [
+                    ['Take the stairs', () => outcome('You climb the stairs to the top of the tower.', {}, null)],
+                    ['Ride the lift for a power (lose 3 life)', () => outcome('The lift jolts to a stop near the top. You climb out bruised, holding something useful.',
+                        {health: hurt(run, 3), steps: [offer(run, {slots: ['Power', 'Power', 'Power']})]}), run.health > 3]
+                ]
             }
         };
 

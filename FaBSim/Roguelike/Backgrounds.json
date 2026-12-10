@@ -106,5 +106,20 @@
     "sewer_lurker": ["The Sewer Lurker",["redspine_manta"],["tripwire_trap_red","rainbow_goo_trap_red","fatigue_shot_red","lace_with_inertia_red","widowmaker_red","hemorrhage_bore_red"]],
     "net_trapper": ["The Net Trapper",["barbed_castaway"],["drill_shot_red","lace_with_bloodrot_red","lace_with_frailty_red","spellbane_trap_yellow","murkmire_grapnel_yellow","withering_shot_yellow"]],
     "deep_diver": ["The Deep Diver",["dreadbore"],["drop_the_anchor_red","sedation_shot_yellow","infecting_shot_yellow","hamstring_shot_yellow","take_cover_red","murkmire_grapnel_blue"]]
+  },
+  "maxx_nitro": {
+    "street_racer": ["The Street Racer",["banksy"],["crankshaft_red","big_bertha_red","burn_rubber_red","smash_and_grab_red","hyper_driver_yellow","gas_up_red"]],
+    "pit_crew": ["The Pit Crew",["bank_breaker"],["dive_through_data_red","data_link_red","sprocket_rocket_red","dumpster_dive_red","hyper_driver_blue","full_tilt_yellow"]],
+    "hype_machine": ["The Hype Machine",["teklo_plasma_pistol"],["fender_bender_red","panel_beater_red","scramble_pulse_red","overblast_red","payload_red","combustible_courier_red"]]
+  },
+  "data_doll_mkii": {
+    "archivist": ["The Archivist",["teklo_leveler"],["autosave_script_blue","backup_protocol_red_red","mhz_script_yellow","data_link_red","dive_through_data_red","security_script_blue"]],
+    "grenadier": ["The Grenadier",["hanabi_blaster"],["boom_grenade_yellow","boom_grenade_blue","powder_keg_blue","convection_amplifier_red","fuel_injector_blue","payload_red"]],
+    "shieldwright": ["The Shieldwright",["teklo_blaster"],["mini_forcefield_yellow","dissolving_shield_yellow","dissipation_shield_yellow","hadron_collider_yellow","medkit_blue","metex_yellow"]]
+  },
+  "teklovossen": {
+    "magnate": ["The Young Magnate",["plasma_barrel_shot","proto_base_head"],["assembly_module_blue","signal_jammer_blue","absorption_dome_yellow","optekal_monocle_blue","medkit_blue","payload_red"]],
+    "cogwerx_engineer": ["The Cogwerx Engineer",["spitfire","cogwerx_base_arms"],["copper_cog_blue","polarity_reversal_script_red","penetration_script_yellow","mhz_script_yellow","out_pace_red","lay_waste_red"]],
+    "mbrio_tinkerer": ["The Mbrio Tinkerer",["teklo_plasma_pistol","mbrio_base_vizier"],["induction_chamber_red","plasma_purifier_red","cognition_nodes_blue","aether_sink_yellow","sprocket_rocket_red","dumpster_dive_red"]]
   }
 }

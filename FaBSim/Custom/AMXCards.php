@@ -67,6 +67,7 @@ function FaBAMXEnter(int $p, object $item): void {
     }
 }
 function FaBAMXBoost(int $p, int $banishedUID): void {
+    if(!empty(FaBGetState()['roguelikeRun'])&&function_exists('FaBRoguelikeMasksBoosted'))FaBRoguelikeMasksBoosted($p);
     $banished = FaBFindUID($banishedUID);
     if (!$banished || FaBWTRBase($banished['object']->CardID) !== 'hyper_driver') return;
     foreach (FaBCRUEquipment($p, 'drive_brake') as $ref) {

@@ -91,13 +91,16 @@
   "metrix": {
    "name": "Metrix",
    "moment": "Bright Lights: the fall of Teklovossen",
-   "available": false,
+   "available": true,
    "faces": [
     "dash",
-    "maxx",
-    "data_doll",
+    "maxx_nitro",
+    "data_doll_mkii",
     "teklovossen"
-   ]
+   ],
+   "act": "metrix",
+   "intro": "Solana needs siege engines, and nobody builds them like Metrix. Shiyana takes the face of someone the city's engineers will trust.",
+   "complete": "Teklovossen's tower has fallen dark, and Metrix is in chaos. Some of his machines may yet find their way to Solana."
   },
   "pits": {
    "name": "The Pits",
@@ -366,49 +369,49 @@
    "face": "dash",
    "name": "Head Start",
    "text": "Start each match with an extra card in hand.",
-   "implemented": false
+   "implemented": true
   },
   "overclock": {
    "face": "dash",
    "name": "Overclock",
    "text": "The first time you play a card with cost 3 or more each turn, gain 1 resource.",
-   "implemented": false
+   "implemented": true
   },
   "nitro_boost": {
-   "face": "maxx",
+   "face": "maxx_nitro",
    "name": "Nitro Boost",
    "text": "Whenever you banish the top card of your deck, your next attack this turn gets +1 power.",
-   "implemented": false
+   "implemented": true
   },
   "hype": {
-   "face": "maxx",
+   "face": "maxx_nitro",
    "name": "Hype",
    "text": "Start each match with a Quicken token.",
-   "implemented": false
+   "implemented": true
   },
   "spare_circuits": {
-   "face": "data_doll",
+   "face": "data_doll_mkii",
    "name": "Spare Circuits",
    "text": "Start each match with 2 random tokens from Quicken, Might, Vigor and Gold.",
-   "implemented": false
+   "implemented": true
   },
   "duplicator": {
-   "face": "data_doll",
+   "face": "data_doll_mkii",
    "name": "Duplicator",
    "text": "The first time you create a token each turn, create an extra copy of it.",
-   "implemented": false
+   "implemented": true
   },
   "esteemed_magnate": {
    "face": "teklovossen",
    "name": "Esteemed Magnate",
-   "text": "Once per turn, pay 3: draw a card.",
-   "implemented": false
+   "text": "The first time you pitch a blue card during your turn, draw a card.",
+   "implemented": true
   },
   "evo_recall": {
    "face": "teklovossen",
    "name": "Evo Recall",
    "text": "The first time each turn you play a card from your banished zone, draw a card.",
-   "implemented": false
+   "implemented": true
   },
   "unseen_blade": {
    "face": "arakni",

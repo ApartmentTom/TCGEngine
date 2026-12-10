@@ -48,6 +48,9 @@
     "victor_goldmane": ["victor_goldmane",["clash_of_mountains_red","strike_gold_red","performance_bonus_red","crush_the_weak_red","cartilage_crush_yellow","emerging_power_red"]],
     "uzuri": ["uzuri",["prowl_red","back_stab_red","isolate_red","razors_edge_red","sneak_attack_red","knife_through_red"]],
     "azalea": ["azalea",["head_shot_red","dry_powder_shot_red","swift_shot_red","read_the_glide_path_red","take_aim_red","increase_the_tension_red"]],
-    "riptide": ["riptide",["murkmire_grapnel_red","withering_shot_red","sedation_shot_red","infecting_shot_red","spellbane_trap_red","hamstring_shot_red"]]
+    "riptide": ["riptide",["murkmire_grapnel_red","withering_shot_red","sedation_shot_red","infecting_shot_red","spellbane_trap_red","hamstring_shot_red"]],
+    "maxx_nitro": ["maxx_nitro",["full_tilt_red","gas_guzzler_red","razzle_dazzle_red","lay_waste_red","out_pace_red","hyper_driver_red"]],
+    "data_doll_mkii": ["data_doll_mkii",["boom_grenade_red","mini_forcefield_red","metex_red","expedite_red","hadron_collider_red","overload_script_red"]],
+    "teklovossen": ["teklovossen",["fender_bender_red","panel_beater_red","scramble_pulse_red","crankshaft_red","gas_up_red","overblast_red"]]
   }
 }

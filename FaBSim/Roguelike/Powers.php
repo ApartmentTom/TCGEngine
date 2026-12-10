@@ -311,7 +311,7 @@ function FaBRoguelikeMasksWagerWon(int $player): void {
 
 // Start-of-match masks: a token in play before the first turn.
 function FaBRoguelikeMasksSetup(int $player): void {
-    foreach (['hand_of_sol' => 'courage', 'heralds_ward' => 'spectral_shield', 'born_fighting' => 'might', 'old_money' => 'gold', 'hush_money' => 'gold'] as $mask => $token) {
+    foreach (['hand_of_sol' => 'courage', 'heralds_ward' => 'spectral_shield', 'born_fighting' => 'might', 'old_money' => 'gold', 'hush_money' => 'gold', 'hype' => 'quicken'] as $mask => $token) {
         if (FaBRoguelikeHasMask($player, $mask)) FaBWTRCreateArena($player, $token, true);
     }
     // Rekindled (Fai): start each match with a random red card from your deck in your hand.
@@ -320,6 +320,13 @@ function FaBRoguelikeMasksSetup(int $player): void {
             fn($ref) => intval(CardPitch(FaBIdentityFromMZ($ref)['object']->CardID ?? '')) === 1));
         if ($reds) FaBMoveChoice($player, $reds[EngineRandomInt(0, count($reds) - 1)], 'Deck', 'Hand');
     }
+    // Spare Circuits (Data Doll): start each match with 2 random tokens from Quicken, Might, Vigor and Gold.
+    if (FaBRoguelikeHasMask($player, 'spare_circuits')) {
+        $tokens = ['quicken', 'might', 'vigor', 'gold'];
+        for ($i = 0; $i < 2; ++$i) FaBWTRCreateArena($player, $tokens[EngineRandomInt(0, 3)], true);
+    }
+    // Head Start (Dash): start each match with an extra card in hand.
+    if (FaBRoguelikeHasMask($player, 'head_start')) DoDrawCard($player, 1);
     // Loaded Quiver (Azalea): start each match with a random card from your deck in your arsenal.
     if (FaBRoguelikeHasMask($player, 'loaded_quiver') && FaBELEArsenalSpace($player)) {
         $deck = FaBChoiceRefs($player, 'Deck');
@@ -353,6 +360,16 @@ function FaBRoguelikeMasksGoldDestroyed(int $player): void {
 }
 
 function FaBRoguelikeMasksPlayed(int $player, object $card, string $from = ''): void {
+    // Overclock (Dash): the first time you play a card with cost 3 or more each turn, gain 1 resource.
+    if (FaBRoguelikeHasMask($player, 'overclock') && intval(CardCost($card->CardID)) >= 3 && !FaBARCEffect($player, 'ROGUE_MASK_OVERCLOCK')) {
+        FaBWTRAddEffect($player, 'ROGUE_MASK_OVERCLOCK', 1);
+        AddResources($player, intval(GetResources($player)) + 1);
+    }
+    // Evo Recall (Teklovossen): the first time each turn you play a card from your banished zone, draw a card.
+    if ($from === 'Banish' && FaBRoguelikeHasMask($player, 'evo_recall') && !FaBARCEffect($player, 'ROGUE_MASK_RECALL')) {
+        FaBWTRAddEffect($player, 'ROGUE_MASK_RECALL', 1);
+        DoDrawCard($player, 1);
+    }
     // Mercenary's Aim (Azalea): cards you play from arsenal get +1 power.
     if ($from === 'Arsenal' && FaBRoguelikeHasMask($player, 'mercenarys_aim') && FaBWTRIsAttackAction($card)) FaBWTRTag($card, 'WTR_POWER:1');
     if (!FaBHasType($card, 'Action') || FaBWTRIsAttackAction($card) || FaBARCEffect($player, 'ROGUE_MASK_NAA')) return;
@@ -363,6 +380,12 @@ function FaBRoguelikeMasksPlayed(int $player, object $card, string $from = ''): 
 }
 
 function FaBRoguelikeMasksPitched(int $player, string $cardID): void {
+    // Esteemed Magnate (Teklovossen): the first time you pitch a blue card during your turn, draw a card.
+    if (FaBRoguelikeHasMask($player, 'esteemed_magnate') && intval(CardPitch($cardID)) === 3 && intval(GetTurnPlayer()) === $player
+        && !FaBARCEffect($player, 'ROGUE_MASK_MAGNATE')) {
+        FaBWTRAddEffect($player, 'ROGUE_MASK_MAGNATE', 1);
+        DoDrawCard($player, 1);
+    }
     // Phoenix Ember (Fai): the first time you pitch a red card each turn, gain 1 resource.
     if (FaBRoguelikeHasMask($player, 'phoenix_ember') && intval(CardPitch($cardID)) === 1 && !FaBARCEffect($player, 'ROGUE_MASK_EMBER')) {
         FaBWTRAddEffect($player, 'ROGUE_MASK_EMBER', 1);
@@ -384,4 +407,16 @@ function FaBRoguelikeMasksBlockLegal(int $defender, object $card): bool {
     if (!FaBHasType($card, 'Equipment')) return true;
     $attack = FaBFindUID(intval(FaBGetState()['attackUID'] ?? 0));
     return !$attack || !in_array('ROGUE_MASK_UNSEEN', (array)($attack['object']->TurnEffects ?? []), true);
+}
+
+function FaBRoguelikeMasksBoosted(int $player): void {
+    // Nitro Boost (Maxx): whenever you banish the top card of your deck by boosting, your next attack this turn gets +1 power.
+    if (FaBRoguelikeHasMask($player, 'nitro_boost')) FaBWTRAddEffect($player, 'NEXT_ATTACK', 1);
+}
+
+function FaBRoguelikeMasksTokenCreated(int $player, string $id, ?int $owner): void {
+    // Duplicator (Data Doll): the first time you create a token each turn, create an extra copy of it.
+    if (!FaBRoguelikeHasMask($player, 'duplicator') || FaBARCEffect($player, 'ROGUE_MASK_DUPLICATOR')) return;
+    FaBWTRAddEffect($player, 'ROGUE_MASK_DUPLICATOR', 1);
+    FaBWTRCreateArena($player, $id, true, $owner);
 }

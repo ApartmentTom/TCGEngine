@@ -163,6 +163,9 @@ function FaBRoguelikeContent(): array {
         'uzuri' => ['shake_down_red', 'double_trouble_red', 'shred_red', 'kiss_of_death_red', 'art_of_desire_body_red', 'undercover_acquisition_red', 'bite_red', 'spike_with_frailty_red'],
         'azalea' => ['red_in_the_ledger_red', 'judge_jury_executioner_red', 'nock_the_deathwhistle_blue', 'remorseless_red', 'endless_arrow_red', 'three_of_a_kind_red', 'monkey_powder_red', 'silver_the_tip_red'],
         'riptide' => ['murky_water_red', 'take_the_bait_red', 'buzzsaw_trap_blue', 'collapsing_trap_blue', 'spike_pit_trap_blue', 'intoxicating_shot_blue', 'tiger_trap_red', 'barbed_undertow_red'],
+        'maxx_nitro' => ['high_octane_red', 'maximum_velocity_red', 'bios_update_red', 'heist_red', 'ghost_protocol_architect_red', 'big_shot_red', 'bull_bar_red', 'hit_the_gas_blue'],
+        'data_doll_mkii' => ['micro_processor_blue', 'plasma_mainline_red', 'quantum_processor_yellow', 'prismatic_lens_yellow', 'null_time_zone_blue', 'grinding_gears_blue', 'clamp_press_blue', 'heist_red'],
+        'teklovossen' => ['high_octane_red', 'dissolution_sphere_yellow', 'quantum_processor_yellow', 'convection_amplifier_red', 'signal_jammer_blue', 'heavy_metal_hardcore_red', 'bios_update_red', 'heist_red'],
     ];
     $heroes = [];
     foreach ($source['starters'] as $id => [$hero, $cards]) {
@@ -171,7 +174,7 @@ function FaBRoguelikeContent(): array {
         foreach ($backgrounds[$id] as $key => [$name, $gear, $extra]) {
             $heroBackgrounds[$key] = ['name' => $name, 'gear' => $gear, 'cards' => $extra];
         }
-        $heroes[$id] = ['name' => ucwords(str_replace('_', ' ', $id)), 'hero' => $hero, 'startHealth' => (int)CardHealth($hero), 'core' => $cards,
+        $heroes[$id] = ['name' => FaBRoguelikeHeroName($id, $hero), 'hero' => $hero, 'startHealth' => (int)CardHealth($hero), 'core' => $cards,
             'backgrounds' => $heroBackgrounds, 'rewards' => $rewardPools[$id]];
     }
     $routes = [
@@ -379,4 +382,11 @@ function FaBRoguelikeShopPrice(string $card): int {
         'super rare', 's', 'majestic', 'm' => 6,
         default => 2,
     };
+}
+
+// A face's display name: the hero card's own name when it matches the face (Data Doll MKII), otherwise the face's id.
+function FaBRoguelikeHeroName(string $id, string $hero): string {
+    $name = (string)CardName($hero);
+    $slug = strtolower(preg_replace('/[^a-z0-9]+/i', '_', $name));
+    return trim($slug, '_') === $id ? $name : ucwords(str_replace('_', ' ', $id));
 }

@@ -122,7 +122,89 @@
       "labelBox": [
         5.3,
         3.2
-      ]
+      ],
+      "act": {
+        "title": "Metrix",
+        "background": "/TCGEngine/FaBSim/Assets/Playmats/Metrix.webp",
+        "blurb": "Climb Metrix's towers to win Teklovossen's machines for Solana.",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/Metrix.webp",
+          "alt": "The bright towers of Metrix rise into the smog.",
+          "text": "Metrix builds the finest machines in Rathe, and Teklovossen owns most of them. If Solana is to have siege engines, they will come from the top of his tower."
+        },
+        "story": [
+          null,
+          "Above the race tracks, the docks are busy with sky ships and smugglers.",
+          "The middle tiers are full of traders. Everything in Metrix has a price.",
+          "Word has reached Teklovossen's tower that someone is climbing towards it.",
+          "Teklovossen's champions are waiting on the upper tiers.",
+          "Storm clouds gather over the top of the city. The tower is close.",
+          "Teklovossen waits at the top of his tower."
+        ],
+        "travel": [
+          [
+            "parts_bazaar",
+            "racing_book"
+          ],
+          [],
+          [],
+          [
+            "repair_bay",
+            "salvage_yard"
+          ],
+          [
+            "rooftop_garden"
+          ],
+          [],
+          [
+            "power_plant",
+            "maintenance_lift"
+          ]
+        ],
+        "rounds": [
+          {
+            "maxx_nitro": {
+              "route": "Race through the lower tiers",
+              "threat": "Maxx boosts his attacks from the top of his deck. Expect several fast attacks in one turn."
+            },
+            "dash": {
+              "route": "Visit Dash's workshop",
+              "threat": "Dash builds items that stay in play and power her attacks."
+            },
+            "puffin": {
+              "route": "Cut through the sky docks",
+              "threat": "Puffin is a pirate as well as a mechanologist. Expect cannons and tricks."
+            }
+          },
+          {
+            "teklovossen": "Take a meeting at Teklovossen's office",
+            "marlynn": "Climb the salvage gantries"
+          },
+          {
+            "gravy_bones": "Haggle with the bone merchant",
+            "lexi": "Meet the storm courier"
+          },
+          {
+            "dash_inventor_extraordinaire": "Return to Dash's workshop",
+            "puffin_hightail": "Board Puffin's ship",
+            "marlynn_treasure_hunter": "Follow the treasure map"
+          },
+          {
+            "maxx_the_hype_nitro": "Race in the final",
+            "gravy_bones_shipwrecked_looter": "Search the lower vaults"
+          },
+          {
+            "lexi_livewire": "Cross the stormy rooftops",
+            "oscilio_constella_intelligence": "Climb to the observatory"
+          },
+          {
+            "teklovossen_esteemed_magnate": {
+              "route": "Enter Teklovossen's tower",
+              "threat": "Teklovossen is the richest man in Metrix. His machines will be the best you've faced."
+            }
+          }
+        ]
+      }
     },
     "volcor": {
       "name": "Volcor",
@@ -1404,6 +1486,336 @@
         "pitfall_trap_yellow": 3,
         "murkmire_grapnel_blue": 3,
         "take_aim_blue": 3
+      }
+    },
+    "maxx_nitro": {
+      "name": "Maxx Nitro, street racer",
+      "health": 12,
+      "dialogue": {
+        "intro": "A street race tears through the lower tiers. Maxx won't let you cross the track until you've raced him.",
+        "victory": "Maxx skids to a stop and waves you across. \"Not bad. Not fast, but not bad.\""
+      },
+      "gear": [
+        "banksy"
+      ],
+      "cards": {
+        "sprocket_rocket_red": 4,
+        "teklonetic_force_field_red": 3,
+        "draw_back_the_hammer_red": 3,
+        "terminator_tank_red": 3,
+        "zoom_in_yellow": 3,
+        "locked_and_loaded_yellow": 3,
+        "dumpster_dive_blue": 3
+      }
+    },
+    "dash": {
+      "name": "Dash in her workshop",
+      "health": 13,
+      "dialogue": {
+        "intro": "Dash is in the middle of an invention, and she wants a live test subject.",
+        "victory": "Dash scribbles a note and waves you out of the workshop."
+      },
+      "gear": [
+        "teklo_plasma_pistol"
+      ],
+      "cards": {
+        "sky_skimmer_red": 4,
+        "urgent_delivery_red": 3,
+        "lay_waste_red": 3,
+        "maximum_velocity_red": 3,
+        "liquid_cooled_mayhem_yellow": 3,
+        "dissolution_sphere_yellow": 3,
+        "sprocket_rocket_blue": 3
+      }
+    },
+    "puffin": {
+      "name": "Puffin at the sky docks",
+      "health": 13,
+      "dialogue": {
+        "intro": "A sky pirate has tied up at the docks. She thinks you're from the harbour master.",
+        "victory": "Puffin casts off and drifts away into the smog."
+      },
+      "gear": [
+        "ironrot_helm"
+      ],
+      "cards": {
+        "battalion_barque_red": 4,
+        "dissolving_shield_red": 3,
+        "blast_rig_red": 3,
+        "draw_back_the_hammer_red": 3,
+        "lost_in_transit_yellow": 3,
+        "heavy_artillery_yellow": 3,
+        "pedal_to_the_metal_blue": 3
+      }
+    },
+    "teklovossen": {
+      "name": "Teklovossen's office",
+      "health": 15,
+      "dialogue": {
+        "intro": "Young Teklovossen runs the office above the docks. He doesn't take meetings without a test of strength.",
+        "victory": "Teklovossen adjusts his cuffs. \"My uncle will want to meet you.\""
+      },
+      "gear": [
+        "plasma_barrel_shot"
+      ],
+      "cards": {
+        "spring_a_leak_red": 3,
+        "war_machine_red": 3,
+        "polarity_reversal_script_red": 3,
+        "cogwerx_zeppelin_red": 3,
+        "dive_through_data_yellow": 3,
+        "locked_and_loaded_yellow": 3,
+        "over_loop_blue": 3,
+        "data_link_blue": 3
+      }
+    },
+    "marlynn": {
+      "name": "Marlynn on the gantries",
+      "health": 15,
+      "dialogue": {
+        "intro": "A treasure hunter swings down from the gantries. She's after the same salvage you are.",
+        "victory": "Marlynn pockets a trinket and leaves the salvage to you."
+      },
+      "gear": [
+        "hammerhead_harpoon_cannon"
+      ],
+      "cards": {
+        "king_kraken_harpoon_red": 3,
+        "spire_sniping_red": 3,
+        "heat_seeker_red": 3,
+        "spellbane_trap_red": 3,
+        "infecting_shot_yellow": 3,
+        "hms_marlin_yellow": 3,
+        "pathing_helix_blue": 3,
+        "echoing_trap_blue": 3
+      }
+    },
+    "gravy_bones": {
+      "name": "Gravy Bones, the bone merchant",
+      "health": 16,
+      "dialogue": {
+        "intro": "A bone merchant sells charms made from the drowned. He wants yours.",
+        "victory": "Gravy Bones rattles off into the fog with his wares."
+      },
+      "gear": [
+        "vox_necropolis"
+      ],
+      "cards": {
+        "golden_tipple_red": 3,
+        "cheating_scoundrel_red": 3,
+        "expedition_to_blackwater_strait_red": 3,
+        "submerge_red": 3,
+        "man_overboard_yellow": 3,
+        "restless_bones_yellow": 3,
+        "submerge_blue": 3,
+        "corpse_cover_blue": 3
+      }
+    },
+    "lexi": {
+      "name": "Lexi, storm courier",
+      "health": 16,
+      "dialogue": {
+        "intro": "A storm courier from Isenloft is making her rounds. Your face is on her delivery list.",
+        "victory": "Lexi shrugs and crosses your name off. \"Wrong address.\""
+      },
+      "gear": [
+        "voltaire_strike_twice"
+      ],
+      "cards": {
+        "arc_bending_red": 3,
+        "falcon_wing_red": 3,
+        "head_shot_red": 3,
+        "rune_snare_red": 3,
+        "pathing_helix_yellow": 3,
+        "call_in_the_big_guns_yellow": 3,
+        "boltn_shot_blue": 3,
+        "read_the_glide_path_blue": 3
+      }
+    },
+    "dash_inventor_extraordinaire": {
+      "name": "Dash, Inventor Extraordinaire",
+      "health": 18,
+      "dialogue": {
+        "intro": "Dash has finished her invention, and now it works.",
+        "victory": "Dash's machine sparks and stalls. She's already planning the next one."
+      },
+      "gear": [
+        "teklo_plasma_pistol",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "scrap_hopper_red": 4,
+        "dumpster_dive_red": 4,
+        "apocalypse_automaton_red": 3,
+        "infuse_alloy_red": 3,
+        "induction_chamber_red": 3,
+        "razzle_dazzle_yellow": 3,
+        "absorption_dome_yellow": 3,
+        "t_bone_blue": 3
+      }
+    },
+    "puffin_hightail": {
+      "name": "Puffin Hightail",
+      "health": 18,
+      "dialogue": {
+        "intro": "Puffin is back with a full crew and a ship's worth of cannons.",
+        "victory": "Puffin's ship limps away from the docks."
+      },
+      "gear": [
+        "ironrot_plate",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "zero_to_sixty_red": 4,
+        "swindlers_grift_red": 4,
+        "perk_up_red": 3,
+        "expedition_to_blackwater_strait_red": 3,
+        "speed_demon_red": 3,
+        "pedal_to_the_metal_yellow": 3,
+        "tough_old_wrench_yellow": 3,
+        "big_bertha_blue": 3
+      }
+    },
+    "marlynn_treasure_hunter": {
+      "name": "Marlynn, Treasure Hunter",
+      "health": 17,
+      "dialogue": {
+        "intro": "Marlynn has found the real treasure: a map to Teklovossen's vaults.",
+        "victory": "Marlynn hands over a corner of the map and disappears."
+      },
+      "gear": [
+        "hammerhead_harpoon_cannon",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "falcon_wing_red": 4,
+        "head_shot_red": 4,
+        "salvage_shot_red": 3,
+        "withering_shot_red": 3,
+        "seek_and_destroy_red": 3,
+        "murkmire_grapnel_yellow": 3,
+        "silver_the_tip_yellow": 3,
+        "head_shot_blue": 3
+      }
+    },
+    "maxx_the_hype_nitro": {
+      "name": "Maxx, the Hype Nitro",
+      "health": 20,
+      "dialogue": {
+        "intro": "The crowd chants for the Hype Nitro. The race final is you against Maxx.",
+        "victory": "Maxx takes his loss with a grin and a bow to the crowd."
+      },
+      "gear": [
+        "banksy",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "goldwing_turbine_red": 4,
+        "hadron_collider_red": 3,
+        "out_pace_red": 3,
+        "cog_in_the_machine_red": 3,
+        "fender_bender_red": 3,
+        "urgent_delivery_yellow": 3,
+        "zipper_hit_yellow": 3,
+        "teklo_pounder_blue": 3,
+        "jump_start_blue": 3
+      }
+    },
+    "gravy_bones_shipwrecked_looter": {
+      "name": "Gravy Bones, Shipwrecked Looter",
+      "health": 20,
+      "dialogue": {
+        "intro": "Gravy Bones has raised a crew of drowned sailors to guard the lower vaults.",
+        "victory": "The drowned crew sinks back into the water."
+      },
+      "gear": [
+        "vox_necropolis",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "tome_of_necrosis_red": 4,
+        "skeletal_puppetry_red": 3,
+        "submerge_red": 3,
+        "swiftwater_sloop_red": 3,
+        "tentacular_toll_red": 3,
+        "man_overboard_yellow": 3,
+        "submerge_yellow": 3,
+        "pilfer_the_wreck_blue": 3,
+        "murderous_rabble_blue": 3
+      }
+    },
+    "lexi_livewire": {
+      "name": "Lexi, Livewire",
+      "health": 20,
+      "dialogue": {
+        "intro": "The courier has called down a storm across the city's rooftops.",
+        "victory": "Lexi rides the storm out over the sea."
+      },
+      "gear": [
+        "voltaire_strike_twice",
+        "ironrot_helm",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "cold_wave_red": 4,
+        "long_shot_red": 3,
+        "frazzle_red": 3,
+        "chilling_icevein_red": 3,
+        "ice_storm_red": 3,
+        "skybound_shot_yellow": 3,
+        "chain_reaction_yellow": 3,
+        "cold_wave_blue": 3,
+        "take_cover_blue": 3
+      }
+    },
+    "oscilio_constella_intelligence": {
+      "name": "Oscilio, Constella Intelligence",
+      "health": 20,
+      "dialogue": {
+        "intro": "A wizard of lightning watches the city from the old observatory. He doesn't let anyone near the tower.",
+        "victory": "Oscilio's storm passes, and the tower stairs are clear."
+      },
+      "gear": [
+        "volzar_the_lightning_rod",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "sigil_of_permafrost_red": 4,
+        "strike_twice_red": 3,
+        "lightning_overload_red": 3,
+        "meteoric_impact_red": 3,
+        "nebula_duality_red": 3,
+        "comet_collision_yellow": 3,
+        "meteoric_impact_yellow": 3,
+        "enion_surge_blue": 3,
+        "tap_lessons_past_blue": 3
+      }
+    },
+    "teklovossen_esteemed_magnate": {
+      "name": "Teklovossen, Esteemed Magnate",
+      "health": 22,
+      "dialogue": {
+        "intro": "At the top of his tower, Teklovossen has everything Metrix could ever sell to Solana. He will sell none of it to you.",
+        "victory": "Teklovossen's tower goes dark. Metrix's bright lights flicker across the whole city."
+      },
+      "gear": [
+        "plasma_barrel_shot",
+        "ironrot_helm",
+        "ironrot_plate",
+        "ironrot_gauntlet",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "expedite_red": 3,
+        "tough_old_wrench_red": 3,
+        "smash_and_grab_red": 3,
+        "backspin_thrust_red": 3,
+        "dissolving_shield_red": 3,
+        "war_machine_red": 3,
+        "absorption_dome_yellow": 3,
+        "junkyard_dogg_yellow": 3,
+        "hydraulic_press_blue": 3,
+        "teklovossens_workshop_blue": 3
       }
     }
   }
