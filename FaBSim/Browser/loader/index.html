@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FaBSim Roguelike</title>
+<style>
+  :root { color-scheme: dark; --bg: #0f0d0b; --ink: #f2e8d8; --muted: #b8a993; --accent: #d9a441; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Georgia, 'Times New Roman', serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: none; background: var(--bg); }
+  #loading { min-height: 100%; display: grid; place-items: center; padding: 24px max(5vw, 16px); }
+  .panel { width: min(520px, 100%); }
+  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.01em; }
+  p { margin: 0 0 16px; color: var(--muted); }
+  .bar { height: 8px; border-radius: 4px; background: #2a241e; overflow: hidden; margin: 24px 0 8px; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  #stage { color: var(--ink); font-size: 15px; }
+  #error { color: #ff9b8a; white-space: pre-wrap; font: 13px/1.4 ui-monospace, monospace; max-height: 40vh; overflow: auto; }
+  @media (prefers-reduced-motion: reduce) { .bar > div { transition: none; } }
+</style>
+</head>
+<body>
+<main id="loading">
+  <div class="panel">
+    <h1>FaBSim Roguelike</h1>
+    <p>Everything runs in your browser, including the game engine. The first visit downloads it once; after that it starts from your browser's cache. Your runs and fights are saved on this device.</p>
+    <div class="bar" role="progressbar" aria-labelledby="stage" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+    <div id="stage">Starting…</div>
+    <div id="error" hidden></div>
+  </div>
+</main>
+<iframe id="game" title="FaBSim Roguelike"></iframe>
+<script type="module">
+  const base = new URL('./', location.href).pathname;
+  const stage = document.getElementById('stage');
+  const fill = document.getElementById('fill');
+  const bar = fill.parentElement;
+  const errorBox = document.getElementById('error');
+  const fail = (message) => { errorBox.hidden = false; errorBox.textContent = message; stage.textContent = 'Something went wrong.'; };
+
+  if (!('serviceWorker' in navigator)) {
+    fail('This browser does not support service workers, which the game needs to run without a server.');
+  } else {
+    const worker = new Worker(base + '__app/worker.js', { type: 'module' });
+    let ready;
+    const booted = new Promise(resolve => { ready = resolve; });
+    worker.onmessage = ({ data }) => {
+      if (data.type === 'progress') {
+        stage.textContent = data.stage + (data.fraction != null && data.fraction < 1 ? ` · ${Math.round(data.fraction * 100)}%` : '');
+        if (data.fraction != null) { fill.style.width = (data.fraction * 100) + '%'; bar.setAttribute('aria-valuenow', Math.round(data.fraction * 100)); }
+        if (data.stage === 'Ready') ready();
+      } else if (data.type === 'error') {
+        fail(data.message);
+      }
+    };
+    worker.onerror = (event) => fail(event.message || 'The PHP worker could not start.');
+    // Relay PHP requests from the service worker to the PHP worker.
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      if (event.data?.type !== 'php-request') return;
+      const request = event.data.request;
+      worker.postMessage({ type: 'request', request }, [event.ports[0], ...(request.body ? [request.body] : [])]);
+    });
+    navigator.serviceWorker.startMessages();
+    worker.postMessage({ type: 'boot', base });
+    navigator.serviceWorker.register(base + 'sw.js', { scope: base })
+      .then(() => navigator.serviceWorker.ready)
+      .then(() => booted)
+      .then(() => {
+        const next = new URLSearchParams(location.search).get('next');
+        const frame = document.getElementById('game');
+        frame.src = next && next.startsWith(base) ? next : base + 'SharedUI/Sites/FaBSim/Roguelike.php';
+        frame.style.display = 'block';
+        document.getElementById('loading').hidden = true;
+      })
+      .catch(error => fail(String(error)));
+  }
+</script>
+</body>
+</html>
