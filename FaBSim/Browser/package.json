@@ -1,0 +1,13 @@
+{
+  "name": "fabsim-browser",
+  "private": true,
+  "description": "Builds a static, serverless FaBSim roguelike that runs PHP in the browser (php-wasm).",
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@php-wasm/universal": "3.1.60",
+    "@php-wasm/web": "3.1.60",
+    "esbuild": "0.24.2",
+    "fflate": "0.8.2"
+  }
+}

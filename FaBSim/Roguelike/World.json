@@ -1,0 +1,3974 @@
+{
+  "start": "solana_frontier",
+  "regions": {
+    "solana_frontier": {
+      "name": "Solana Frontier",
+      "x": 45,
+      "y": 46
+    },
+    "savage_lands": {
+      "name": "Savage Lands",
+      "x": 29.5,
+      "y": 57,
+      "labelBox": [
+        8.7,
+        3.2
+      ],
+      "act": {
+        "title": "Savage Lands",
+        "background": "/TCGEngine/FaBSim/Roguelike/SavageLandsRoute-v3.webp",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/Savage-Lands.webp",
+          "alt": "Sunbeams break through the jungle canopy over a misty clearing.",
+          "text": "A Gougemoor hunting party went upriver and never came back. A woottonhog has churned up the bank, something heavier has pushed into the brush, and a guttural roar rises from the ravine."
+        },
+        "rounds": [
+          {
+            "rogue001": {
+              "route": "Follow the riverbank",
+              "health": 10,
+              "gold": 3,
+              "threat": "The Woottonhog hits harder if fewer than two non-equipment cards defend."
+            },
+            "rogue004": {
+              "route": "Cross the brawnhide trail",
+              "gold": 5,
+              "threat": "Big Horn can go again if fewer than two non-equipment cards defend."
+            },
+            "rogue038": {
+              "route": "Follow the guttural roar",
+              "threat": "Belcher’s first attack that hits each turn gets go again."
+            }
+          },
+          {
+            "rogue041": "Follow the paired tracks",
+            "rogue042": "Cross the hide-drying yard"
+          },
+          {
+            "rogue043": "Find Togark at the river crossing",
+            "rogue044": "Climb the rocktop pass"
+          },
+          {
+            "rogue033": "Investigate the abandoned camp",
+            "rogue034": "Pass the scavengers' kill",
+            "rogue039": "Enter the fighting pit",
+            "rogue030": {
+              "route": "Follow the thug’s trail into the boulders",
+              "threat": "The Club Thug’s Pummels cost him less. He hits hard and often.",
+              "health": 18,
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "rogue045": "Cross the boneyard",
+            "rogue046": "Follow the trail of broken claws"
+          },
+          {
+            "rogue047": "Take the high roller’s wager",
+            "rogue048": "Face the veteran at the last campfire",
+            "rogue025": {
+              "route": "Enter the treasure cave",
+              "threat": "A great beast guards a hoard of treasure. Every card it plays fills its pockets with resources.",
+              "health": 22,
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "rogue040": "Cross the trampled clearing"
+          }
+        ],
+        "story": [
+          null,
+          "Fresh tracks split beside a rack of half-cured hides. The hunters were here recently.",
+          "The expedition’s ropes cross the river. Its other trail climbs into the rocks.",
+          "Beyond the empty camp and the scavengers’ kill, voices rise from a fighting pit.",
+          "Old bones crowd the trail. Someone has been picking through them for trophies.",
+          "The hunters have gathered at one last fire. The first to cross the clearing gets a shot at the Alpha.",
+          "The birds go quiet. The Stampede Alpha paws the earth at the far side of a trampled clearing."
+        ],
+        "travel": [
+          [
+            "forward_camp",
+            "bloodroot_ford"
+          ],
+          [],
+          [],
+          [
+            "haldor_warren",
+            "wintergold"
+          ],
+          [
+            "hunters_supply"
+          ],
+          [],
+          [
+            "boneyard_tribute",
+            "trapped_pathway"
+          ]
+        ],
+        "legacyRounds": [
+          0,
+          3,
+          6
+        ],
+        "detours": {
+          "3": {
+            "rogue035": {
+              "route": "Follow the shed scales",
+              "gold": 6,
+              "reward": "scabskin_leathers"
+            },
+            "rogue036": {
+              "route": "Investigate the bone shrine",
+              "gold": 6,
+              "reward": "rogue704"
+            },
+            "kayo_berserker_runt": {
+              "route": "Follow the ash line",
+              "gold": 6,
+              "reward": "rogue710"
+            }
+          },
+          "6": {
+            "rhinar": {
+              "route": "Enter Rhinar’s hunting ground",
+              "gold": 6,
+              "reward": "rogue711",
+              "threat": "Rhinar’s Intimidate can temporarily banish cards from your hand before you can defend."
+            },
+            "rogue037": {
+              "route": "Climb to the oracle’s shelter",
+              "gold": 6,
+              "reward": "rogue703"
+            }
+          }
+        }
+      }
+    },
+    "metrix": {
+      "name": "Metrix",
+      "x": 41.4,
+      "y": 32.1,
+      "labelBox": [
+        5.3,
+        3.2
+      ],
+      "act": {
+        "title": "Metrix",
+        "background": "/TCGEngine/FaBSim/Assets/Playmats/Metrix.webp",
+        "blurb": "Climb Metrix's towers to win Teklovossen's machines for Solana.",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/Metrix.webp",
+          "alt": "The bright towers of Metrix rise into the smog.",
+          "text": "Metrix builds the finest machines in Rathe, and Teklovossen owns most of them. If Solana is to have siege engines, they will come from the top of his tower."
+        },
+        "story": [
+          null,
+          "Above the race tracks, the docks are busy with sky ships and smugglers.",
+          "The middle tiers are full of traders. Everything in Metrix has a price.",
+          "Word has reached Teklovossen's tower that someone is climbing towards it.",
+          "Teklovossen's champions are waiting on the upper tiers.",
+          "Storm clouds gather over the top of the city. The tower is close.",
+          "Teklovossen waits at the top of his tower."
+        ],
+        "travel": [
+          [
+            "parts_bazaar",
+            "racing_book"
+          ],
+          [],
+          [],
+          [
+            "repair_bay",
+            "salvage_yard"
+          ],
+          [
+            "rooftop_garden"
+          ],
+          [],
+          [
+            "power_plant",
+            "maintenance_lift"
+          ]
+        ],
+        "rounds": [
+          {
+            "maxx_nitro": {
+              "route": "Race through the lower tiers",
+              "threat": "Maxx boosts his attacks from the top of his deck. Expect several fast attacks in one turn."
+            },
+            "dash": {
+              "route": "Visit Dash's workshop",
+              "threat": "Dash builds items that stay in play and power her attacks."
+            },
+            "puffin": {
+              "route": "Cut through the sky docks",
+              "threat": "Puffin is a pirate as well as a mechanologist. Expect cannons and tricks."
+            }
+          },
+          {
+            "teklovossen": "Take a meeting at Teklovossen's office",
+            "marlynn": "Climb the salvage gantries"
+          },
+          {
+            "gravy_bones": "Haggle with the bone merchant",
+            "lexi": "Meet the storm courier"
+          },
+          {
+            "dash_inventor_extraordinaire": "Return to Dash's workshop",
+            "puffin_hightail": "Board Puffin's ship",
+            "marlynn_treasure_hunter": "Follow the treasure map",
+            "rogue159": {
+              "route": "Walk into the cog works",
+              "threat": "At the start of your turn, create a Golden Cog token. Your attacks get +1 power for each cog you control, up to 3.",
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "maxx_the_hype_nitro": "Race in the final",
+            "gravy_bones_shipwrecked_looter": "Search the lower vaults"
+          },
+          {
+            "lexi_livewire": "Cross the stormy rooftops",
+            "oscilio_constella_intelligence": "Climb to the observatory",
+            "rogue160": {
+              "route": "Cross the grinding gears",
+              "threat": "At the start of your turn, destroy the top card of the opposing hero’s deck for each item you control, up to 2.",
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "rogue158": {
+              "route": "Enter Teklovossen’s tower",
+              "threat": "Your Mechanologist attack action cards get go again. Whenever your first attack each turn attacks a hero, they discard a random card."
+            }
+          }
+        ]
+      }
+    },
+    "volcor": {
+      "name": "Volcor",
+      "x": 59.2,
+      "y": 66.7,
+      "labelBox": [
+        4.8,
+        3.2
+      ],
+      "act": {
+        "title": "Volcor",
+        "background": "/TCGEngine/FaBSim/Assets/Playmats/Volcor.webp",
+        "blurb": "Seek aid at the Emperor's court as Volcor tears itself apart.",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/Volcor.webp",
+          "alt": "The fires of Mount Volcor light the palace carved into its slopes.",
+          "text": "The road to the Emperor's court climbs through ash and lava fields. Rebels hold the lowlands, the royal guard holds the palace stairs, and something is moving in the shadows of the court."
+        },
+        "story": [
+          null,
+          "The Aether gate is behind you. The lava fields smoke ahead, and the palace rises above them.",
+          "The bazaar below the palace is crowded with petitioners. Someone in the crowd is following you.",
+          "The bells ring out across Volcor. The Emperor is dead, and the palace has been sealed.",
+          "Fighting spreads through the streets. The rebels and the crown both want the throne.",
+          "The killer's trail leads beneath the palace. Frost creeps down from the north as raiders take their chance.",
+          "The silk trail ends at the caldera's edge. The assassin is waiting."
+        ],
+        "travel": [
+          [
+            "ash_market",
+            "imperial_audience"
+          ],
+          [],
+          [],
+          [
+            "palace_infirmary",
+            "emberforge"
+          ],
+          [
+            "rebel_cache"
+          ],
+          [],
+          [
+            "caldera_shrine",
+            "smugglers_tunnel"
+          ]
+        ],
+        "rounds": [
+          {
+            "kano": {
+              "route": "Pass the Aether gate",
+              "threat": "Kano's spells deal arcane damage, which your armour can't block."
+            },
+            "kassai_cintari_sellsword": "Take the caravan road",
+            "dromai": "Climb to the ash shrine"
+          },
+          {
+            "fai": "Cross the lava fields",
+            "cindra": "Climb the palace stairs"
+          },
+          {
+            "uzuri": {
+              "route": "Turn on your shadow in the bazaar",
+              "threat": "Uzuri is an assassin. Expect tricks rather than a fair fight."
+            },
+            "fang": "Seek an audience in the throne room"
+          },
+          {
+            "kano_dracai_of_aether": "Break the court mage's seals",
+            "arakni_web_of_deceit": "Follow the web of lies",
+            "kassai_of_the_golden_sand": "Cross the mercenaries' bridge",
+            "rogue154": {
+              "route": "Climb to the dragon’s roost",
+              "threat": "The first time each turn your attack hits a hero, deal 3 arcane damage to them.",
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "fai_rising_rebellion": "Cut through the rebel lines",
+            "cindra_dracai_of_retribution": "Stand against the royal reprisal"
+          },
+          {
+            "arakni_solitary_confinement": "Search the palace cells",
+            "iyslander": "Hold the north road against the frost raiders",
+            "rogue155": {
+              "route": "Face the greatest of the dragons",
+              "threat": "At the start of your turn, reveal the top 3 cards of your deck. Deal 1 arcane damage to the opposing hero for each red card revealed.",
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "arakni_huntsman": {
+              "route": "Corner the assassin on the caldera's edge",
+              "threat": "Arakni is the deadliest assassin in Rathe. Don't let your life run low before this fight."
+            }
+          }
+        ],
+        "detours": {
+          "2": {
+            "emperor_dracai_of_aesir": {
+              "route": "Slip into the Emperor's chambers",
+              "gold": 6,
+              "reward": "rogue709",
+              "threat": "The Emperor is a Warrior and a Wizard. His spells deal arcane damage."
+            }
+          }
+        }
+      }
+    },
+    "pits": {
+      "name": "The Pits",
+      "x": 41.4,
+      "y": 36.5,
+      "act": {
+        "title": "The Pits",
+        "background": "/TCGEngine/FaBSim/Assets/Playmats/The-Pits.webp",
+        "blurb": "Follow the Emperor's contract into the underworld beneath Metrix.",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/The-Pits.webp",
+          "alt": "Neon light falls through grates into the crowded streets of the Pits.",
+          "text": "Far below the lights of Metrix, the city's waste runs into the Pits. Gangs, assassins and smugglers trade in anything here, including contracts on emperors."
+        },
+        "story": [
+          null,
+          "The market stalls give way to the canals. Everyone here has something to sell.",
+          "Uzuri's gang runs this part of the Pits. Asking about contracts gets you noticed.",
+          "The broker's trail splits three ways through the old works.",
+          "The Pits are getting dangerous. Metrix has sent people down to tidy up.",
+          "The deep canals start beneath the old cistern. Silk hangs from the pipes.",
+          "The last canal is black and still. Riptide is waiting under the water."
+        ],
+        "travel": [
+          [
+            "black_market",
+            "gutter_doctor"
+          ],
+          [],
+          [],
+          [
+            "broker_ledger",
+            "scrap_heap"
+          ],
+          [
+            "safehouse"
+          ],
+          [],
+          [
+            "drowned_shrine",
+            "grate_shortcut"
+          ]
+        ],
+        "rounds": [
+          {
+            "benji_the_piercing_wind": {
+              "route": "Take the stairwell down",
+              "threat": "Benji strings fast, cheap attacks together. Keep cards back to defend late in his turn."
+            },
+            "scurv_stowaway": {
+              "route": "Cut through the docks",
+              "threat": "Scurv is a thief. Expect tricks rather than big hits."
+            },
+            "azalea": {
+              "route": "Cross the market gantries",
+              "threat": "Azalea fires arrows from her arsenal. Her face-up arrows can hit with dominate."
+            }
+          },
+          {
+            "genis_wotchuneed": "Haggle at the Wotchuneed stall",
+            "riptide": {
+              "route": "Wade the outflow channel",
+              "threat": "Riptide's traps hit back when you attack into them."
+            }
+          },
+          {
+            "uzuri_switchblade": {
+              "route": "Ask the gang boss about contracts",
+              "threat": "Uzuri swaps hidden attacks into combat when you least expect it."
+            },
+            "katsu": "Cross the rope bridge"
+          },
+          {
+            "arakni_5lp3d_7hru_7h3_cr4x": "Follow the cracks in the wall",
+            "azalea_ace_in_the_hole": "Climb to the sniper's roost",
+            "kavdaen_trader_of_skins": "Visit the trader of skins",
+            "rogue161": {
+              "route": "Follow the black silk",
+              "threat": "Your first attack each turn can’t be defended by cards from hand.",
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "katsu_the_wanderer": "Accept the wanderer's duel",
+            "dash_database": "Dodge the Metrix collectors"
+          },
+          {
+            "arakni_marionette": "Enter the old cistern",
+            "data_doll_mkii": "Ambush the Metrix enforcer",
+            "rogue162": {
+              "route": "Enter the tarantula’s nest",
+              "threat": "Whenever a dagger attack you control hits a hero, they lose 1 life.",
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "riptide_lurker_of_the_deep": {
+              "route": "Descend into the deep canal",
+              "threat": "Riptide fills the water with traps. Every trap he triggers also deals 1 damage to you."
+            }
+          }
+        ]
+      }
+    },
+    "misteria": {
+      "name": "Misteria",
+      "x": 69.5,
+      "y": 30.5,
+      "act": {
+        "title": "Misteria",
+        "background": "/TCGEngine/FaBSim/Assets/Playmats/Misteria.webp",
+        "blurb": "Climb into the misty mountains, where the veil between life and spirit is thinning.",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/Misteria.webp",
+          "alt": "Temples cling to misty mountainsides above a river valley.",
+          "text": "High in the mountains of Misteria, the veil between the living and the spirits has started to thin. The monasteries here have kept their secrets for a thousand years, and they will not share them with an outsider."
+        },
+        "story": [
+          null,
+          "The shrine gate is behind you. The mountain path climbs into the clouds.",
+          "Spirits drift between the trees. Not all of them are friendly.",
+          "At the old temples, the monks are arguing about the veil.",
+          "The higher temples are guarded by masters of the old arts.",
+          "The veil is thinnest here. The dead walk beside the living.",
+          "At the top of the mountain, someone is waiting in the mist."
+        ],
+        "travel": [
+          [
+            "tea_house",
+            "prayer_wheels"
+          ],
+          [],
+          [],
+          [
+            "healing_spring",
+            "forgotten_armoury"
+          ],
+          [
+            "scroll_library"
+          ],
+          [],
+          [
+            "spirit_shrine",
+            "cliff_path"
+          ]
+        ],
+        "rounds": [
+          {
+            "enigma": {
+              "route": "Visit the shrine gate",
+              "threat": "Enigma conjures spectral shields to protect herself."
+            },
+            "zen": {
+              "route": "Take the mountain path",
+              "threat": "Zen strings together combo attacks. Each one makes the next stronger."
+            },
+            "ira_crimson_haze": {
+              "route": "Follow the red mist",
+              "threat": "Ira is a fast, aggressive ninja."
+            }
+          },
+          {
+            "nuu": "Walk into the mist",
+            "yoji_royal_protector": "Cross the royal bridge"
+          },
+          {
+            "enigma_new_moon": "Watch the new moon rise",
+            "malice": "Cross the old graveyard"
+          },
+          {
+            "zen_tamer_of_purpose": "Climb to the tiger temple",
+            "enigma_ledger_of_ancestry": "Read the ledger of ancestors",
+            "rogue156": {
+              "route": "Follow the tiger tracks into the mist",
+              "threat": "At the start of your turn, put a Crouching Tiger into your hand. Your Crouching Tigers get +1 power.",
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "ira_scarlet_revenger": "Answer the scarlet challenge",
+            "pleiades": "Climb the temple steps"
+          },
+          {
+            "malice_domina_of_the_dead": "Walk among the restless dead",
+            "rogue157": {
+              "route": "Approach the shimmering dragon",
+              "threat": "At the start of your turn, create a Spectral Shield token. Your first attack each turn gets +1 power for each Spectral Shield you control, up to 3.",
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "nuu_alluring_desire": {
+              "route": "Enter the mist at the summit",
+              "threat": "Nuu attacks from hiding and banishes what you use to defend."
+            }
+          }
+        ]
+      }
+    },
+    "aria": {
+      "name": "Aria",
+      "x": 76.5,
+      "y": 48.5,
+      "act": {
+        "title": "Aria",
+        "background": "/TCGEngine/FaBSim/Assets/Playmats/Rosetta.webp",
+        "blurb": "Read the omens across Aria's skies and win the elements to Solana's cause.",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/Rosetta.webp",
+          "alt": "Rolling green hills beneath a sky streaked with stars and lightning.",
+          "text": "Strange omens fill Aria's skies. Comets fall, storms walk the hills, and the old powers of earth, ice and lightning are stirring. Somewhere among them is the strength Solana needs."
+        },
+        "story": [
+          null,
+          "The hills are alive with storms and blossoms. Every path leads past someone with power to spare.",
+          "Lightning plays across the hilltops. The storm callers are watching.",
+          "Stars fall into the valley. The stargazers want to know what they mean.",
+          "The elements are gathering. Their champions want to test you.",
+          "The omens point north, towards the cold and the old powers.",
+          "At the edge of the ice, Aria's oldest guardian is waiting."
+        ],
+        "travel": [
+          [
+            "rosetta_fair",
+            "stargazers_tower"
+          ],
+          [],
+          [],
+          [
+            "healers_grove",
+            "storm_forge"
+          ],
+          [
+            "elemental_circle"
+          ],
+          [],
+          [
+            "frozen_lake",
+            "ice_bridge"
+          ]
+        ],
+        "rounds": [
+          {
+            "oscilio": {
+              "route": "Climb the storm hill",
+              "threat": "Oscilio's spells deal arcane damage, which your armour can't block."
+            },
+            "verdance": {
+              "route": "Visit the rose garden",
+              "threat": "Verdance heals herself and turns her healing into damage."
+            },
+            "florian": {
+              "route": "Walk through the rotwood",
+              "threat": "Florian fills the arena with auras that grow over time."
+            }
+          },
+          {
+            "briar": "Pass the thorn gate",
+            "aurora": "Climb to the hilltop"
+          },
+          {
+            "zyggy": "Follow the falling stars",
+            "oscilio_scion_of_the_third_age": "Visit the scion of the storm"
+          },
+          {
+            "verdance_thorn_of_the_rose": "Return to the rose garden",
+            "briar_warden_of_thorns": "Enter the warden’s thicket",
+            "aurora_shooting_star": "Chase the shooting star",
+            "rogue167": {
+              "route": "Walk into the blizzard",
+              "threat": "At the start of your turn, create a Frostbite token under the opposing hero’s control.",
+              "gold": 6,
+              "monster": true
+            },
+            "rogue168": {
+              "route": "Climb into the storm",
+              "threat": "Whenever you play a Lightning card, deal 1 arcane damage to the opposing hero.",
+              "gold": 6,
+              "monster": true
+            },
+            "rogue169": {
+              "route": "Wake the old forest",
+              "threat": "At the start of your turn, gain 1 life. Your attacks get +1 power while you have more life than the opposing hero.",
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "zyggy_starlight": "Climb the starlit ridge",
+            "oscilio_forked_continuum": "Walk into the forked storm"
+          },
+          {
+            "bravo_star_of_the_show": "Join the travelling show",
+            "aurora_legacy_of_tempest": "Face the tempest",
+            "rogue167": {
+              "route": "Walk into the blizzard",
+              "threat": "At the start of your turn, create a Frostbite token under the opposing hero’s control.",
+              "gold": 6,
+              "monster": true
+            },
+            "rogue168": {
+              "route": "Climb into the storm",
+              "threat": "Whenever you play a Lightning card, deal 1 arcane damage to the opposing hero.",
+              "gold": 6,
+              "monster": true
+            },
+            "rogue169": {
+              "route": "Wake the old forest",
+              "threat": "At the start of your turn, gain 1 life. Your attacks get +1 power while you have more life than the opposing hero.",
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "oldhim_grandfather_of_eternity": {
+              "route": "Walk to the edge of the ice",
+              "threat": "Oldhim is the oldest Guardian in Rathe. His blocks are as hard as the mountains."
+            }
+          }
+        ],
+        "elementalMonsters": {
+          "rounds": [
+            3,
+            5
+          ],
+          "Ice": "rogue167",
+          "Lightning": "rogue168",
+          "Earth": "rogue169"
+        }
+      }
+    },
+    "demonastery": {
+      "name": "The Demonastery",
+      "x": 56.5,
+      "y": 40.5,
+      "act": {
+        "title": "The Demonastery",
+        "background": "/TCGEngine/FaBSim/Assets/Playmats/Demonastery.webp",
+        "blurb": "Slip into the Demonastery as Light and Shadow go to war around it.",
+        "intro": {
+          "image": "/TCGEngine/FaBSim/Assets/Playmats/Demonastery.webp",
+          "alt": "The dark towers of the Demonastery rise against a blood red sky.",
+          "text": "The armies of Light are marching on the Demonastery. Inside its walls, the Shadow is gathering its strength to strike at Solana. Someone needs to find out what is coming, from the inside."
+        },
+        "story": [
+          null,
+          "The outer gate is behind you. Cultists hurry through the cloisters.",
+          "Light's army is breaking through the walls. Nobody is sure which side you are on.",
+          "Deep in the halls, the Shadow is feeding.",
+          "The Demonastery's masters gather to defend the inner sanctum.",
+          "Something ancient is waking beneath the Demonastery.",
+          "At the heart of the Demonastery, Chane is waiting."
+        ],
+        "travel": [
+          [
+            "cult_market",
+            "whispering_cell"
+          ],
+          [],
+          [],
+          [
+            "blood_font",
+            "shadow_armoury"
+          ],
+          [
+            "forbidden_library"
+          ],
+          [],
+          [
+            "solanian_camp",
+            "dimensional_rift"
+          ]
+        ],
+        "rounds": [
+          {
+            "viserai": {
+              "route": "Slip past the runeblade at the gate",
+              "threat": "Viserai builds up Runechants, then attacks with them."
+            },
+            "vynnset": {
+              "route": "Cross the cloister",
+              "threat": "Vynnset banishes cards and grows stronger from the Shadow."
+            },
+            "levia": {
+              "route": "Pass the feeding pits",
+              "threat": "Levia's attacks hit very hard. She pays for them with blood debt."
+            }
+          },
+          {
+            "viserai_between_worlds": "Enter the hall between worlds",
+            "lyath_goldmane": "Cross the Reviled barracks"
+          },
+          {
+            "boltyn": "Meet the Light at the breach",
+            "prism_advent_of_thrones": "Witness the heralds of Light"
+          },
+          {
+            "viserai_the_forsaken": "Descend to the forsaken crypt",
+            "vynnset_iron_maiden": "Enter the iron chambers",
+            "lyath_goldmane_vile_savant": "Visit the savant's laboratory",
+            "rogue152": {
+              "route": "Enter the harrower’s cloister",
+              "threat": "When your attack hits a hero, they banish a random card from their hand.",
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "ser_boltyn_breaker_of_dawn": "Stand against the dawn assault",
+            "prism_awakener_of_sol": "Face Sol's awakener"
+          },
+          {
+            "baalghor_omen_of_the_end": "Wake what sleeps below",
+            "viserai_rune_blood": "Follow the trail of rune blood",
+            "rogue153": {
+              "route": "Descend to Blasmophet’s pit",
+              "threat": "Your attacks with 6 or more power have dominate.",
+              "gold": 6,
+              "monster": true
+            }
+          },
+          {
+            "chane_bound_by_shadow": {
+              "route": "Enter the heart of the Demonastery",
+              "threat": "Chane is bound to the Shadow itself. His power grows the longer the fight goes on."
+            }
+          }
+        ]
+      }
+    }
+  },
+  "opponents": {
+    "rhinar": {
+      "name": "Rhinar",
+      "health": 22,
+      "dialogue": {
+        "intro": "The brute raises his bone club. There will be no slipping past him.",
+        "victory": "Rhinar retreats into the canopy. The hunting trail is open again."
+      },
+      "gear": [
+        "ravenous_meataxe",
+        "beaten_trackers",
+        "monstrous_veil",
+        "predatory_plating",
+        "skera_strapping"
+      ],
+      "cards": {
+        "aggressive_pounce_red": 2,
+        "arcane_polarity_red": 2,
+        "bare_fangs_red": 2,
+        "barraging_beatdown_red": 2,
+        "clash_of_agility_red": 2,
+        "clash_of_might_red": 1,
+        "pack_hunt_red": 2,
+        "pulping_red": 2,
+        "rawhide_rumble_red": 2,
+        "rough_up_red": 2,
+        "savage_feast_red": 2,
+        "wild_ride_red": 2,
+        "agile_windup_yellow": 2,
+        "assault_and_battery_yellow": 2,
+        "barraging_beatdown_yellow": 2,
+        "bear_hug_yellow": 2,
+        "buckwild_yellow": 1,
+        "mighty_windup_yellow": 2,
+        "smash_with_big_tree_yellow": 1,
+        "strongest_survive_yellow": 2,
+        "vigorous_smashup_yellow": 2,
+        "barraging_beatdown_blue": 2,
+        "vigorous_smashup_blue": 1,
+        "wrecker_romp_blue": 2
+      }
+    },
+    "rogue036": {
+      "name": "Boneseer",
+      "health": 18,
+      "intellect": 2,
+      "class": "Illusionist",
+      "rules": "At the start of your turn, reveal the top three cards of your deck. Put one into your hand, pitch another, and put the remaining card on the bottom.",
+      "dialogue": {
+        "intro": "The Boneseer casts three bones before each turn. She keeps one card from the reading, pitches another for resources, and sends the last to the bottom. Her phantasm attacks can shatter against a six-power block.",
+        "victory": "The last illusion breaks. The Boneseer gathers her bones and lets you pass."
+      },
+      "gear": [],
+      "cards": {
+        "herald_of_ravages_red": 5,
+        "herald_of_triumph_red": 4,
+        "herald_of_protection_red": 4,
+        "herald_of_rebirth_blue": 5,
+        "wartune_herald_blue": 5,
+        "phantasmify_blue": 4
+      }
+    },
+    "rogue037": {
+      "name": "Suraj the Oracle",
+      "health": 21,
+      "intellect": 5,
+      "class": "Wizard",
+      "rules": "Start with Sink Below in arsenal. Your first attack on your first turn has go again. Lose 1 intellect each turn before drawing up, to a minimum of 3.",
+      "dialogue": {
+        "intro": "Suraj opens with five intellect and a defense reaction already in arsenal. Expect an opening attack and an arcane spell. His intellect falls to four for his first refill and three thereafter.",
+        "victory": "Suraj lowers his hands. The last sparks fade from the shelter."
+      },
+      "gear": ["ironrot_helm", "ironrot_plate"],
+      "cards": {
+        "destructive_deliberation_red": 4,
+        "destructive_deliberation_blue": 5,
+        "zap_red": 5,
+        "zap_blue": 4,
+        "aether_spindle_red": 4,
+        "scalding_rain_blue": 4,
+        "scar_for_a_scar_red": 4
+      }
+    },
+    "rogue038": {
+      "name": "Belcher",
+      "health": 16,
+      "intellect": 3,
+      "class": "Brute",
+      "rules": "At the start of your turn, create a Gore Belching in hand. The first attack you control that hits each turn gets go again.",
+      "dialogue": {
+        "intro": "Belcher makes a Gore Belching every turn. The first attack that hits gets go again, even if it only slips through for one damage.",
+        "victory": "Belcher spits into the mud and stumbles away."
+      },
+      "gear": [],
+      "cards": {
+        "feisty_locals_blue": 5,
+        "overload_blue": 4,
+        "rotten_remains_blue": 5,
+        "scour_the_battlescape_blue": 5,
+        "nimby_blue": 5
+      }
+    },
+    "rogue039": {
+      "name": "The Showboating Guardian",
+      "health": 19,
+      "intellect": 4,
+      "class": "Guardian",
+      "traits": ["Reviled"],
+      "rules": "When your first attack each turn is fully defended, the crowd boos you. Whenever the crowd boos you, create a Vigor token.",
+      "dialogue": {
+        "intro": "Fully defend the Guardian’s first attack and the crowd will boo. Every boo gives the Guardian Vigor to spend on a later turn.",
+        "victory": "The pit falls silent. The Guardian gives the empty stands one last bow."
+      },
+      "gear": ["ironrot_gauntlet"],
+      "cards": {
+        "arrogant_showboating_blue": 3,
+        "bask_in_your_own_greatness_red": 5,
+        "insult_to_injury_red": 5,
+        "battered_beaten_and_broken_yellow": 4,
+        "clench_the_upper_hand_blue": 5,
+        "debilitate_blue": 5
+      }
+    },
+    "rogue040": {
+      "name": "Stampede Alpha",
+      "health": 25,
+      "intellect": 4,
+      "class": "Brute",
+      "rules": "On your first turn and every other turn thereafter, your first attack gets +3 power unless an opposing attack hit you during the preceding turn.",
+      "dialogue": {
+        "intro": "The Alpha is already preparing a charge. Its first attack gets +3 power on alternating turns. Hit it while it prepares to strip the bonus, or keep cards back to block.",
+        "victory": "The Alpha veers off into the brush. The clearing is yours to cross."
+      },
+      "gear": ["ironrot_helm", "ironrot_plate"],
+      "cards": {
+        "headstrong_stampede_red": 6,
+        "headstrong_stampede_blue": 5,
+        "barraging_big_horn_red": 5,
+        "barraging_brawnhide_blue": 5,
+        "wrecker_romp_blue": 5,
+        "pack_call_blue": 4
+      }
+    },
+    "rogue041": {
+      "name": "Scarbit Pair",
+      "health": 12,
+      "intellect": 3,
+      "class": "Generic",
+      "rules": "If your first attack each turn hits, it gets go again and you create a blue Wounding Blow in hand.",
+      "dialogue": {
+        "intro": "Two scarbit flank the trail. If the first attack hits, the second scarbit joins in with a quick bite.",
+        "victory": "One scarbit breaks for cover and its partner follows."
+      },
+      "gear": [],
+      "cards": {"fervent_forerunner_red": 6, "ravenous_rabble_blue": 5, "nimby_red": 5, "trade_in_blue": 6}
+    },
+    "rogue042": {
+      "name": "The Hide Tanner",
+      "health": 13,
+      "intellect": 3,
+      "class": "Brute",
+      "dialogue": {
+        "intro": "The Tanner grips a skinning knife. Their Hide Tanner gloves can turn one hefty discard into two Might tokens for the following turn.",
+        "victory": "The Tanner drops the knife and waves you past the racks."
+      },
+      "gear": ["hide_tanner"],
+      "cards": {"bare_fangs_red": 5, "riled_up_red": 5, "pack_call_red": 4, "pack_call_blue": 5, "wrecker_romp_blue": 6}
+    },
+    "rogue043": {
+      "name": "Togark the Wrangler",
+      "health": 16,
+      "intellect": 4,
+      "class": "Ranger",
+      "rules": "Start with a face-up Boulder Trap in arsenal. If it is still there at the start of your second turn, put it into your graveyard.",
+      "dialogue": {
+        "intro": "Togark has set a Boulder Trap you can see. Attack without a power boost to avoid its equipment penalty, or wait for him to clear the trap and load his bow.",
+        "victory": "Togark lowers his bow and points you toward the scattered camp."
+      },
+      "gear": ["red_liner", "ironrot_legs"],
+      "cards": {"searing_shot_red": 5, "searing_shot_blue": 6, "hamstring_shot_blue": 5, "take_aim_red": 3, "feisty_locals_red": 5, "nimby_blue": 4}
+    },
+    "rogue044": {
+      "name": "Rocktop at the Pass",
+      "health": 17,
+      "intellect": 4,
+      "class": "Brute",
+      "dialogue": {
+        "intro": "The rocktop bellows from above the trail. If its revealed card has at least six base power, its next attack gets overpower.",
+        "victory": "The rocktop backs away and the pass falls quiet."
+      },
+      "gear": [],
+      "cards": {"rocktop_bellow_red": 1, "rocktop_bellow_blue": 4, "rawhide_rumble_red": 5, "pack_call_red": 5, "riled_up_blue": 5, "wrecker_romp_blue": 6}
+    },
+    "rogue045": {
+      "name": "The Boneyard Keeper",
+      "health": 21,
+      "intellect": 4,
+      "class": "Guardian",
+      "dialogue": {
+        "intro": "The Keeper defends with clash cards. A clash can give either of you a token, even when the attack was going to hit.",
+        "victory": "The Keeper steps aside. The trail through the bones is open."
+      },
+      "gear": ["stonewall_impasse"],
+      "cards": {"clash_of_might_red": 6, "clash_of_vigor_red": 6, "clash_of_might_blue": 5, "wallop_blue": 5, "thunk_blue": 5}
+    },
+    "rogue046": {
+      "name": "The Claw Collector",
+      "health": 22,
+      "intellect": 4,
+      "class": "Brute",
+      "dialogue": {
+        "intro": "The Collector opens with Wild Ride when a claw can follow. Watch the discard to find out whether it gets go again.",
+        "victory": "The Collector leaves a broken claw in the dirt and retreats."
+      },
+      "gear": ["mandible_claw", "ironrot_plate"],
+      "cards": {"wild_ride_red": 7, "bare_fangs_red": 5, "pack_call_red": 4, "riled_up_blue": 6, "wrecker_romp_blue": 7}
+    },
+    "rogue047": {
+      "name": "The Gougemoor High Roller",
+      "health": 24,
+      "intellect": 4,
+      "class": "Guardian",
+      "rules": "Wager once each turn. The winner of the wager creates the token.",
+      "dialogue": {
+        "intro": "The High Roller puts a token on the first attack. If it hits, the High Roller takes the token. Fully stop the damage and you take it.",
+        "victory": "The High Roller slides the purse across the table."
+      },
+      "gear": ["high_riser", "ironrot_helm"],
+      "cards": {"wage_agility_red": 6, "wage_vigor_red": 6, "wage_vigor_blue": 7, "boulder_drop_blue": 6, "clash_of_vigor_blue": 4}
+    },
+    "rogue048": {
+      "name": "The Bonebreaker Veteran",
+      "health": 23,
+      "intellect": 4,
+      "class": "Brute",
+      "dialogue": {
+        "intro": "The Veteran casts bones into the fire. The Might tokens show how many extra points of power you need to plan for on the next turn.",
+        "victory": "The Veteran scatters the bones and lets you through to the clearing."
+      },
+      "gear": ["apex_bonebreaker"],
+      "cards": {"cast_bones_red": 4, "bonebreaker_bellow_red": 3, "rawhide_rumble_red": 6, "pack_call_red": 6, "riled_up_blue": 6, "wrecker_romp_blue": 6}
+    },
+    "rogue004": {
+      "name": "Barraging Brawnhide",
+      "health": 14,
+      "gear": [
+        "rogue005"
+      ],
+      "cards": {
+        "barraging_brawnhide_red": 6,
+        "barraging_big_horn_red": 4,
+        "barraging_brawnhide_blue": 6,
+        "pack_hunt_blue": 4
+      }
+    },
+    "rogue033": {
+      "name": "Hecklers at Dawn",
+      "health": 15,
+      "intellect": 4,
+      "class": "Assassin",
+      "dialogue": {
+        "intro": "A leather-clad raider drops from the trees. Their first attack leaves Bloodrot Pox if it hits.",
+        "victory": "The raiders vanish into the undergrowth, leaving their supplies behind."
+      },
+      "gear": [],
+      "cards": {
+        "feisty_locals_red": 4,
+        "snatch_red": 4,
+        "scar_for_a_scar_red": 4,
+        "head_jab_red": 4,
+        "head_jab_blue": 5
+      }
+    },
+    "rogue034": {
+      "name": "Strix at the Kill",
+      "health": 14,
+      "intellect": 3,
+      "class": "Generic",
+      "dialogue": {
+        "intro": "Long-legged scavengers dart around a carcass. Their attacks chain together until you deal at least four damage in one blow and scatter the flock.",
+        "victory": "The last of the strix abandons the carcass and races into the trees."
+      },
+      "gear": [],
+      "cards": {
+        "ravenous_rabble_red": 6,
+        "scar_for_a_scar_red": 4,
+        "head_jab_red": 4,
+        "ravenous_rabble_blue": 4
+      }
+    },
+    "rogue035": {
+      "name": "Rek’vas Venomscale",
+      "health": 19,
+      "intellect": 4,
+      "class": "Generic",
+      "dialogue": {
+        "intro": "A bright hood unfurls above the river stones. On every second turn, the Rek’vas coats its first attack in venom. A hit leaves Bloodrot Pox.",
+        "victory": "The venomscale falls. Its shed skin lies intact among the stones."
+      },
+      "gear": [],
+      "cards": {
+        "predatory_assault_red": 4,
+        "scar_for_a_scar_red": 4,
+        "ravenous_rabble_red": 4,
+        "wounded_bull_red": 3,
+        "pack_hunt_blue": 4,
+        "head_jab_blue": 5
+      }
+    },
+    "kayo_berserker_runt": {
+      "name": "Kayo, Berserker Runt",
+      "health": 19,
+      "dialogue": {
+        "intro": "The jungle gives way to ash. Kayo blocks the trail. His largest attacks can hit at half strength or double.",
+        "victory": "Kayo laughs, claws up a handful of ash, and lets you pass."
+      },
+      "gear": [
+        "mandible_claw",
+        "mandible_claw",
+        "hide_tanner",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "wild_ride_red": 4,
+        "pulping_red": 4,
+        "smash_instinct_red": 4,
+        "pack_hunt_blue": 5,
+        "wrecker_romp_blue": 5,
+        "barraging_big_horn_blue": 4
+      }
+    },
+    "kano": {
+      "name": "Kano, the court's apprentice",
+      "health": 12,
+      "dialogue": {
+        "intro": "A young mage bars the Aether gate. He won't let a stranger near the court without a test of power.",
+        "victory": "Kano lowers his staff and waves you through the gate."
+      },
+      "gear": [
+        "crucible_of_aetherweave",
+        "talismanic_lens",
+        "spellfire_cloak",
+        "hold_focus",
+        "unflinching_foothold"
+      ],
+      "cards": {
+        "absorb_in_aether_red": 2,
+        "aether_quickening_red": 2,
+        "arcane_twining_red": 2,
+        "cindering_foresight_red": 1,
+        "emeritus_scolding_red": 2,
+        "painful_premonition_red": 1,
+        "photon_splicing_red": 2,
+        "reverberate_red": 2,
+        "scalding_rain_red": 2,
+        "scar_for_a_scar_red": 2,
+        "snapback_red": 2,
+        "stir_the_aetherwinds_red": 2,
+        "voltic_bolt_red": 2,
+        "emeritus_scolding_yellow": 2,
+        "aether_quickening_blue": 2,
+        "arcane_twining_blue": 2,
+        "chorus_of_the_amphitheater_blue": 2,
+        "emeritus_scolding_blue": 2,
+        "energy_potion_blue": 2,
+        "painful_premonition_blue": 2,
+        "photon_splicing_blue": 2,
+        "rousing_aether_blue": 2,
+        "scalding_rain_blue": 2,
+        "voltic_bolt_blue": 2
+      }
+    },
+    "kassai_cintari_sellsword": {
+      "name": "Kassai, Cintari Sellsword",
+      "health": 13,
+      "dialogue": {
+        "intro": "A sellsword guards the caravan road, and her toll is a fight.",
+        "victory": "Kassai sheathes her sabers. The caravan road is yours."
+      },
+      "gear": [
+        "cintari_saber",
+        "cintari_saber"
+      ],
+      "cards": {
+        "plow_through_red": 4,
+        "engaged_swiftblade_red": 3,
+        "precision_press_red": 3,
+        "twist_and_turn_red": 3,
+        "diced_yellow": 3,
+        "in_the_swing_yellow": 3,
+        "take_the_upper_hand_blue": 3
+      }
+    },
+    "dromai": {
+      "name": "Dromai at the ash shrine",
+      "health": 13,
+      "dialogue": {
+        "intro": "Dromai looks up from her ash drawings. The dragons she sketched begin to move.",
+        "victory": "The ash dragons crumble. Dromai lets you pass the shrine."
+      },
+      "gear": [
+        "storm_of_sandikai",
+        "deep_blue",
+        "seekers_leggings",
+        "silken_shroud",
+        "wave_of_reality"
+      ],
+      "cards": {
+        "billowing_mirage_red": 2,
+        "blaze_headlong_red": 2,
+        "dunebreaker_cenipai_red": 2,
+        "dustup_red": 2,
+        "invoke_azvolai_red": 2,
+        "invoke_cromai_red": 2,
+        "invoke_kyloria_red": 2,
+        "invoke_miragai_red": 2,
+        "invoke_nekria_red": 2,
+        "invoke_ouvia_red": 1,
+        "invoke_themai_red": 1,
+        "invoke_yendurai_red": 2,
+        "jack_be_quick_red": 2,
+        "nimblism_red": 2,
+        "oasis_respite_red": 2,
+        "on_the_horizon_red": 2,
+        "outed_red": 2,
+        "rake_the_embers_red": 2,
+        "ravenous_rabble_red": 2,
+        "sand_cover_red": 2,
+        "scar_for_a_scar_red": 2,
+        "snatch_red": 2,
+        "sweeping_blow_red": 1,
+        "passing_mirage_blue": 2,
+        "timesnap_potion_blue": 1
+      }
+    },
+    "fai": {
+      "name": "Fai of the rebellion",
+      "health": 15,
+      "dialogue": {
+        "intro": "The rebels' firebrand blocks the road through the lava fields. To him, any stranger near the palace is the Emperor's spy.",
+        "victory": "Fai backs off into the smoke, calling his rebels after him."
+      },
+      "gear": [
+        "searing_emberblade",
+        "blood_scent",
+        "hope_merchants_hood",
+        "pouncing_paws",
+        "tearing_shuko"
+      ],
+      "cards": {
+        "arcane_polarity_red": 2,
+        "blaze_headlong_red": 2,
+        "brand_with_cinderclaw_red": 2,
+        "burning_blade_dance_red": 2,
+        "display_loyalty_red": 2,
+        "enflame_the_firebrand_red": 2,
+        "fire_tenet_strike_first_red": 2,
+        "fire_that_burns_within_red": 2,
+        "growl_red": 2,
+        "hot_on_their_heels_red": 2,
+        "lava_burst_red": 2,
+        "lava_vein_loyalty_red": 2,
+        "march_of_loyalty_red": 1,
+        "phoenix_flame_red": 1,
+        "ravenous_rabble_red": 2,
+        "rise_from_the_ashes_red": 2,
+        "rising_resentment_red": 2,
+        "scar_for_a_scar_red": 2,
+        "brand_with_cinderclaw_yellow": 2,
+        "fire_tenet_strike_first_yellow": 2,
+        "salt_the_wound_yellow": 2,
+        "energy_potion_blue": 2
+      }
+    },
+    "cindra": {
+      "name": "Cindra of the royal guard",
+      "health": 15,
+      "dialogue": {
+        "intro": "A royal guard waits on the palace stairs. Petitioners who come uninvited leave in ash.",
+        "victory": "Cindra steps aside, her eyes still on you."
+      },
+      "gear": [
+        "kunai_of_retribution",
+        "kunai_of_retribution"
+      ],
+      "cards": {
+        "rising_resentment_red": 3,
+        "enflame_the_firebrand_red": 3,
+        "soaring_strike_red": 3,
+        "spreading_flames_red": 3,
+        "mounting_anger_yellow": 3,
+        "rising_resentment_yellow": 3,
+        "brand_with_cinderclaw_blue": 3,
+        "cinderskin_devotion_blue": 3
+      }
+    },
+    "uzuri": {
+      "name": "Uzuri in the bazaar",
+      "health": 16,
+      "dialogue": {
+        "intro": "A shadow follows you through the bazaar. When you turn, she is already holding a knife.",
+        "victory": "Uzuri melts into the crowd. Whoever hired her will find another blade."
+      },
+      "gear": [
+        "nerve_scalpel",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "annihilate_the_armed_red": 3,
+        "mist_hunter_red": 3,
+        "plunder_the_poor_red": 3,
+        "spike_with_bloodrot_red": 3,
+        "eradicate_yellow": 3,
+        "malign_yellow": 3,
+        "orb_weaver_spinneret_blue": 3,
+        "unmake_the_underlings_blue": 3
+      }
+    },
+    "fang": {
+      "name": "Fang, the Emperor's blade",
+      "health": 16,
+      "dialogue": {
+        "intro": "The Emperor's own blade stands before the throne room. He doesn't care who you are.",
+        "victory": "Fang lowers his sword. Inside the throne room, the bells start to ring."
+      },
+      "gear": [
+        "obsidian_fire_vein",
+        "obsidian_fire_vein"
+      ],
+      "cards": {
+        "endear_devotion_red": 3,
+        "imperial_intent_red": 3,
+        "blistering_blade_red": 3,
+        "sizzling_steel_red": 3,
+        "out_for_blood_yellow": 3,
+        "ironsong_determination_yellow": 3,
+        "knife_through_butter_blue": 3,
+        "glint_the_quicksilver_blue": 3
+      }
+    },
+    "kano_dracai_of_aether": {
+      "name": "Kano, Dracai of Aether",
+      "health": 18,
+      "dialogue": {
+        "intro": "The Emperor is dead. His court mage has sealed the palace and blames every outsider.",
+        "victory": "Kano's seals break. The palace doors swing open."
+      },
+      "gear": [
+        "surgent_aethertide",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "rousing_aether_red": 4,
+        "perennial_aetherbloom_red": 4,
+        "scalding_rain_red": 3,
+        "prognosticate_red": 3,
+        "index_red": 3,
+        "rousing_aether_yellow": 3,
+        "blessing_of_aether_yellow": 3,
+        "stir_the_aetherwinds_blue": 3
+      }
+    },
+    "arakni_web_of_deceit": {
+      "name": "Arakni, Web of Deceit",
+      "health": 17,
+      "dialogue": {
+        "intro": "Silk lines the corridors. Someone has woven a web of lies around the Emperor's death.",
+        "victory": "The web tears. One thread leads down, towards the palace cells."
+      },
+      "gear": [
+        "mark_of_the_huntsman",
+        "mark_of_the_huntsman",
+        "blossom_of_spring",
+        "danger_digits",
+        "topsy_turvy"
+      ],
+      "cards": {
+        "arcane_polarity_red": 2,
+        "art_of_desire_body_red": 2,
+        "bite_red": 2,
+        "concoct_disorder_red": 2,
+        "double_trouble_red": 2,
+        "hurl_red": 1,
+        "infect_red": 2,
+        "lair_of_the_spider_red": 2,
+        "mark_of_the_black_widow_red": 2,
+        "mark_of_the_funnel_web_red": 2,
+        "mark_the_prey_red": 2,
+        "nimblism_red": 2,
+        "oasis_respite_red": 2,
+        "orb_weaver_spinneret_red": 2,
+        "pick_up_the_point_red": 1,
+        "public_bounty_red": 1,
+        "pursue_to_the_edge_of_oblivion_red": 2,
+        "pursue_to_the_pits_of_despair_red": 1,
+        "ravenous_rabble_red": 2,
+        "razor_reflex_red": 1,
+        "razors_edge_red": 2,
+        "shred_red": 4,
+        "stains_of_the_redback_red": 2,
+        "nights_embrace_blue": 1,
+        "reapers_call_blue": 2,
+        "relentless_pursuit_blue": 1
+      }
+    },
+    "kassai_of_the_golden_sand": {
+      "name": "Kassai of the Golden Sand",
+      "health": 18,
+      "dialogue": {
+        "intro": "With the Emperor dead, mercenaries hold the bridges for whoever pays most.",
+        "victory": "Kassai pockets her gold and opens the bridge."
+      },
+      "gear": [
+        "hot_streak",
+        "parry_blade",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "steel_on_steel_red": 4,
+        "rout_red": 4,
+        "spill_blood_red": 3,
+        "flurry_stance_red": 3,
+        "unsheathed_red": 3,
+        "twinning_blade_yellow": 3,
+        "agile_engagement_yellow": 3,
+        "steelblade_shunt_blue": 3
+      }
+    },
+    "fai_rising_rebellion": {
+      "name": "Fai, Rising Rebellion",
+      "health": 20,
+      "dialogue": {
+        "intro": "The rebellion has risen across Volcor. Fai leads the charge, and you stand in the way.",
+        "victory": "Fai's rebels sweep past, towards the palace."
+      },
+      "gear": [
+        "searing_emberblade",
+        "ironrot_helm",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "hot_on_their_heels_red": 4,
+        "ignite_red": 3,
+        "mounting_anger_red": 3,
+        "combustion_point_red": 3,
+        "rising_resentment_red": 3,
+        "engulfing_flamewave_yellow": 3,
+        "soaring_strike_yellow": 3,
+        "soaring_strike_blue": 3,
+        "engulfing_flamewave_blue": 3
+      }
+    },
+    "cindra_dracai_of_retribution": {
+      "name": "Cindra, Dracai of Retribution",
+      "health": 20,
+      "dialogue": {
+        "intro": "The crown strikes back. Cindra leads the royal reprisal through the burning streets.",
+        "victory": "Cindra turns away to hunt the Emperor's killer herself."
+      },
+      "gear": [
+        "kunai_of_retribution",
+        "kunai_of_retribution",
+        "blood_splattered_vest",
+        "boots_of_omnis_ward",
+        "flick_knives",
+        "mask_of_momentum"
+      ],
+      "cards": {
+        "ancestral_empowerment_red": 3,
+        "art_of_the_dragon_blood_red": 3,
+        "blaze_headlong_red": 3,
+        "blood_runs_deep_red": 1,
+        "brand_with_cinderclaw_red": 3,
+        "breaking_point_red": 2,
+        "burning_blade_dance_red": 3,
+        "cut_through_red": 3,
+        "demonstrate_devotion_red": 2,
+        "display_loyalty_red": 3,
+        "draco_fire_red": 2,
+        "fire_tenet_strike_first_red": 3,
+        "hot_on_their_heels_red": 3,
+        "hunt_the_hunter_red": 1,
+        "ignite_red": 3,
+        "lava_burst_red": 3,
+        "loyalty_beyond_the_grave_red": 2,
+        "oath_of_loyalty_red": 2,
+        "pain_in_the_backside_red": 3,
+        "ravenous_rabble_red": 3,
+        "rising_resentment_red": 3,
+        "shelter_from_the_storm_red": 3,
+        "snatch_red": 3,
+        "take_the_tempo_red": 2,
+        "throw_dagger_blue": 2,
+        "warmongers_diplomacy_blue": 3
+      }
+    },
+    "arakni_solitary_confinement": {
+      "name": "Arakni in the palace cells",
+      "health": 19,
+      "dialogue": {
+        "intro": "The palace cells are empty but one. The prisoner inside has been expecting you.",
+        "victory": "The cell door swings open. A trail of silk leads up the caldera."
+      },
+      "gear": [
+        "mark_of_the_huntsman",
+        "ironrot_gauntlet"
+      ],
+      "cards": {
+        "plunder_the_poor_red": 4,
+        "already_dead_red": 3,
+        "rob_the_rich_red": 3,
+        "impulsive_desire_red": 3,
+        "double_trouble_red": 3,
+        "annihilate_the_armed_yellow": 3,
+        "spreading_plague_yellow": 3,
+        "rob_the_rich_blue": 3,
+        "wither_blue": 3
+      }
+    },
+    "iyslander": {
+      "name": "Iyslander's frost raiders",
+      "health": 19,
+      "dialogue": {
+        "intro": "Frost raiders from Isenloft have come down while Volcor is at war with itself.",
+        "victory": "Iyslander's storm breaks and the raiders pull back to the north."
+      },
+      "gear": [
+        "crucible_of_aetherweave",
+        "spellfire_cloak",
+        "unflinching_foothold"
+      ],
+      "cards": {
+        "aether_icevein_red": 1,
+        "aethersling_red": 1,
+        "chest_puff_red": 2,
+        "fyendals_fighting_spirit_red": 2,
+        "ice_bolt_red": 2,
+        "look_tuff_red": 2,
+        "on_the_horizon_red": 2,
+        "ravenous_rabble_red": 2,
+        "save_the_thought_red": 1,
+        "scar_for_a_scar_red": 2,
+        "turn_to_mindfire_red": 2,
+        "unmovable_red": 1,
+        "voltic_bolt_red": 2,
+        "wounded_bull_red": 2,
+        "aether_hail_blue": 1,
+        "arcane_twining_blue": 2,
+        "arctic_incarceration_blue": 2,
+        "frost_spike_blue": 1,
+        "frosting_blue": 2,
+        "ice_bolt_blue": 2,
+        "ice_eternal_blue": 2,
+        "photon_splicing_blue": 2,
+        "pyroglyphic_protection_blue": 1,
+        "stir_the_aetherwinds_blue": 2,
+        "voltic_bolt_blue": 2,
+        "winters_bite_blue": 2
+      }
+    },
+    "arakni_huntsman": {
+      "name": "Arakni, Huntsman",
+      "health": 22,
+      "dialogue": {
+        "intro": "At the caldera's edge, the assassin waits. Arakni killed the Emperor, and you are next on the list.",
+        "victory": "Arakni vanishes into the smoke. The empire burns, but no aid will come for Solana from here."
+      },
+      "gear": [
+        "hunters_klaive",
+        "hunters_klaive",
+        "ironrot_helm",
+        "ironrot_plate",
+        "ironrot_gauntlet",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "plunge_the_prospect_red": 3,
+        "plunder_the_poor_red": 3,
+        "sedate_red": 3,
+        "deadly_spinneret_red": 3,
+        "razors_edge_red": 3,
+        "tarantula_toxin_red": 3,
+        "desires_of_flesh_yellow": 3,
+        "double_trouble_yellow": 3,
+        "desires_of_flesh_blue": 3,
+        "scuttle_the_canal_blue": 3
+      }
+    },
+    "emperor_dracai_of_aesir": {
+      "name": "Emperor Dracai of Aesir",
+      "health": 15,
+      "dialogue": {
+        "intro": "The Emperor wakes to find a stranger at his door. He mistakes you for the assassin.",
+        "victory": "The Emperor stays his hand, but he has already let the real killer in."
+      },
+      "gear": [
+        "volzar_the_lightning_rod"
+      ],
+      "cards": {
+        "command_and_conquer_red": 2,
+        "for_the_emperor_red": 3,
+        "imperial_intent_red": 3,
+        "blistering_blade_red": 3,
+        "sizzling_steel_red": 3,
+        "draco_fire_red": 3,
+        "scalding_rain_red": 3,
+        "blessing_of_aether_red": 2,
+        "sonic_boom_yellow": 3
+      }
+    },
+    "benji_the_piercing_wind": {
+      "name": "Benji, the Piercing Wind",
+      "health": 12,
+      "dialogue": {
+        "intro": "A young ninja drops from the pipes above the stairwell. Nobody comes down into the Pits without being tested.",
+        "victory": "Benji grins, salutes, and vanishes back into the pipework."
+      },
+      "gear": [
+        "edge_of_autumn",
+        "blood_scent",
+        "mask_of_many_faces",
+        "pouncing_paws",
+        "tearing_shuko"
+      ],
+      "cards": {
+        "arcane_polarity_red": 2,
+        "bittering_thorns_red": 2,
+        "bluster_buff_red": 2,
+        "chest_puff_red": 2,
+        "flying_kick_red": 1,
+        "growl_red": 1,
+        "life_of_the_party_red": 2,
+        "oasis_respite_red": 2,
+        "pouncing_qi_red": 2,
+        "ravenous_rabble_red": 2,
+        "reinforce_the_line_red": 2,
+        "scar_for_a_scar_red": 2,
+        "smash_up_red": 1,
+        "soulbead_strike_red": 2,
+        "wax_on_red": 2,
+        "biting_breeze_yellow": 2,
+        "growl_yellow": 2,
+        "tiger_eye_reflex_yellow": 2,
+        "flying_kick_blue": 2,
+        "pouncing_qi_blue": 2,
+        "seek_vengeance_blue": 2,
+        "snatch_blue": 1,
+        "soulbead_strike_blue": 2
+      }
+    },
+    "scurv_stowaway": {
+      "name": "Scurv, Stowaway",
+      "health": 13,
+      "dialogue": {
+        "intro": "A stowaway from the docks has your purse in his hand before you've seen him move.",
+        "victory": "Scurv drops your purse and runs for the canals."
+      },
+      "gear": [
+        "ironrot_helm"
+      ],
+      "cards": {
+        "bingo_red": 4,
+        "sound_the_alarm_red": 3,
+        "emissary_of_tides_red": 3,
+        "sapwood_elixir_red": 3,
+        "minnowism_yellow": 3,
+        "drone_of_brutality_yellow": 3,
+        "plunder_run_blue": 3
+      }
+    },
+    "azalea": {
+      "name": "Azalea in the gutters",
+      "health": 13,
+      "dialogue": {
+        "intro": "A hunter watches the market from a gantry, arrow already nocked. Strangers here are either prey or competition.",
+        "victory": "Azalea lowers her bow. You're competition, then."
+      },
+      "gear": [
+        "death_dealer"
+      ],
+      "cards": {
+        "salvage_shot_red": 4,
+        "falcon_wing_red": 3,
+        "entangling_shot_red": 3,
+        "return_fire_red": 3,
+        "boltn_shot_yellow": 3,
+        "take_cover_yellow": 3,
+        "falcon_wing_blue": 3
+      }
+    },
+    "genis_wotchuneed": {
+      "name": "Genis Wotchuneed's stall",
+      "health": 15,
+      "dialogue": {
+        "intro": "Genis sells anything to anyone, and today he's selling you a fight.",
+        "victory": "Genis counts his takings and waves you on. Business is business."
+      },
+      "gear": [
+        "ironrot_plate"
+      ],
+      "cards": {
+        "exorcism_red": 3,
+        "snatch_red": 3,
+        "tremor_of_iarathael_red": 3,
+        "life_of_the_party_red": 3,
+        "flying_high_yellow": 3,
+        "springboard_somersault_yellow": 3,
+        "cut_down_to_size_blue": 3,
+        "warmongers_diplomacy_blue": 3
+      }
+    },
+    "riptide": {
+      "name": "Riptide in the outflow",
+      "health": 15,
+      "dialogue": {
+        "intro": "Something moves in the outflow channel. The water is full of traps.",
+        "victory": "Riptide slips back under the surface. The channel is clear, for now."
+      },
+      "gear": [
+        "talishar_the_lost_prince",
+        "concealed_pathogen",
+        "unflinching_foothold"
+      ],
+      "cards": {
+        "bloodrot_trap_red": 2,
+        "chest_puff_red": 2,
+        "frailty_trap_red": 2,
+        "fyendals_fighting_spirit_red": 2,
+        "inertia_trap_red": 2,
+        "look_tuff_red": 2,
+        "pummel_red": 2,
+        "raging_onslaught_red": 2,
+        "razor_reflex_red": 1,
+        "scar_for_a_scar_red": 1,
+        "sirens_of_safe_harbor_red": 2,
+        "take_cover_red": 2,
+        "tripwire_trap_red": 2,
+        "wounded_bull_red": 2,
+        "boulder_trap_yellow": 2,
+        "pitfall_trap_yellow": 2,
+        "tarpit_trap_yellow": 2,
+        "battlefront_bastion_blue": 2,
+        "courageous_crossing_blue": 2,
+        "fyendals_fighting_spirit_blue": 2,
+        "quickening_sand_blue": 2,
+        "raging_onslaught_blue": 2,
+        "rockslide_trap_blue": 2,
+        "sirens_of_safe_harbor_blue": 2
+      }
+    },
+    "uzuri_switchblade": {
+      "name": "Uzuri, Switchblade",
+      "health": 16,
+      "dialogue": {
+        "intro": "The Pits' gang boss doesn't like questions about contracts. Uzuri answers them herself.",
+        "victory": "Uzuri wipes her blade. \"The broker you want works the canals. Don't say I sent you.\""
+      },
+      "gear": [
+        "nerve_scalpel",
+        "orbitoclast"
+      ],
+      "cards": {
+        "mark_of_the_funnel_web_red": 3,
+        "undercover_acquisition_red": 3,
+        "malign_red": 3,
+        "lobotomy_red": 3,
+        "plunge_the_prospect_yellow": 3,
+        "prowl_yellow": 3,
+        "reapers_call_blue": 3,
+        "bite_blue": 3
+      }
+    },
+    "katsu": {
+      "name": "Katsu on the bridge",
+      "health": 16,
+      "dialogue": {
+        "intro": "A wandering swordsman blocks the rope bridge. He fights anyone who asks to cross.",
+        "victory": "Katsu bows and steps aside."
+      },
+      "gear": [
+        "harmonized_kodachi",
+        "harmonized_kodachi"
+      ],
+      "cards": {
+        "tigrine_reflex_red": 3,
+        "head_jab_red": 3,
+        "art_of_the_dragon_fire_red": 3,
+        "dragon_power_red": 3,
+        "spinning_wheel_kick_yellow": 3,
+        "rising_knee_thrust_yellow": 3,
+        "bonds_of_ancestry_blue": 3,
+        "wax_on_blue": 3
+      }
+    },
+    "arakni_5lp3d_7hru_7h3_cr4x": {
+      "name": "Arakni, Splintered",
+      "health": 17,
+      "dialogue": {
+        "intro": "Something wearing Arakni's shape crawls out of the cracks. It isn't quite the assassin you met in Volcor.",
+        "victory": "The splinter of Arakni falls apart into shadow and silk."
+      },
+      "gear": [
+        "graven_call",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "art_of_desire_body_red": 4,
+        "malign_red": 4,
+        "hunted_or_hunter_red": 3,
+        "whittle_from_bone_red": 3,
+        "slay_the_scholars_red": 3,
+        "pick_to_pieces_yellow": 3,
+        "sneak_attack_yellow": 3,
+        "pick_to_pieces_blue": 3
+      }
+    },
+    "azalea_ace_in_the_hole": {
+      "name": "Azalea, Ace in the Hole",
+      "health": 18,
+      "dialogue": {
+        "intro": "Azalea has taken a bounty, and the target is you.",
+        "victory": "Azalea tears up the bounty notice. It wasn't worth it."
+      },
+      "gear": [
+        "farflight_longbow",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "searing_shot_red": 4,
+        "boltn_shot_red": 4,
+        "heat_seeker_red": 3,
+        "scouting_shot_red": 3,
+        "fletch_a_red_tail_red": 3,
+        "amplifying_arrow_yellow": 3,
+        "spellbane_trap_yellow": 3,
+        "timidity_point_blue": 3
+      }
+    },
+    "kavdaen_trader_of_skins": {
+      "name": "Kavdaen, Trader of Skins",
+      "health": 17,
+      "dialogue": {
+        "intro": "The trader of skins keeps the broker's ledger. He'll trade it for your hide.",
+        "victory": "Kavdaen hands over a page from his ledger. One name is circled: a lurker in the deep canals."
+      },
+      "gear": [
+        "ironrot_plate",
+        "ironrot_gauntlet"
+      ],
+      "cards": {
+        "punch_above_your_weight_red": 4,
+        "minnowism_red": 4,
+        "looking_for_a_scrap_red": 3,
+        "adrenaline_rush_red": 3,
+        "censor_red": 3,
+        "tempt_over_yellow": 3,
+        "humble_yellow": 3,
+        "ripple_away_blue": 3
+      }
+    },
+    "katsu_the_wanderer": {
+      "name": "Katsu, the Wanderer",
+      "health": 20,
+      "dialogue": {
+        "intro": "The wanderer has followed you through the Pits. Now he wants a proper duel.",
+        "victory": "Katsu sheathes his sword. He won't follow you any further."
+      },
+      "gear": [
+        "harmonized_kodachi",
+        "harmonized_kodachi",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "soulbead_strike_red": 4,
+        "blessing_of_qi_red": 3,
+        "ride_the_tailwind_red": 3,
+        "bittering_thorns_red": 3,
+        "herons_flight_red": 3,
+        "aspect_of_tiger_soul_yellow": 3,
+        "descendent_gustwave_yellow": 3,
+        "tiger_eye_reflex_blue": 3,
+        "wax_on_blue": 3
+      }
+    },
+    "dash_database": {
+      "name": "Dash, Database",
+      "health": 19,
+      "dialogue": {
+        "intro": "A Metrix engineer has come down to collect the city's debts. You're on her list.",
+        "victory": "Dash packs up her pistol and climbs back towards the lights above."
+      },
+      "gear": [
+        "teklo_plasma_pistol",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "high_speed_impact_red": 4,
+        "blessing_of_ingenuity_red": 3,
+        "scrap_trader_red": 3,
+        "gas_up_red": 3,
+        "re_charge_red": 3,
+        "urgent_delivery_yellow": 3,
+        "infuse_alloy_yellow": 3,
+        "out_pace_blue": 3,
+        "cognition_nodes_blue": 3
+      }
+    },
+    "arakni_marionette": {
+      "name": "Arakni, Marionette",
+      "health": 20,
+      "dialogue": {
+        "intro": "Strings hang from the ceiling of the old cistern. Arakni has been pulling them all along.",
+        "victory": "The strings go slack. Arakni's puppets fall still."
+      },
+      "gear": [
+        "scale_peeler",
+        "spiders_bite",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "kiss_of_death_red": 4,
+        "extinguish_the_flames_red": 3,
+        "slay_the_scholars_red": 3,
+        "annihilate_the_armed_red": 3,
+        "spike_with_bloodrot_red": 3,
+        "desires_of_flesh_yellow": 3,
+        "bonds_of_attraction_yellow": 3,
+        "knife_through_blue": 3,
+        "minds_desire_blue": 3
+      }
+    },
+    "data_doll_mkii": {
+      "name": "Data Doll MKII",
+      "health": 20,
+      "dialogue": {
+        "intro": "Metrix has sent its enforcer into the Pits to clean up loose ends, and that includes you.",
+        "victory": "The Data Doll sparks and shuts down."
+      },
+      "gear": [
+        "plasma_barrel_shot",
+        "ironrot_gauntlet"
+      ],
+      "cards": {
+        "twintek_charging_station_red": 4,
+        "draw_back_the_hammer_red": 3,
+        "scramble_pulse_red": 3,
+        "fender_bender_red": 3,
+        "blast_rig_red": 3,
+        "metex_yellow": 3,
+        "t_bone_yellow": 3,
+        "dive_through_data_blue": 3,
+        "powder_keg_blue": 3
+      }
+    },
+    "riptide_lurker_of_the_deep": {
+      "name": "Riptide, Lurker of the Deep",
+      "health": 22,
+      "dialogue": {
+        "intro": "The broker of the Emperor's contract lives in the deepest canal. Riptide has set every trap in the water for you.",
+        "victory": "Riptide sinks back into the dark. Whatever he knew about the contract, he takes it with him."
+      },
+      "gear": [
+        "talishar_the_lost_prince",
+        "concealed_sedative",
+        "hope_merchants_hood",
+        "unflinching_foothold",
+        "unyielding_grip"
+      ],
+      "cards": {
+        "battlefront_bastion_red": 2,
+        "chest_puff_red": 2,
+        "crash_down_the_gates_red": 2,
+        "frailty_trap_red": 2,
+        "fyendals_fighting_spirit_red": 2,
+        "inertia_trap_red": 2,
+        "look_tuff_red": 2,
+        "oasis_respite_red": 2,
+        "rally_the_coast_guard_red": 2,
+        "take_cover_red": 2,
+        "tripwire_trap_red": 2,
+        "wounded_bull_red": 2,
+        "wreck_havoc_red": 2,
+        "boulder_trap_yellow": 2,
+        "pendulum_trap_yellow": 1,
+        "pitfall_trap_yellow": 2,
+        "pummel_yellow": 2,
+        "tarpit_trap_yellow": 2,
+        "courageous_crossing_blue": 2,
+        "down_but_not_out_blue": 2,
+        "frail_swingline_blue": 2,
+        "quickening_sand_blue": 2,
+        "right_behind_you_blue": 2,
+        "rockslide_trap_blue": 2
+      }
+    },
+    "maxx_nitro": {
+      "name": "Maxx Nitro, street racer",
+      "health": 12,
+      "dialogue": {
+        "intro": "A street race tears through the lower tiers. Maxx won't let you cross the track until you've raced him.",
+        "victory": "Maxx skids to a stop and waves you across. \"Not bad. Not fast, but not bad.\""
+      },
+      "gear": [
+        "banksy"
+      ],
+      "cards": {
+        "sprocket_rocket_red": 4,
+        "teklonetic_force_field_red": 3,
+        "draw_back_the_hammer_red": 3,
+        "terminator_tank_red": 3,
+        "zoom_in_yellow": 3,
+        "locked_and_loaded_yellow": 3,
+        "dumpster_dive_blue": 3
+      }
+    },
+    "dash": {
+      "name": "Dash in her workshop",
+      "health": 13,
+      "dialogue": {
+        "intro": "Dash is in the middle of an invention, and she wants a live test subject.",
+        "victory": "Dash scribbles a note and waves you out of the workshop."
+      },
+      "gear": [
+        "plasma_barrel_shot",
+        "achilles_accelerator",
+        "blossom_of_spring",
+        "mbrio_base_vizier",
+        "punching_gloves"
+      ],
+      "cards": {
+        "dive_through_data_red": 2,
+        "fender_bender_red": 2,
+        "hyper_driver_red": 1,
+        "jump_start_red": 2,
+        "out_pace_red": 2,
+        "payload_red": 1,
+        "rev_up_red": 2,
+        "scramble_pulse_red": 1,
+        "t_bone_red": 2,
+        "throttle_red": 2,
+        "under_loop_red": 2,
+        "zero_to_sixty_red": 2,
+        "zipper_hit_red": 2,
+        "jump_start_yellow": 1,
+        "penetration_script_yellow": 2,
+        "zero_to_sixty_yellow": 2,
+        "zipper_hit_yellow": 2,
+        "big_bertha_blue": 2,
+        "crankshaft_blue": 2,
+        "t_bone_blue": 2,
+        "teklo_trebuchet_2000_blue": 2,
+        "throttle_blue": 2,
+        "zipper_hit_blue": 2
+      }
+    },
+    "puffin": {
+      "name": "Puffin at the sky docks",
+      "health": 13,
+      "dialogue": {
+        "intro": "A sky pirate has tied up at the docks. She thinks you're from the harbour master.",
+        "victory": "Puffin casts off and drifts away into the smog."
+      },
+      "gear": [
+        "ironrot_helm"
+      ],
+      "cards": {
+        "battalion_barque_red": 4,
+        "dissolving_shield_red": 3,
+        "blast_rig_red": 3,
+        "draw_back_the_hammer_red": 3,
+        "lost_in_transit_yellow": 3,
+        "heavy_artillery_yellow": 3,
+        "pedal_to_the_metal_blue": 3
+      }
+    },
+    "teklovossen": {
+      "name": "Teklovossen's office",
+      "health": 15,
+      "dialogue": {
+        "intro": "Young Teklovossen runs the office above the docks. He doesn't take meetings without a test of strength.",
+        "victory": "Teklovossen adjusts his cuffs. \"My uncle will want to meet you.\""
+      },
+      "gear": [
+        "plasma_barrel_shot"
+      ],
+      "cards": {
+        "spring_a_leak_red": 3,
+        "war_machine_red": 3,
+        "polarity_reversal_script_red": 3,
+        "cogwerx_zeppelin_red": 3,
+        "dive_through_data_yellow": 3,
+        "locked_and_loaded_yellow": 3,
+        "over_loop_blue": 3,
+        "data_link_blue": 3
+      }
+    },
+    "marlynn": {
+      "name": "Marlynn on the gantries",
+      "health": 15,
+      "dialogue": {
+        "intro": "A treasure hunter swings down from the gantries. She's after the same salvage you are.",
+        "victory": "Marlynn pockets a trinket and leaves the salvage to you."
+      },
+      "gear": [
+        "hammerhead_harpoon_cannon"
+      ],
+      "cards": {
+        "king_kraken_harpoon_red": 3,
+        "spire_sniping_red": 3,
+        "heat_seeker_red": 3,
+        "spellbane_trap_red": 3,
+        "infecting_shot_yellow": 3,
+        "hms_marlin_yellow": 3,
+        "pathing_helix_blue": 3,
+        "echoing_trap_blue": 3
+      }
+    },
+    "gravy_bones": {
+      "name": "Gravy Bones, the bone merchant",
+      "health": 16,
+      "dialogue": {
+        "intro": "A bone merchant sells charms made from the drowned. He wants yours.",
+        "victory": "Gravy Bones rattles off into the fog with his wares."
+      },
+      "gear": [
+        "vox_necropolis"
+      ],
+      "cards": {
+        "golden_tipple_red": 3,
+        "cheating_scoundrel_red": 3,
+        "expedition_to_blackwater_strait_red": 3,
+        "submerge_red": 3,
+        "man_overboard_yellow": 3,
+        "restless_bones_yellow": 3,
+        "submerge_blue": 3,
+        "corpse_cover_blue": 3
+      }
+    },
+    "lexi": {
+      "name": "Lexi, storm courier",
+      "health": 16,
+      "dialogue": {
+        "intro": "A storm courier from Isenloft is making her rounds. Your face is on her delivery list.",
+        "victory": "Lexi shrugs and crosses your name off. \"Wrong address.\""
+      },
+      "gear": [
+        "death_dealer",
+        "blossom_of_spring",
+        "bulls_eye_bracers",
+        "glacial_horns"
+      ],
+      "cards": {
+        "arc_bending_red": 2,
+        "arcane_polarity_red": 2,
+        "arctic_incarceration_red": 2,
+        "dazzling_crescendo_red": 2,
+        "entwine_lightning_red": 2,
+        "flowing_stormstrike_red": 2,
+        "lightning_form_red": 2,
+        "lightning_surge_red": 2,
+        "second_strike_red": 2,
+        "snap_shot_red": 2,
+        "swift_shot_red": 2,
+        "take_cover_red": 2,
+        "voltic_impact_red": 2,
+        "weave_lightning_red": 2,
+        "dazzling_crescendo_yellow": 2,
+        "snap_shot_yellow": 2,
+        "winters_bite_yellow": 1,
+        "energy_potion_blue": 2,
+        "heavens_claws_blue": 2,
+        "overcharge_blue": 2,
+        "snap_shot_blue": 2,
+        "winters_bite_blue": 2
+      }
+    },
+    "dash_inventor_extraordinaire": {
+      "name": "Dash, Inventor Extraordinaire",
+      "health": 18,
+      "dialogue": {
+        "intro": "Dash has finished her invention, and now it works.",
+        "victory": "Dash's machine sparks and stalls. She's already planning the next one."
+      },
+      "gear": [
+        "teklo_plasma_pistol",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "scrap_hopper_red": 4,
+        "dumpster_dive_red": 4,
+        "apocalypse_automaton_red": 3,
+        "infuse_alloy_red": 3,
+        "induction_chamber_red": 3,
+        "razzle_dazzle_yellow": 3,
+        "absorption_dome_yellow": 3,
+        "t_bone_blue": 3
+      }
+    },
+    "puffin_hightail": {
+      "name": "Puffin Hightail",
+      "health": 18,
+      "dialogue": {
+        "intro": "Puffin is back with a full crew and a ship's worth of cannons.",
+        "victory": "Puffin's ship limps away from the docks."
+      },
+      "gear": [
+        "ironrot_plate",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "zero_to_sixty_red": 4,
+        "swindlers_grift_red": 4,
+        "perk_up_red": 3,
+        "expedition_to_blackwater_strait_red": 3,
+        "speed_demon_red": 3,
+        "pedal_to_the_metal_yellow": 3,
+        "tough_old_wrench_yellow": 3,
+        "big_bertha_blue": 3
+      }
+    },
+    "marlynn_treasure_hunter": {
+      "name": "Marlynn, Treasure Hunter",
+      "health": 17,
+      "dialogue": {
+        "intro": "Marlynn has found the real treasure: a map to Teklovossen's vaults.",
+        "victory": "Marlynn hands over a corner of the map and disappears."
+      },
+      "gear": [
+        "hammerhead_harpoon_cannon",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "falcon_wing_red": 4,
+        "head_shot_red": 4,
+        "salvage_shot_red": 3,
+        "withering_shot_red": 3,
+        "seek_and_destroy_red": 3,
+        "murkmire_grapnel_yellow": 3,
+        "silver_the_tip_yellow": 3,
+        "head_shot_blue": 3
+      }
+    },
+    "maxx_the_hype_nitro": {
+      "name": "Maxx, the Hype Nitro",
+      "health": 20,
+      "dialogue": {
+        "intro": "The crowd chants for the Hype Nitro. The race final is you against Maxx.",
+        "victory": "Maxx takes his loss with a grin and a bow to the crowd."
+      },
+      "gear": [
+        "banksy",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "goldwing_turbine_red": 4,
+        "hadron_collider_red": 3,
+        "out_pace_red": 3,
+        "cog_in_the_machine_red": 3,
+        "fender_bender_red": 3,
+        "urgent_delivery_yellow": 3,
+        "zipper_hit_yellow": 3,
+        "teklo_pounder_blue": 3,
+        "jump_start_blue": 3
+      }
+    },
+    "gravy_bones_shipwrecked_looter": {
+      "name": "Gravy Bones, Shipwrecked Looter",
+      "health": 20,
+      "dialogue": {
+        "intro": "Gravy Bones has raised a crew of drowned sailors to guard the lower vaults.",
+        "victory": "The drowned crew sinks back into the water."
+      },
+      "gear": [
+        "vox_necropolis",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "tome_of_necrosis_red": 4,
+        "skeletal_puppetry_red": 3,
+        "submerge_red": 3,
+        "swiftwater_sloop_red": 3,
+        "tentacular_toll_red": 3,
+        "man_overboard_yellow": 3,
+        "submerge_yellow": 3,
+        "pilfer_the_wreck_blue": 3,
+        "murderous_rabble_blue": 3
+      }
+    },
+    "lexi_livewire": {
+      "name": "Lexi, Livewire",
+      "health": 20,
+      "dialogue": {
+        "intro": "The courier has called down a storm across the city's rooftops.",
+        "victory": "Lexi rides the storm out over the sea."
+      },
+      "gear": [
+        "voltaire_strike_twice",
+        "ironrot_helm",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "cold_wave_red": 4,
+        "long_shot_red": 3,
+        "frazzle_red": 3,
+        "chilling_icevein_red": 3,
+        "ice_storm_red": 3,
+        "skybound_shot_yellow": 3,
+        "chain_reaction_yellow": 3,
+        "cold_wave_blue": 3,
+        "take_cover_blue": 3
+      }
+    },
+    "oscilio_constella_intelligence": {
+      "name": "Oscilio, Constella Intelligence",
+      "health": 20,
+      "dialogue": {
+        "intro": "A wizard of lightning watches the city from the old observatory. He doesn't let anyone near the tower.",
+        "victory": "Oscilio's storm passes, and the tower stairs are clear."
+      },
+      "gear": [
+        "volzar_the_lightning_rod",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "sigil_of_permafrost_red": 4,
+        "strike_twice_red": 3,
+        "lightning_overload_red": 3,
+        "meteoric_impact_red": 3,
+        "nebula_duality_red": 3,
+        "comet_collision_yellow": 3,
+        "meteoric_impact_yellow": 3,
+        "enion_surge_blue": 3,
+        "tap_lessons_past_blue": 3
+      }
+    },
+    "teklovossen_esteemed_magnate": {
+      "name": "Teklovossen, Esteemed Magnate",
+      "health": 22,
+      "dialogue": {
+        "intro": "At the top of his tower, Teklovossen has everything Metrix could ever sell to Solana. He will sell none of it to you.",
+        "victory": "Teklovossen's tower goes dark. Metrix's bright lights flicker across the whole city."
+      },
+      "gear": [
+        "plasma_barrel_shot",
+        "ironrot_helm",
+        "ironrot_plate",
+        "ironrot_gauntlet",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "expedite_red": 3,
+        "tough_old_wrench_red": 3,
+        "smash_and_grab_red": 3,
+        "backspin_thrust_red": 3,
+        "dissolving_shield_red": 3,
+        "war_machine_red": 3,
+        "absorption_dome_yellow": 3,
+        "junkyard_dogg_yellow": 3,
+        "hydraulic_press_blue": 3,
+        "teklovossens_workshop_blue": 3
+      }
+    },
+    "enigma": {
+      "name": "Enigma at the shrine gate",
+      "health": 12,
+      "dialogue": {
+        "intro": "Enigma guards the shrine gate. She won't let a stranger pass without seeing what they are made of.",
+        "victory": "Enigma lets her shields fade and opens the gate."
+      },
+      "gear": [
+        "cosmo_scroll_of_ancestral_tapestry",
+        "silent_stilettos",
+        "wave_of_reality"
+      ],
+      "cards": {
+        "astral_etchings_red": 2,
+        "chest_puff_red": 2,
+        "moon_chakra_red": 2,
+        "oasis_respite_red": 2,
+        "on_the_horizon_red": 2,
+        "spectral_manifestations_red": 2,
+        "test_of_strength_red": 2,
+        "unmovable_red": 2,
+        "waning_vengeance_red": 2,
+        "waxing_specter_red": 2,
+        "springboard_somersault_yellow": 2,
+        "a_drop_in_the_ocean_blue": 1,
+        "big_blue_sky_blue": 2,
+        "clear_conscience_blue": 2,
+        "fluid_motion_blue": 2,
+        "homage_to_ancestors_blue": 1,
+        "mistborn_protector_blue": 2,
+        "inner_chi_blue": 2,
+        "second_tenet_of_chi_tide_blue": 2,
+        "second_tenet_of_chi_wind_blue": 2,
+        "shimmering_mirage_blue": 2,
+        "spectral_prowler_blue": 2,
+        "unmovable_blue": 2
+      }
+    },
+    "zen": {
+      "name": "Zen on the mountain path",
+      "health": 13,
+      "dialogue": {
+        "intro": "A young monk practises on the mountain path. He wants a sparring partner.",
+        "victory": "Zen bows. \"Your form needs work.\""
+      },
+      "gear": [
+        "tiger_taming_khakkara"
+      ],
+      "cards": {
+        "companion_of_the_claw_red": 4,
+        "wind_chakra_red": 3,
+        "harmony_of_the_hunt_red": 3,
+        "tiger_form_incantation_red": 3,
+        "companion_of_the_claw_yellow": 3,
+        "harmony_of_the_hunt_yellow": 3,
+        "companion_of_the_claw_blue": 3
+      }
+    },
+    "ira_crimson_haze": {
+      "name": "Ira, Crimson Haze",
+      "health": 13,
+      "dialogue": {
+        "intro": "A red mist rolls down the slope, and a ninja steps out of it.",
+        "victory": "Ira vanishes back into the haze."
+      },
+      "gear": [
+        "edge_of_autumn",
+        "blood_scent",
+        "mask_of_the_swarming_claw",
+        "pouncing_paws",
+        "tearing_shuko"
+      ],
+      "cards": {
+        "arcane_polarity_red": 2,
+        "aspect_of_tiger_body_red": 2,
+        "bittering_thorns_red": 2,
+        "blessing_of_qi_red": 2,
+        "bluster_buff_red": 2,
+        "flying_kick_red": 2,
+        "growl_red": 2,
+        "humble_red": 2,
+        "on_the_horizon_red": 1,
+        "pouncing_qi_red": 2,
+        "razor_reflex_red": 1,
+        "reinforce_the_line_red": 2,
+        "scar_for_a_scar_red": 2,
+        "sirens_of_safe_harbor_red": 2,
+        "untamed_red": 2,
+        "sirens_of_safe_harbor_yellow": 2,
+        "tiger_eye_reflex_yellow": 2,
+        "feign_vengeance_blue": 2,
+        "flying_kick_blue": 2,
+        "pouncing_qi_blue": 2,
+        "qi_unleashed_blue": 2,
+        "seek_vengeance_blue": 2,
+        "sirens_of_safe_harbor_blue": 2
+      }
+    },
+    "nuu": {
+      "name": "Nuu in the mist",
+      "health": 15,
+      "dialogue": {
+        "intro": "A figure in the mist offers to guide you. Her price is a fight.",
+        "victory": "Nuu smiles and melts back into the fog."
+      },
+      "gear": [
+        "beckoning_mistblade"
+      ],
+      "cards": {
+        "sirens_call_red": 3,
+        "hiss_red": 3,
+        "intimate_inducement_red": 3,
+        "tide_chakra_red": 3,
+        "tide_chakra_yellow": 3,
+        "venomous_bite_yellow": 3,
+        "hiss_blue": 3,
+        "intimate_inducement_blue": 3
+      }
+    },
+    "yoji_royal_protector": {
+      "name": "Yoji, Royal Protector",
+      "health": 15,
+      "dialogue": {
+        "intro": "The royal protector holds the bridge. Nobody crosses into the temples without his leave.",
+        "victory": "Yoji steps aside. \"The monks will see you now.\""
+      },
+      "gear": [
+        "titans_fist",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "shoot_your_mouth_off_red": 3,
+        "primed_to_fight_red": 3,
+        "clash_of_mountains_red": 3,
+        "debilitate_red": 3,
+        "seismic_stir_yellow": 3,
+        "annexation_of_grandeur_yellow": 3,
+        "crush_confidence_blue": 3,
+        "pint_of_strong_and_stout_blue": 3
+      }
+    },
+    "enigma_new_moon": {
+      "name": "Enigma, New Moon",
+      "health": 16,
+      "dialogue": {
+        "intro": "Under the new moon, Enigma is stronger, and less patient.",
+        "victory": "The moon sets, and Enigma lets you go."
+      },
+      "gear": [
+        "iris_of_reality"
+      ],
+      "cards": {
+        "erode_authority_red": 3,
+        "phantasmal_haze_red": 3,
+        "veiled_intentions_red": 3,
+        "blessing_of_spirits_red": 3,
+        "clear_conscience_yellow": 3,
+        "phantasmal_haze_yellow": 3,
+        "astral_etchings_blue": 3,
+        "phantasmal_haze_blue": 3
+      }
+    },
+    "malice": {
+      "name": "Malice among the graves",
+      "health": 16,
+      "dialogue": {
+        "intro": "A necromancer is raising the dead from the old graveyard.",
+        "victory": "The dead fall still, and Malice retreats into the dark."
+      },
+      "gear": [
+        "ironrot_helm"
+      ],
+      "cards": {
+        "malignant_migration_red": 3,
+        "ominous_toll_red": 3,
+        "shadowrealm_strength_red": 3,
+        "bone_mass_red": 3,
+        "forsaken_strike_yellow": 3,
+        "ominous_toll_yellow": 3,
+        "shadowrealm_solace_blue": 3,
+        "malignant_migration_blue": 3
+      }
+    },
+    "zen_tamer_of_purpose": {
+      "name": "Zen, Tamer of Purpose",
+      "health": 18,
+      "dialogue": {
+        "intro": "The master of the tiger temple has tamed spirits fiercer than you.",
+        "victory": "Zen sheathes his claws and lets you climb on."
+      },
+      "gear": [
+        "tiger_taming_khakkara",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "wind_chakra_red": 4,
+        "harmony_of_the_hunt_red": 4,
+        "tooth_and_claw_red": 3,
+        "tiger_form_incantation_red": 3,
+        "companion_of_the_claw_red": 3,
+        "tiger_form_incantation_yellow": 3,
+        "wind_chakra_yellow": 3,
+        "harmony_of_the_hunt_blue": 3
+      }
+    },
+    "enigma_ledger_of_ancestry": {
+      "name": "Enigma, Ledger of Ancestry",
+      "health": 18,
+      "dialogue": {
+        "intro": "Enigma reads your name from the ledger of ancestors. It isn't the face you're wearing.",
+        "victory": "Enigma closes the ledger. She will keep your secret, for now."
+      },
+      "gear": [
+        "cosmo_scroll_of_ancestral_tapestry",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "erode_authority_red": 4,
+        "astral_etchings_red": 4,
+        "spectral_manifestations_red": 3,
+        "phantasmal_haze_red": 3,
+        "sigil_of_solitude_red": 3,
+        "clear_conscience_yellow": 3,
+        "sigil_of_solitude_yellow": 3,
+        "coalescence_mirage_blue": 3
+      }
+    },
+    "ira_scarlet_revenger": {
+      "name": "Ira, Scarlet Revenger",
+      "health": 20,
+      "dialogue": {
+        "intro": "Ira has come back for revenge, and brought her scarlet blades.",
+        "victory": "Ira wipes her blades and disappears into the trees."
+      },
+      "gear": [
+        "harmonized_kodachi",
+        "harmonized_kodachi",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "recoil_red": 4,
+        "stoke_vengeance_red": 3,
+        "leg_tap_red": 3,
+        "blackout_kick_red": 3,
+        "head_leads_the_tail_red": 3,
+        "rapid_reflex_yellow": 3,
+        "pouncing_qi_yellow": 3,
+        "twin_twisters_blue": 3,
+        "grow_claws_blue": 3
+      }
+    },
+    "pleiades": {
+      "name": "Pleiades on the temple steps",
+      "health": 19,
+      "dialogue": {
+        "intro": "A guardian of the temple steps blocks the way up. She has never been moved.",
+        "victory": "Pleiades steps aside, just once."
+      },
+      "gear": [
+        "shield_beater",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "cries_of_encore_red": 4,
+        "primed_to_fight_red": 3,
+        "crushing_headache_red": 3,
+        "renounce_grandeur_red": 3,
+        "embolden_red": 3,
+        "energy_of_the_audience_yellow": 3,
+        "grind_them_down_yellow": 3,
+        "turning_point_blue": 3,
+        "uplifting_performance_blue": 3
+      }
+    },
+    "malice_domina_of_the_dead": {
+      "name": "Malice, Domina of the Dead",
+      "health": 20,
+      "dialogue": {
+        "intro": "The veil is thin enough for Malice to command whole armies of the dead.",
+        "victory": "The dead crumble to dust. Malice withdraws beyond the veil."
+      },
+      "gear": [
+        "ironrot_helm",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "bone_mass_red": 4,
+        "commit_to_corruption_red": 3,
+        "ominous_toll_red": 3,
+        "acrid_stench_red": 3,
+        "shadowrealm_strength_red": 3,
+        "commit_to_corruption_yellow": 3,
+        "malignant_migration_yellow": 3,
+        "bridge_of_damnation_blue": 3,
+        "bone_mass_blue": 3
+      }
+    },
+    "nuu_alluring_desire": {
+      "name": "Nuu, Alluring Desire",
+      "health": 22,
+      "dialogue": {
+        "intro": "At the summit, Nuu has been waiting. She knows exactly who you are under that face.",
+        "victory": "Nuu sinks back into the mist. Misteria keeps its secrets."
+      },
+      "gear": [
+        "beckoning_mistblade",
+        "graven_call",
+        "ironrot_helm",
+        "ironrot_plate",
+        "ironrot_gauntlet",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "sirens_call_red": 3,
+        "venomous_bite_red": 3,
+        "hiss_red": 3,
+        "tide_chakra_red": 3,
+        "intimate_inducement_red": 3,
+        "spike_with_bloodrot_red": 3,
+        "gorgons_gaze_yellow": 3,
+        "intimate_inducement_yellow": 3,
+        "serpents_kiss_blue": 3,
+        "intimate_inducement_blue": 3
+      }
+    },
+    "oscilio": {
+      "name": "Oscilio in the storm",
+      "health": 12,
+      "dialogue": {
+        "intro": "A wizard calls down lightning on the hilltop. He wants to see if you can stand it.",
+        "victory": "The storm passes, and Oscilio nods you on."
+      },
+      "gear": [
+        "volzar_meteor_storm",
+        "constella_waves",
+        "garland_of_spring",
+        "twinkle_toes",
+        "voltic_vanguard"
+      ],
+      "cards": {
+        "arc_ramp_red": 1,
+        "arcane_polarity_red": 2,
+        "cloud_cover_red": 2,
+        "comet_collision_red": 2,
+        "comet_storm_shock_red": 2,
+        "core_reaction_red": 2,
+        "cosmic_flare_red": 1,
+        "electrostatic_discharge_red": 2,
+        "entwine_lightning_red": 2,
+        "flash_bolt_red": 2,
+        "flittering_charge_red": 2,
+        "flittering_forcefield_red": 1,
+        "fyendals_fighting_spirit_red": 1,
+        "lightning_press_red": 2,
+        "lightning_surge_red": 2,
+        "meteoric_impact_red": 2,
+        "ravenous_rabble_red": 2,
+        "scar_for_a_scar_red": 2,
+        "second_strike_red": 2,
+        "snatch_red": 2,
+        "strike_twice_red": 2,
+        "voltic_veil_red": 2,
+        "constella_contemplation_yellow": 2,
+        "constella_uplift_yellow": 2,
+        "sigil_of_lightning_blue": 1,
+        "starlight_road_blue": 2
+      }
+    },
+    "verdance": {
+      "name": "Verdance in the rose garden",
+      "health": 13,
+      "dialogue": {
+        "intro": "The rose garden has a keeper, and she does not like strangers among her flowers.",
+        "victory": "Verdance waves you through her garden."
+      },
+      "gear": [
+        "staff_of_verdant_shoots"
+      ],
+      "cards": {
+        "sowing_thorns_red": 4,
+        "light_up_the_leaves_red": 3,
+        "sap_red": 3,
+        "dampen_red": 3,
+        "zap_yellow": 3,
+        "aether_quickening_yellow": 3,
+        "painful_premonition_blue": 3
+      }
+    },
+    "florian": {
+      "name": "Florian in the rotwood",
+      "health": 13,
+      "dialogue": {
+        "intro": "The rotwood grows around you. Florian means for you to stay.",
+        "victory": "The rotwood falls back, and Florian lets you go."
+      },
+      "gear": [
+        "nebula_blade",
+        "garland_of_spring",
+        "helm_of_lignum_vitae",
+        "unyielding_grip",
+        "well_grounded"
+      ],
+      "cards": {
+        "amplify_the_arknight_red": 2,
+        "arcane_polarity_red": 2,
+        "arcane_seeds_life_red": 2,
+        "autumns_touch_red": 2,
+        "chorus_of_rotwood_red": 2,
+        "colors_of_aria_red": 2,
+        "fyendals_fighting_spirit_red": 1,
+        "harvest_season_red": 2,
+        "on_the_horizon_red": 2,
+        "read_the_runes_red": 2,
+        "reduce_to_runechant_red": 2,
+        "rootbound_carapace_red": 2,
+        "runeblood_incantation_red": 2,
+        "sigil_of_suffering_red": 2,
+        "autumns_touch_yellow": 2,
+        "reduce_to_runechant_yellow": 2,
+        "rootbound_carapace_yellow": 2,
+        "amplify_the_arknight_blue": 2,
+        "autumns_touch_blue": 2,
+        "destructive_tendencies_blue": 1,
+        "fruits_of_the_forest_blue": 2,
+        "oath_of_the_arknight_blue": 2,
+        "sigil_of_silphidae_blue": 2
+      }
+    },
+    "briar": {
+      "name": "Briar at the thorn gate",
+      "health": 15,
+      "dialogue": {
+        "intro": "Briar guards the thorn gate. Earth and lightning answer to her.",
+        "victory": "Briar opens the thorns to let you pass."
+      },
+      "gear": [
+        "star_fall",
+        "garland_of_spring",
+        "swiftstrike_bracers"
+      ],
+      "cards": {
+        "arcane_polarity_red": 2,
+        "arcane_seeds_life_red": 2,
+        "arcanic_shockwave_red": 2,
+        "burn_up_shock_red": 2,
+        "entwine_lightning_red": 2,
+        "lightning_press_red": 2,
+        "lightning_surge_red": 2,
+        "nimblism_red": 2,
+        "path_of_same_ends_red": 2,
+        "quick_succession_red": 2,
+        "ravenous_rabble_red": 2,
+        "rush_of_power_red": 2,
+        "scar_for_a_scar_red": 2,
+        "second_strike_red": 2,
+        "sigil_of_suffering_red": 2,
+        "snatch_red": 2,
+        "sprout_strength_red": 2,
+        "stinging_sprite_red": 2,
+        "weave_lightning_red": 2,
+        "quick_succession_yellow": 2
+      }
+    },
+    "aurora": {
+      "name": "Aurora on the hilltop",
+      "health": 15,
+      "dialogue": {
+        "intro": "Aurora stands on the hilltop, sword raised to the storm.",
+        "victory": "Aurora lowers her sword. \"The storm favours you today.\""
+      },
+      "gear": [
+        "star_fall",
+        "beckoning_haunt",
+        "blossom_of_spring",
+        "flash_of_brilliance",
+        "twinkle_toes"
+      ],
+      "cards": {
+        "arcane_polarity_red": 1,
+        "arcanic_shockwave_red": 2,
+        "burn_up_shock_red": 2,
+        "cloud_cover_red": 2,
+        "electrostatic_discharge_red": 2,
+        "entwine_lightning_red": 2,
+        "fyendals_fighting_spirit_red": 2,
+        "jack_be_quick_red": 1,
+        "lightning_surge_red": 2,
+        "nimblism_red": 2,
+        "path_of_same_ends_red": 2,
+        "ravenous_rabble_red": 2,
+        "rush_of_power_red": 2,
+        "scar_for_a_scar_red": 2,
+        "second_strike_red": 2,
+        "snatch_red": 2,
+        "stinging_sprite_red": 2,
+        "visionary_of_orbits_red": 1,
+        "weave_lightning_red": 2,
+        "quick_succession_yellow": 2,
+        "sigil_of_voltaris_blue": 2,
+        "stinging_sprite_blue": 2,
+        "voltbound_duality_blue": 1
+      }
+    },
+    "zyggy": {
+      "name": "Zyggy under the stars",
+      "health": 16,
+      "dialogue": {
+        "intro": "A star has fallen into the valley, and Zyggy is guarding it.",
+        "victory": "Zyggy lets you see the fallen star before you leave."
+      },
+      "gear": [
+        "luminaris"
+      ],
+      "cards": {
+        "blink_of_an_eye_red": 3,
+        "shattering_flowtide_red": 3,
+        "cosmic_duality_red": 3,
+        "ebbing_arcstride_red": 3,
+        "pulsing_cardia_yellow": 3,
+        "polarus_pulse_ray_yellow": 3,
+        "pulsing_cardia_blue": 3,
+        "polarus_pulse_ray_blue": 3
+      }
+    },
+    "oscilio_scion_of_the_third_age": {
+      "name": "Oscilio, Scion of the Third Age",
+      "health": 16,
+      "dialogue": {
+        "intro": "The scion of the storm has heard about you. He wants a demonstration.",
+        "victory": "Oscilio is satisfied, and lets you go."
+      },
+      "gear": [
+        "seerstone"
+      ],
+      "cards": {
+        "meteoric_impact_red": 3,
+        "comet_collision_red": 3,
+        "tap_lessons_past_red": 3,
+        "enion_surge_red": 3,
+        "arc_ramp_yellow": 3,
+        "nebula_duality_yellow": 3,
+        "nebula_duality_blue": 3,
+        "meteoric_impact_blue": 3
+      }
+    },
+    "verdance_thorn_of_the_rose": {
+      "name": "Verdance, Thorn of the Rose",
+      "health": 18,
+      "dialogue": {
+        "intro": "Verdance has grown thorns since you last met.",
+        "victory": "Verdance lets her thorns wither."
+      },
+      "gear": [
+        "staff_of_verdant_shoots",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "light_up_the_leaves_red": 4,
+        "sowing_thorns_red": 4,
+        "photon_splicing_red": 3,
+        "aether_flare_red": 3,
+        "aether_dart_red": 3,
+        "read_the_ripples_yellow": 3,
+        "cindering_foresight_yellow": 3,
+        "pry_blue": 3
+      }
+    },
+    "briar_warden_of_thorns": {
+      "name": "Briar, Warden of Thorns",
+      "health": 18,
+      "dialogue": {
+        "intro": "The warden's thicket closes around you.",
+        "victory": "The thicket parts. Briar watches you go."
+      },
+      "gear": [
+        "rosetta_thorn",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "stunning_swipe_red": 4,
+        "blossoming_spellblade_red": 4,
+        "quick_succession_red": 3,
+        "bramble_spark_red": 3,
+        "mercurial_skies_red": 3,
+        "rush_of_power_yellow": 3,
+        "electryn_mindmeld_yellow": 3,
+        "stinging_sprite_blue": 3
+      }
+    },
+    "aurora_shooting_star": {
+      "name": "Aurora, Shooting Star",
+      "health": 17,
+      "dialogue": {
+        "intro": "Aurora streaks across the sky and lands in front of you.",
+        "victory": "Aurora takes off again, leaving a trail of light."
+      },
+      "gear": [
+        "star_fall",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "mercurial_skies_red": 4,
+        "quick_succession_red": 4,
+        "destructive_fleetfoot_red": 3,
+        "verdant_tide_red": 3,
+        "stinging_sprite_red": 3,
+        "inspire_lightning_yellow": 3,
+        "electryn_mindmeld_yellow": 3,
+        "rites_of_lightning_blue": 3
+      }
+    },
+    "zyggy_starlight": {
+      "name": "Zyggy, Starlight",
+      "health": 20,
+      "dialogue": {
+        "intro": "Zyggy has gathered the light of a hundred fallen stars.",
+        "victory": "The starlight fades, and Zyggy lets you climb on."
+      },
+      "gear": [
+        "luminaris",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "blink_of_an_eye_red": 4,
+        "pulsing_cardia_red": 3,
+        "fraying_lifeforce_red": 3,
+        "scattering_conflux_red": 3,
+        "polarus_pulse_ray_red": 3,
+        "polarus_pulse_ray_yellow": 3,
+        "pulsing_cardia_yellow": 3,
+        "shattering_flowtide_blue": 3,
+        "ebbing_arcstride_blue": 3
+      }
+    },
+    "oscilio_forked_continuum": {
+      "name": "Oscilio, Forked Continuum",
+      "health": 20,
+      "dialogue": {
+        "intro": "The storm forks around Oscilio. He is in two places at once.",
+        "victory": "The storm closes, and only one Oscilio is left."
+      },
+      "gear": [
+        "volzar_the_lightning_rod",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "meteoric_impact_red": 4,
+        "lightning_overload_red": 3,
+        "comet_collision_red": 3,
+        "nebula_duality_red": 3,
+        "tap_lessons_past_red": 3,
+        "meteoric_impact_yellow": 3,
+        "lightning_overload_yellow": 3,
+        "meteoric_impact_blue": 3,
+        "tap_lessons_past_blue": 3
+      }
+    },
+    "bravo_star_of_the_show": {
+      "name": "Bravo, Star of the Show",
+      "health": 20,
+      "dialogue": {
+        "intro": "A travelling show has come to Aria, and its star wants a challenger.",
+        "victory": "Bravo takes a bow. The crowd cheers you on your way."
+      },
+      "gear": [
+        "anothos",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "oaken_old_red": 4,
+        "strength_of_sequoia_red": 3,
+        "biting_gale_red": 3,
+        "turn_timber_red": 3,
+        "glacial_footsteps_red": 3,
+        "mulch_yellow": 3,
+        "glacial_footsteps_yellow": 3,
+        "emerging_avalanche_blue": 3,
+        "snow_under_blue": 3
+      }
+    },
+    "aurora_legacy_of_tempest": {
+      "name": "Aurora, Legacy of Tempest",
+      "health": 20,
+      "dialogue": {
+        "intro": "The tempest has a champion, and she is waiting for you.",
+        "victory": "The tempest blows itself out."
+      },
+      "gear": [
+        "star_fall",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "tempestuous_kiss_red": 4,
+        "singeing_flowstride_red": 3,
+        "stunning_swipe_red": 3,
+        "voltbound_duality_red": 3,
+        "path_of_same_ends_red": 3,
+        "electryn_mindmeld_yellow": 3,
+        "voltbound_duality_yellow": 3,
+        "voltbound_duality_blue": 3,
+        "stinging_sprite_blue": 3
+      }
+    },
+    "oldhim_grandfather_of_eternity": {
+      "name": "Oldhim, Grandfather of Eternity",
+      "health": 22,
+      "dialogue": {
+        "intro": "At the edge of the ice, Oldhim has stood for longer than anyone remembers. He will judge whether Aria's powers go to Solana.",
+        "victory": "Oldhim steps aside, and the ice cracks open to the south."
+      },
+      "gear": [
+        "sledge_of_anvilheim"
+      ],
+      "cards": {
+        "arcane_polarity_red": 2,
+        "colors_of_aria_red": 2,
+        "disenchantment_of_the_old_ones_red": 2,
+        "glacial_footsteps_red": 2,
+        "oasis_respite_red": 2,
+        "rootbound_carapace_red": 2,
+        "staunch_response_red": 2,
+        "clash_of_arms_yellow": 2,
+        "clash_of_chests_yellow": 2,
+        "clash_of_heads_yellow": 2,
+        "clash_of_legs_yellow": 2,
+        "clash_of_shields_yellow": 2,
+        "autumns_touch_blue": 2,
+        "debilitate_blue": 2,
+        "disable_blue": 2,
+        "fertile_ground_blue": 2,
+        "fruits_of_the_forest_blue": 2,
+        "glacial_footsteps_blue": 2,
+        "grind_them_down_blue": 2,
+        "thunder_quake_blue": 2,
+        "winters_grasp_blue": 2
+      }
+    },
+    "viserai": {
+      "name": "Viserai at the gate",
+      "health": 12,
+      "dialogue": {
+        "intro": "A runeblade guards the outer gate. He has seen many spies.",
+        "victory": "Viserai lets you pass. He has bigger worries."
+      },
+      "gear": [
+        "nebula_blade"
+      ],
+      "cards": {
+        "malefic_incantation_red": 4,
+        "swarming_gloomveil_red": 3,
+        "shrill_of_skullform_red": 3,
+        "caress_of_the_reaper_red": 3,
+        "arcanic_cunning_yellow": 3,
+        "runic_fellingsong_yellow": 3,
+        "runic_disposition_blue": 3
+      }
+    },
+    "vynnset": {
+      "name": "Vynnset in the cloister",
+      "health": 13,
+      "dialogue": {
+        "intro": "Vynnset prowls the cloister, hungry for souls.",
+        "victory": "Vynnset slinks back into the shadows."
+      },
+      "gear": [
+        "scepter_of_pain",
+        "beckoning_haunt",
+        "bloodied_oval",
+        "garland_of_spring",
+        "hope_merchants_hood",
+        "sutcliffes_suede_hides"
+      ],
+      "cards": {
+        "beseech_the_demigon_red": 2,
+        "deathly_delight_red": 2,
+        "deathly_wail_red": 2,
+        "envelop_in_darkness_red": 2,
+        "fasting_carcass_red": 2,
+        "malefic_incantation_red": 2,
+        "otherworldly_sins_red": 2,
+        "pull_from_beyond_red": 1,
+        "pummel_red": 2,
+        "putrid_stirrings_red": 2,
+        "reduce_to_runechant_red": 2,
+        "runeblood_incantation_red": 2,
+        "deathly_wail_yellow": 2,
+        "malefic_incantation_blue": 2,
+        "promise_of_power_yellow": 2,
+        "pummel_yellow": 1,
+        "reduce_to_runechant_yellow": 2,
+        "deathly_wail_blue": 2,
+        "deep_recesses_of_existence_blue": 1,
+        "oath_of_the_arknight_blue": 2,
+        "timesnap_potion_blue": 1
+      }
+    },
+    "levia": {
+      "name": "Levia in the feeding pits",
+      "health": 13,
+      "dialogue": {
+        "intro": "The feeding pits belong to Levia, and she is always hungry.",
+        "victory": "Levia goes back to her feast."
+      },
+      "gear": [
+        "hell_hammer",
+        "buzzard_helm",
+        "embraforged_gauntlet",
+        "hooves_of_the_shadowbeast",
+        "predatory_plating"
+      ],
+      "cards": {
+        "boneyard_marauder_red": 2,
+        "cleave_the_heavens_red": 2,
+        "countdown_to_extinction_red": 2,
+        "dam_the_shadowake_red": 2,
+        "dread_screamer_red": 2,
+        "endless_maw_red": 2,
+        "feasting_shadowbeast_red": 2,
+        "feeding_frenzy_red": 2,
+        "graveling_growl_red": 2,
+        "test_of_agility_red": 1,
+        "vigorous_smashup_red": 2,
+        "agile_windup_yellow": 2,
+        "consuming_strength_yellow": 1,
+        "dread_screamer_yellow": 1,
+        "engulfing_shadows_yellow": 2,
+        "graveling_growl_yellow": 2,
+        "vigorous_smashup_yellow": 2,
+        "clash_of_agility_blue": 1,
+        "cleave_the_heavens_blue": 2,
+        "deadwood_rumbler_blue": 2,
+        "dread_screamer_blue": 2,
+        "goremass_summoning_blue": 2,
+        "smashback_alehorn_blue": 2,
+        "soul_harvest_blue": 1,
+        "vigorous_smashup_blue": 2,
+        "wrecker_romp_blue": 2
+      }
+    },
+    "viserai_between_worlds": {
+      "name": "Viserai, Between Worlds",
+      "health": 15,
+      "dialogue": {
+        "intro": "In the hall between worlds, Viserai is neither here nor there.",
+        "victory": "Viserai drifts back into the other world."
+      },
+      "gear": [
+        "reaping_blade"
+      ],
+      "cards": {
+        "eloquent_eulogy_red": 3,
+        "unhallowed_rites_red": 3,
+        "otherworldly_sins_red": 3,
+        "deathly_wail_red": 3,
+        "enshrine_sin_yellow": 3,
+        "bounding_demigon_yellow": 3,
+        "otherworldly_sins_blue": 3,
+        "rift_bind_blue": 3
+      }
+    },
+    "lyath_goldmane": {
+      "name": "Lyath Goldmane",
+      "health": 15,
+      "dialogue": {
+        "intro": "The Reviled barracks are run by Lyath. He welcomes nobody.",
+        "victory": "Lyath shrugs and goes back to his drills."
+      },
+      "gear": [
+        "lionclaw_maul",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "test_of_iron_grip_red": 3,
+        "crush_confidence_red": 3,
+        "command_respect_red": 3,
+        "mangle_red": 3,
+        "truth_or_trickery_yellow": 3,
+        "spew_obscenities_yellow": 3,
+        "two_steps_ahead_blue": 3,
+        "thump_blue": 3
+      }
+    },
+    "boltyn": {
+      "name": "Boltyn leading the charge",
+      "health": 16,
+      "dialogue": {
+        "intro": "Boltyn leads Light's charge through the breach. To him, everyone inside is the enemy.",
+        "victory": "Boltyn charges past, deeper into the Demonastery."
+      },
+      "gear": [
+        "raydn_duskbane"
+      ],
+      "cards": {
+        "beaming_bravado_red": 3,
+        "v_for_valor_red": 3,
+        "glaring_impact_red": 3,
+        "resounding_courage_red": 3,
+        "roaring_beam_yellow": 3,
+        "engulfing_light_yellow": 3,
+        "express_lightning_blue": 3,
+        "glaring_impact_blue": 3
+      }
+    },
+    "prism_advent_of_thrones": {
+      "name": "Prism, Advent of Thrones",
+      "health": 16,
+      "dialogue": {
+        "intro": "The heralds of Light gather around Prism. They mistake you for a cultist.",
+        "victory": "Prism calls her heralds back. \"Go, then.\""
+      },
+      "gear": [
+        "luminaris"
+      ],
+      "cards": {
+        "herald_of_rebirth_red": 3,
+        "herald_of_tenacity_red": 3,
+        "herald_of_triumph_red": 3,
+        "herald_of_sekem_red": 3,
+        "wartune_herald_yellow": 3,
+        "herald_of_triumph_yellow": 3,
+        "herald_of_rebirth_blue": 3,
+        "herald_of_triumph_blue": 3
+      }
+    },
+    "viserai_the_forsaken": {
+      "name": "Viserai, the Forsaken",
+      "health": 18,
+      "dialogue": {
+        "intro": "In the forsaken crypt, Viserai has given himself wholly to the Shadow.",
+        "victory": "Viserai sinks into the crypt floor."
+      },
+      "gear": [
+        "reaping_blade",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "embrace_ursur_red": 4,
+        "demonbound_gloomblade_red": 4,
+        "requiem_for_the_damned_red": 3,
+        "putrid_stirrings_red": 3,
+        "shadowake_gloomblade_red": 3,
+        "vexing_gloomblade_yellow": 3,
+        "promise_of_power_yellow": 3,
+        "demonbound_gloomblade_blue": 3
+      }
+    },
+    "vynnset_iron_maiden": {
+      "name": "Vynnset, Iron Maiden",
+      "health": 18,
+      "dialogue": {
+        "intro": "The iron chambers hold Vynnset at her most terrible.",
+        "victory": "The iron chambers fall silent."
+      },
+      "gear": [
+        "flail_of_agony",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "seeping_shadows_red": 4,
+        "widespread_ruin_red": 4,
+        "bounding_demigon_red": 3,
+        "funeral_moon_red": 3,
+        "deathly_wail_red": 3,
+        "dimenxxional_gateway_yellow": 3,
+        "bloodfrenzy_gloomblade_yellow": 3,
+        "embrace_ursur_blue": 3
+      }
+    },
+    "lyath_goldmane_vile_savant": {
+      "name": "Lyath Goldmane, Vile Savant",
+      "health": 17,
+      "dialogue": {
+        "intro": "The vile savant wants a new subject for his experiments.",
+        "victory": "Lyath slams his laboratory door behind you."
+      },
+      "gear": [
+        "lionclaw_maul",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "story_beats_red": 4,
+        "staunch_response_red": 4,
+        "crush_confidence_red": 3,
+        "disenchantment_of_the_old_ones_red": 3,
+        "cartilage_crush_red": 3,
+        "spew_obscenities_yellow": 3,
+        "truth_or_trickery_yellow": 3,
+        "two_steps_ahead_blue": 3
+      }
+    },
+    "ser_boltyn_breaker_of_dawn": {
+      "name": "Ser Boltyn, Breaker of Dawn",
+      "health": 20,
+      "dialogue": {
+        "intro": "The dawn assault breaks over the Demonastery, led by Ser Boltyn.",
+        "victory": "Boltyn's assault rolls on past you."
+      },
+      "gear": [
+        "raydn_duskbane",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "v_for_valor_red": 4,
+        "cross_the_line_red": 3,
+        "express_lightning_red": 3,
+        "glaring_impact_red": 3,
+        "bravery_of_the_blade_red": 3,
+        "cross_the_line_yellow": 3,
+        "prayer_of_bellona_yellow": 3,
+        "beaming_bravado_blue": 3,
+        "express_lightning_blue": 3
+      }
+    },
+    "prism_awakener_of_sol": {
+      "name": "Prism, Awakener of Sol",
+      "health": 20,
+      "dialogue": {
+        "intro": "Sol's awakener fills the hall with blinding light.",
+        "victory": "The light fades, and Prism moves on."
+      },
+      "gear": [
+        "luminaris",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "herald_of_ravages_red": 4,
+        "herald_of_sekem_red": 3,
+        "wartune_herald_red": 3,
+        "herald_of_triumph_red": 3,
+        "herald_of_protection_red": 3,
+        "war_cry_of_themis_yellow": 3,
+        "herald_of_rebirth_yellow": 3,
+        "herald_of_triumph_blue": 3,
+        "herald_of_tenacity_blue": 3
+      }
+    },
+    "baalghor_omen_of_the_end": {
+      "name": "Baal'ghor, Omen of the End",
+      "health": 20,
+      "dialogue": {
+        "intro": "Something has woken beneath the Demonastery. Baal'ghor is the end of all things.",
+        "victory": "Baal'ghor sinks back into the depths. It will wake again."
+      },
+      "gear": [
+        "ironrot_helm",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "shadowrealm_strength_red": 4,
+        "putrid_stirrings_red": 3,
+        "requiem_for_the_damned_red": 3,
+        "bloodsong_gloomblade_red": 3,
+        "deathly_delight_red": 3,
+        "vexing_gloomblade_yellow": 3,
+        "acrid_stench_yellow": 3,
+        "bridge_of_damnation_blue": 3,
+        "rip_through_reality_blue": 3
+      }
+    },
+    "viserai_rune_blood": {
+      "name": "Viserai, Rune Blood",
+      "health": 20,
+      "dialogue": {
+        "intro": "The trail of rune blood leads to Viserai at his most powerful.",
+        "victory": "The runes on the floor go dark."
+      },
+      "gear": [
+        "nebula_blade",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "runic_fellingsong_red": 4,
+        "amplify_the_arknight_red": 3,
+        "runerager_swarm_red": 3,
+        "sky_fire_lanterns_red": 3,
+        "consuming_volition_red": 3,
+        "runic_fellingsong_yellow": 3,
+        "deadwood_dirge_yellow": 3,
+        "drowning_dire_blue": 3,
+        "drawn_to_the_dark_dimension_blue": 3
+      }
+    },
+    "chane_bound_by_shadow": {
+      "name": "Chane, Bound by Shadow",
+      "health": 22,
+      "dialogue": {
+        "intro": "Chane waits at the heart of the Demonastery. He has been expecting you since you crossed the gate.",
+        "victory": "Chane falls back into the darkness. The Demonastery shakes around you."
+      },
+      "gear": [
+        "galaxxi_black",
+        "ironrot_helm",
+        "ironrot_plate",
+        "ironrot_gauntlet",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "bloodfrenzy_gloomblade_red": 3,
+        "widespread_ruin_red": 3,
+        "enshrine_sin_red": 3,
+        "bloodsong_gloomblade_red": 3,
+        "eloquent_eulogy_red": 3,
+        "otherworldly_sins_red": 3,
+        "rifted_torment_yellow": 3,
+        "dimenxxional_crossroads_yellow": 3,
+        "otherworldly_sins_blue": 3,
+        "deathly_delight_blue": 3
+      }
+    },
+    "rogue150": {
+      "name": "Ursur, the Soul Reaper",
+      "health": 18,
+      "intellect": 4,
+      "class": "Runeblade",
+      "traits": [
+        "Shadow",
+        "Demon"
+      ],
+      "rules": "Your first attack each turn gets +2 power if the defending hero has 3 or more cards in their graveyard.",
+      "art": "ursur_the_soul_reaper",
+      "dialogue": {
+        "intro": "A demon stalks the burning fields, reaping the souls of the fallen.",
+        "victory": "Ursur sinks back into the shadow it came from."
+      },
+      "gear": [],
+      "cards": {
+        "bloodfrenzy_gloomblade_red": 3,
+        "shadowake_gloomblade_red": 3,
+        "soul_reaping_red": 2,
+        "deathly_wail_red": 2,
+        "vexing_gloomblade_blue": 3,
+        "bounding_demigon_red": 3,
+        "bloodfrenzy_gloomblade_yellow": 3,
+        "murmuring_gloomblade_yellow": 3,
+        "embrace_ursur_blue": 3,
+        "murmuring_gloomblade_red": 3,
+        "shadowake_gloomblade_blue": 2
+      }
+    },
+    "rogue151": {
+      "name": "Bellona, Archangel of War",
+      "health": 22,
+      "intellect": 4,
+      "class": "Warrior",
+      "traits": [
+        "Light",
+        "Angel"
+      ],
+      "rules": "Your first attack each turn gets go again.",
+      "art": "bellona_archangel_of_war",
+      "dialogue": {
+        "intro": "An archangel descends over Solana’s walls. She will not let a stranger fight for Solana untested.",
+        "victory": "Bellona lowers her sword and rises back into the light."
+      },
+      "gear": [
+        "beaming_blade"
+      ],
+      "cards": {
+        "bolt_of_courage_red": 3,
+        "express_lightning_red": 3,
+        "glaring_impact_red": 3,
+        "beaming_bravado_red": 2,
+        "take_flight_blue": 3,
+        "bravery_of_the_blade_red": 3,
+        "take_flight_red": 3,
+        "battlefield_blitz_blue": 3,
+        "bolt_of_courage_yellow": 3,
+        "battlefield_blitz_yellow": 3,
+        "take_flight_yellow": 1
+      }
+    },
+    "rogue152": {
+      "name": "Nasreth, the Soul Harrower",
+      "health": 18,
+      "intellect": 4,
+      "class": "Runeblade",
+      "traits": [
+        "Shadow",
+        "Demon"
+      ],
+      "rules": "When your attack hits a hero, they banish a random card from their hand.",
+      "art": "nasreth_the_soul_harrower",
+      "dialogue": {
+        "intro": "A demon harrows the souls kept in the cloister. It turns its hunger on you.",
+        "victory": "Nasreth fades into the cloister walls."
+      },
+      "gear": [],
+      "cards": {
+        "rift_bind_red": 3,
+        "putrid_stirrings_red": 3,
+        "funeral_moon_red": 2,
+        "unhallowed_rites_yellow": 3,
+        "plundersong_gloomblade_red": 3,
+        "bounding_demigon_red": 3,
+        "vexing_gloomblade_blue": 3,
+        "vexing_gloomblade_yellow": 3,
+        "murmuring_gloomblade_blue": 3,
+        "sinspeaker_gloomblade_red": 3,
+        "widespread_ruin_red": 1
+      }
+    },
+    "rogue153": {
+      "name": "Blasmophet, Levia Consumed",
+      "health": 24,
+      "intellect": 4,
+      "class": "Brute",
+      "traits": [
+        "Shadow",
+        "Demon"
+      ],
+      "rules": "Your attacks with 6 or more power have dominate.",
+      "art": "blasmophet_levia_consumed",
+      "dialogue": {
+        "intro": "Levia is gone. Only Blasmophet remains, and it is starving.",
+        "victory": "Blasmophet sinks back into the pit, still hungry."
+      },
+      "gear": [
+        "hexagore_the_death_hydra"
+      ],
+      "cards": {
+        "feeding_frenzy_red": 3,
+        "gorging_shadowbeast_red": 3,
+        "satiate_bloodthirst_red": 3,
+        "shadow_of_blasmophet_red": 2,
+        "hellbound_assault_red": 2,
+        "endless_maw_yellow": 3,
+        "deadwood_rumbler_yellow": 3,
+        "dread_screamer_yellow": 3,
+        "battlefield_breaker_red": 3,
+        "shaden_death_hydra_yellow": 3,
+        "endless_maw_blue": 2
+      }
+    },
+    "rogue154": {
+      "name": "Vynserakai",
+      "health": 18,
+      "intellect": 4,
+      "class": "Ninja",
+      "traits": [
+        "Draconic",
+        "Dragon"
+      ],
+      "rules": "The first time each turn your attack hits a hero, deal 3 arcane damage to them.",
+      "art": "vynserakai",
+      "dialogue": {
+        "intro": "The Emperor’s fall has woken the old dragon of the caldera.",
+        "victory": "Vynserakai flies back into the smoke of the mountain."
+      },
+      "gear": [
+        "searing_emberblade"
+      ],
+      "cards": {
+        "lava_burst_red": 2,
+        "ignite_red": 2,
+        "blaze_headlong_red": 3,
+        "brand_with_cinderclaw_red": 3,
+        "cinderskin_devotion_yellow": 3,
+        "brand_with_cinderclaw_blue": 3,
+        "engulfing_flamewave_blue": 3,
+        "soaring_strike_blue": 3,
+        "soaring_strike_red": 3,
+        "soaring_strike_yellow": 3,
+        "mounting_anger_blue": 2
+      }
+    },
+    "rogue155": {
+      "name": "Dracona Optimai",
+      "health": 24,
+      "intellect": 4,
+      "class": "Illusionist",
+      "traits": [
+        "Draconic",
+        "Dragon"
+      ],
+      "rules": "At the start of your turn, reveal the top 3 cards of your deck. Deal 1 arcane damage to the opposing hero for each red card revealed.",
+      "art": "dracona_optimai",
+      "dialogue": {
+        "intro": "Dracona Optimai, greatest of the dragons, has come to see who rules Volcor now.",
+        "victory": "The great dragon spreads its wings and leaves Volcor to its war."
+      },
+      "gear": [
+        "storm_of_sandikai"
+      ],
+      "cards": {
+        "dunebreaker_cenipai_red": 3,
+        "blaze_headlong_red": 3,
+        "rake_the_embers_red": 2,
+        "ravenous_rabble_red": 2,
+        "embermaw_cenipai_red": 3,
+        "dustup_red": 3,
+        "billowing_mirage_red": 3,
+        "sweeping_blow_red": 3,
+        "invoke_nekria_red": 3,
+        "invoke_dracona_optimai_red": 3,
+        "invoke_yendurai_red": 2
+      }
+    },
+    "rogue156": {
+      "name": "The Jade Tiger",
+      "health": 18,
+      "intellect": 4,
+      "class": "Ninja",
+      "traits": [
+        "Mystic"
+      ],
+      "rules": "At the start of your turn, put a Crouching Tiger into your hand. Your Crouching Tigers get +1 power.",
+      "art": "sacred_art_jade_tiger_domain_blue",
+      "dialogue": {
+        "intro": "A great tiger spirit prowls the temple grounds. Lesser tigers follow at its heels.",
+        "victory": "The Jade Tiger fades back into the mist, its cubs with it."
+      },
+      "gear": [
+        "tiger_taming_khakkara"
+      ],
+      "cards": {
+        "tiger_form_incantation_red": 3,
+        "harmony_of_the_hunt_red": 3,
+        "companion_of_the_claw_red": 3,
+        "aspect_of_tiger_body_red": 2,
+        "sacred_art_jade_tiger_domain_blue": 2,
+        "tooth_and_claw_red": 2,
+        "harmony_of_the_hunt_yellow": 3,
+        "harmony_of_the_hunt_blue": 3,
+        "companion_of_the_claw_yellow": 3,
+        "companion_of_the_claw_blue": 3,
+        "tiger_form_incantation_blue": 3
+      }
+    },
+    "rogue157": {
+      "name": "Spectral Miragai",
+      "health": 22,
+      "intellect": 4,
+      "class": "Illusionist",
+      "traits": [
+        "Mystic"
+      ],
+      "rules": "At the start of your turn, create a Spectral Shield token. Your first attack each turn gets +1 power for each Spectral Shield you control, up to 3.",
+      "art": "manifestation_of_miragai_blue",
+      "dialogue": {
+        "intro": "A dragon made of mist and memory coils around the mountain. It is not quite alive, and not quite gone.",
+        "victory": "The spectral dragon dissolves into the mist."
+      },
+      "gear": [
+        "cosmo_scroll_of_ancestral_tapestry"
+      ],
+      "cards": {
+        "manifestation_of_miragai_blue": 3,
+        "spectral_prowler_red": 3,
+        "spectral_rider_red": 3,
+        "waxing_specter_red": 2,
+        "shimmering_specter_red": 2,
+        "phantasmal_haze_red": 2,
+        "haze_shelter_blue": 3,
+        "waxing_specter_yellow": 3,
+        "sacred_art_immortal_lunar_shrine_blue": 3,
+        "waxing_specter_blue": 3,
+        "waning_vengeance_blue": 3
+      }
+    },
+    "rogue158": {
+      "name": "Teklovossen, the Mechropotent",
+      "health": 22,
+      "intellect": 4,
+      "class": "Mechanologist",
+      "traits": [
+        "Shadow"
+      ],
+      "rules": "Your Mechanologist attack action cards get go again. Whenever your first attack each turn attacks a hero, they discard a random card.",
+      "art": "teklovossen_the_mechropotent",
+      "dialogue": {
+        "intro": "Teklovossen has fused himself with his greatest machine. What is left of the man is fuelled by Shadow.",
+        "victory": "The Mechropotent grinds to a halt. Teklovossen’s tower falls dark."
+      },
+      "gear": [
+        "plasma_barrel_shot",
+        "ironrot_helm",
+        "ironrot_plate",
+        "ironrot_gauntlet",
+        "ironrot_legs"
+      ],
+      "cards": {
+        "full_tilt_red": 3,
+        "gas_guzzler_red": 3,
+        "razzle_dazzle_red": 3,
+        "lay_waste_red": 2,
+        "out_pace_red": 2,
+        "crankshaft_red": 2,
+        "big_bertha_red": 2,
+        "lay_waste_yellow": 3,
+        "moonshot_yellow": 3,
+        "payload_blue": 3,
+        "spring_a_leak_blue": 3,
+        "over_loop_blue": 1
+      }
+    },
+    "rogue159": {
+      "name": "The Cog Engine",
+      "health": 18,
+      "intellect": 4,
+      "class": "Mechanologist",
+      "traits": [],
+      "rules": "At the start of your turn, create a Golden Cog token. Your attacks get +1 power for each cog you control, up to 3.",
+      "art": "cog_in_the_machine_red",
+      "dialogue": {
+        "intro": "A great engine of cogs and gears runs the lower tiers. Someone has set it to keep intruders out.",
+        "victory": "The Cog Engine shudders to a stop."
+      },
+      "gear": [
+        "spitfire"
+      ],
+      "cards": {
+        "cog_in_the_machine_red": 3,
+        "copper_cog_blue": 3,
+        "teeth_of_the_cog_red": 3,
+        "cogwerx_zeppelin_red": 3,
+        "cogwerx_dovetail_red": 3,
+        "cogwerx_prong_bot_yellow": 2,
+        "cogwerx_workshop_blue": 2,
+        "teeth_of_the_cog_yellow": 3,
+        "cloud_skiff_yellow": 3,
+        "palantir_aeronought_red": 3,
+        "cloud_skiff_red": 2
+      }
+    },
+    "rogue160": {
+      "name": "The Grinding Gears",
+      "health": 22,
+      "intellect": 4,
+      "class": "Mechanologist",
+      "traits": [],
+      "rules": "At the start of your turn, destroy the top card of the opposing hero’s deck for each item you control, up to 2.",
+      "art": "grinding_gears_blue",
+      "dialogue": {
+        "intro": "The gears under the upper tiers grind everything that falls between them.",
+        "victory": "The gears jam and fall silent."
+      },
+      "gear": [
+        "teklo_plasma_pistol"
+      ],
+      "cards": {
+        "grinding_gears_blue": 3,
+        "clamp_press_blue": 2,
+        "hadron_collider_red": 2,
+        "mini_forcefield_red": 2,
+        "dissolving_shield_red": 2,
+        "expedite_red": 3,
+        "metex_red": 3,
+        "heist_red": 2,
+        "sprocket_rocket_red": 3,
+        "tough_old_wrench_yellow": 3,
+        "soup_up_blue": 3,
+        "urgent_delivery_red": 2
+      }
+    },
+    "rogue161": {
+      "name": "Arakni, Black Widow",
+      "health": 18,
+      "intellect": 4,
+      "class": "Assassin",
+      "traits": [
+        "Chaos"
+      ],
+      "rules": "Your first attack each turn can’t be defended by cards from hand.",
+      "art": "arakni_black_widow",
+      "dialogue": {
+        "intro": "In the dark of the Pits, Arakni has become something with too many legs.",
+        "victory": "The black widow skitters back into the dark."
+      },
+      "gear": [
+        "spiders_bite",
+        "spiders_bite"
+      ],
+      "cards": {
+        "mark_of_the_black_widow_red": 3,
+        "mark_the_prey_red": 3,
+        "plunge_the_prospect_red": 3,
+        "scuttle_the_canal_red": 3,
+        "razors_edge_red": 2,
+        "impulsive_desire_blue": 3,
+        "back_stab_blue": 3,
+        "infiltrate_red": 3,
+        "sedate_red": 3,
+        "sedate_yellow": 3,
+        "knife_through_blue": 1
+      }
+    },
+    "rogue162": {
+      "name": "Arakni, Tarantula",
+      "health": 22,
+      "intellect": 4,
+      "class": "Assassin",
+      "traits": [
+        "Chaos"
+      ],
+      "rules": "Whenever a dagger attack you control hits a hero, they lose 1 life.",
+      "art": "arakni_tarantula",
+      "dialogue": {
+        "intro": "The tarantula waits at the bottom of the nest, its daggers already wet.",
+        "victory": "The tarantula retreats into the cracks of the Pits."
+      },
+      "gear": [
+        "graven_call",
+        "hunters_klaive"
+      ],
+      "cards": {
+        "tarantula_toxin_red": 2,
+        "two_sides_to_the_blade_red": 3,
+        "knife_through_red": 3,
+        "kiss_of_death_red": 2,
+        "bite_red": 3,
+        "just_a_nick_red": 2,
+        "bite_yellow": 3,
+        "knife_through_blue": 3,
+        "bite_blue": 3,
+        "knife_through_yellow": 3,
+        "isolate_yellow": 3
+      }
+    },
+    "rogue167": {
+      "name": "The Endless Winter",
+      "health": 20,
+      "intellect": 4,
+      "class": "Guardian",
+      "traits": [
+        "Elemental",
+        "Ice"
+      ],
+      "rules": "At the start of your turn, create a Frostbite token under the opposing hero’s control.",
+      "art": "endless_winter_red",
+      "dialogue": {
+        "intro": "A winter that never ends has taken a shape of its own. It moves across the hills like a giant.",
+        "victory": "The blizzard blows itself out."
+      },
+      "gear": [
+        "winters_wail",
+        "ironrot_plate"
+      ],
+      "cards": {
+        "endless_winter_red": 2,
+        "monolith_of_galcia_blue": 3,
+        "power_play_yellow": 3,
+        "chokeslam_blue": 3,
+        "thunder_quake_red": 3,
+        "bash_brute_red": 3,
+        "rubble_raiser_blue": 3,
+        "shoot_your_mouth_off_blue": 3,
+        "headbutt_blue": 3,
+        "wee_wrecking_ball_yellow": 3,
+        "buckling_blow_red": 1
+      }
+    },
+    "rogue168": {
+      "name": "The Living Storm",
+      "health": 20,
+      "intellect": 4,
+      "class": "Runeblade",
+      "traits": [
+        "Elemental",
+        "Lightning"
+      ],
+      "rules": "Whenever you play a Lightning card, deal 1 arcane damage to the opposing hero.",
+      "art": "tempest_aurora_red",
+      "dialogue": {
+        "intro": "A storm has woken and walks the hilltops on legs of lightning.",
+        "victory": "The storm breaks apart into rain."
+      },
+      "gear": [
+        "star_fall"
+      ],
+      "cards": {
+        "electryn_mindmeld_yellow": 3,
+        "rush_of_power_yellow": 3,
+        "rush_of_power_red": 3,
+        "voltbound_duality_yellow": 3,
+        "stinging_sprite_yellow": 3,
+        "stinging_sprite_blue": 3,
+        "prophetic_quickstep_yellow": 3,
+        "stinging_sprite_red": 3,
+        "singeing_flowstride_yellow": 3,
+        "path_of_same_ends_yellow": 3
+      }
+    },
+    "rogue169": {
+      "name": "The Wildwood Titan",
+      "health": 20,
+      "intellect": 4,
+      "class": "Guardian",
+      "traits": [
+        "Elemental",
+        "Earth"
+      ],
+      "rules": "At the start of your turn, gain 1 life. Your attacks get +1 power while you have more life than the opposing hero.",
+      "art": "strength_of_sequoia_red",
+      "dialogue": {
+        "intro": "An ancient forest has risen to its feet. It is in no hurry, and it does not tire.",
+        "victory": "The titan settles back into the earth and becomes a forest again."
+      },
+      "gear": [
+        "titans_fist",
+        "ironrot_helm"
+      ],
+      "cards": {
+        "bash_brute_red": 3,
+        "shoot_your_mouth_off_yellow": 3,
+        "chokeslam_blue": 3,
+        "clash_of_bravado_yellow": 3,
+        "chokeslam_red": 3,
+        "bracken_rap_yellow": 3,
+        "story_beats_yellow": 3,
+        "full_of_bravado_yellow": 3,
+        "shoot_your_mouth_off_red": 3,
+        "lay_down_the_law_red": 3
+      }
+    }
+  }
+}

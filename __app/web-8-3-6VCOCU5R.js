@@ -1,0 +1,1 @@
+import{a as t}from"./chunk-22GQB6ZG.js";import"./chunk-ZWRDP37E.js";async function i(){return await t()?await import("./php_8_3-TRK42DJZ.js"):await import("./php_8_3-PUH5JCHO.js")}async function e(){return await t()?(await import("./intl-GOBOUFN4.js")).default:(await import("./intl-KP7T7NHH.js")).default}export{e as getIntlExtensionPath,i as getPHPLoaderModule,t as jspi};

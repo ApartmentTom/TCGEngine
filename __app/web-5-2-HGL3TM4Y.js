@@ -1,0 +1,1 @@
+import{a as t}from"./chunk-22GQB6ZG.js";import"./chunk-ZWRDP37E.js";async function e(){return await t()?await import("./php_5_2-OTILZBFT.js"):await import("./php_5_2-BEU53AZQ.js")}async function i(){throw new Error("The intl extension is not available for PHP 5.2.")}export{i as getIntlExtensionPath,e as getPHPLoaderModule,t as jspi};

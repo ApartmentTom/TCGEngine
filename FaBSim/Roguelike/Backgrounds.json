@@ -1,0 +1,190 @@
+{
+  "dorinthea": {
+    "volcai_sellsword": ["The Volcai Sellsword",["cintari_saber","cintari_saber"],["blade_runner_blue","slice_and_dice_yellow","outland_skirmish_red"]],
+    "lowly_solanian": ["The Lowly Solanian",["dawnblade"],["overpower_blue","ironsong_response_yellow","plow_through_red"]],
+    "fierce_warrior": ["The Fierce Warrior",["hatchet_of_body","hatchet_of_mind"],["blade_runner_blue","felling_swing_yellow","outland_skirmish_red"]],
+    "spiders_deserter": ["Spiders Deserter",["merciless_battleaxe"],["overpower_blue","sharpen_steel_yellow","felling_swing_red"]]
+  },
+  "bravo": {
+    "everfest_showman": ["The Everfest Showman",["anothos"],["thunder_quake_red","crush_confidence_blue","debilitate_red","chokeslam_red","pummel_red","zealous_belting_red"]],
+    "reclusive_blacksmith": ["The Reclusive Blacksmith",["titans_fist","seasoned_saviour"],["shield_bash_yellow","shield_wall_blue","crush_confidence_red","crush_confidence_yellow","fate_foreseen_blue","unmovable_red"]],
+    "slumbering_giant": ["The Slumbering Giant",["sledge_of_anvilheim"],["embolden_blue","seismic_stir_red","emerging_power_yellow","emerging_dominance_blue","raging_onslaught_blue","lead_the_charge_blue"]]
+  },
+  "lexi": {
+    "ancient_ollin": ["The Ancient Ollin",["shiver"],["blizzard_bolt_red","blizzard_bolt_yellow","flake_out_yellow","flake_out_blue","ice_quake_blue","weave_ice_red","winters_bite_blue","polar_blast_blue"]],
+    "exuberant_adventurer": ["The Exuberant Adventurer",["voltaire_strike_twice"],["buzz_bolt_yellow","frazzle_red","dazzling_crescendo_yellow","dazzling_crescendo_blue","weave_lightning_red","lightning_press_blue","electrify_yellow","ball_lightning_red"]],
+    "hired_crow": ["The Hired Crow",["death_dealer"],["blizzard_bolt_red","chilling_icevein_yellow","frazzle_yellow","buzz_bolt_red","electrify_blue","lightning_press_red","polar_blast_blue","ice_quake_yellow"]],
+    "roadside_bandit": ["The Roadside Bandit",["red_liner"],["boltn_shot_red","boltn_shot_yellow","searing_shot_red","searing_shot_yellow","take_aim_red","take_aim_yellow","read_the_glide_path_red","read_the_glide_path_yellow"]]
+  },
+  "fai": {
+    "rebel_organizer": ["The Rebel Organizer",["searing_emberblade"],["phoenix_flame_red","phoenix_flame_red","rise_from_the_ashes_red","flamecall_awakening_red","inflame_red"]],
+    "travelling_duo": ["The Travelling Duo",["harmonized_kodachi","harmonized_kodachi"],["lava_burst_red","searing_touch_red","breaking_point_red","brand_with_cinderclaw_blue","lava_vein_loyalty_blue"]],
+    "archaeologist": ["The Archaeologist",["edge_of_autumn"],["engulfing_flamewave_red","engulfing_flamewave_yellow","rebellious_rush_red","rebellious_rush_blue","pummel_blue"]]
+  },
+  "arakni": {
+    "emperor": ["The Emperor",["spiders_bite","scale_peeler"],["cut_to_the_chase_yellow","fleece_the_frail_blue","sack_the_shifty_red","plunder_the_poor_red","rob_the_rich_yellow"]],
+    "doctor": ["The Doctor",["spiders_bite","nerve_scalpel"],["prowl_yellow","infect_red","sedate_red","wither_red","back_stab_blue"]],
+    "warrior": ["The Warrior",["spiders_bite","orbitoclast"],["isolate_red","malign_red","razors_edge_red","razors_edge_blue","spike_with_bloodrot_red"]]
+  },
+  "kano": {
+    "aether_apprentice": ["The Aether Apprentice",["crucible_of_aetherweave"],["aether_flare_red","aether_spindle_red","reverberate_blue","stir_the_aetherwinds_blue","zap_blue"]],
+    "midnight_scholar": ["The Midnight Scholar",["waning_moon"],["snapback_red","zap_red","cindering_foresight_blue","emeritus_scolding_blue","foreboding_bolt_blue"]],
+    "tide_seer": ["The Tide Seer",["krakens_aethervein"],["aether_spindle_red","scalding_rain_red","aether_spindle_blue","index_blue","zap_blue"]]
+  },
+  "dash": {
+    "workshop_tinkerer": ["The Workshop Tinkerer",["teklo_plasma_pistol"],["induction_chamber_red","plasma_purifier_red","under_loop_blue","locked_and_loaded_red","payload_red"]],
+    "metrix_racer": ["The Metrix Racer",["plasma_barrel_shot"],["hyper_driver_red","hyper_driver_yellow","jump_start_red","zero_to_sixty_red","pedal_to_the_metal_blue"]],
+    "demolitionist": ["The Demolitionist",["symbiosis_shot"],["boom_grenade_red","boom_grenade_blue","fuel_injector_blue","fast_and_furious_red","t_bone_red"]]
+  },
+  "viserai": {
+    "arknight_initiate": ["The Arknight Initiate",["nebula_blade"],["oath_of_the_arknight_red","amplify_the_arknight_yellow","reek_of_corruption_red","hocus_pocus_blue","drowning_dire_yellow","arcane_cussing_blue"]],
+    "scythe_bearer": ["The Scythe Bearer",["dread_scythe"],["runic_fellingsong_red","rune_flash_yellow","bloodspill_invocation_red","shrill_of_skullform_red","meat_and_greet_yellow","deadwood_dirge_blue"]],
+    "grimoire_keeper": ["The Grimoire Keeper",["scepter_of_pain","grimoire_of_fellingsong"],["sutcliffes_research_notes_red","runerager_swarm_red","arcanic_spike_yellow","weeping_battleground_red","singeing_steelblade_red","runechant_of_wrath_yellow"]]
+  },
+  "aurora": {
+    "star_chaser": ["The Star Chaser",["star_fall"],["destructive_fleetfoot_red","path_of_same_ends_red","electryn_joltstep_red","rush_of_power_yellow","volatile_fluxor_red","glide_through_starlight_yellow"]],
+    "comet_rider": ["The Comet Rider",["scorpio_comet_tail"],["stunning_swipe_red","voltbound_duality_yellow","quick_succession_red","singeing_flowstride_yellow","flittering_spike_red","destructive_fleetfoot_blue"]],
+    "thorned_wanderer": ["The Thorned Wanderer",["rosetta_thorn"],["calmveil_of_volthaven_red","voltbound_duality_blue","electryn_joltstep_blue","quick_succession_yellow","glide_through_starlight_red","path_of_same_ends_yellow"]]
+  },
+  "vynnset": {
+    "iron_maiden": ["The Iron Maiden",["flail_of_agony","grimoire_of_the_haunt"],["murmuring_gloomblade_red","piercing_shadow_vise_yellow","rifted_torment_red","seeds_of_agony_blue","embrace_ursur_yellow","otherworldly_sins_blue"]],
+    "galaxxi_duelist": ["The Galaxxi Duelist",["galaxxi_black"],["rip_through_reality_red","demonbound_gloomblade_red","bounding_demigon_yellow","enshrine_sin_red","shadowake_gloomblade_red","rift_bind_blue"]],
+    "sevenfold_sinner": ["The Sevenfold Sinner",["seven_sin_nebula"],["bloodfrenzy_gloomblade_yellow","embrace_ursur_red","putrid_stirrings_red","rifted_torment_yellow","murmuring_gloomblade_yellow","enshrine_sin_yellow"]]
+  },
+  "kassai": {
+    "cintari_sellsword": ["The Cintari Sellsword",["cintari_saber","cintari_saber"],["blade_runner_red","slice_and_dice_yellow","outland_skirmish_red","second_swing_yellow","steel_on_steel_red","draw_swords_blue"]],
+    "hot_blooded_mercenary": ["The Hot-Blooded Mercenary",["hot_streak","cintari_saber"],["cut_n_carve_red","engaged_swiftblade_red","precision_press_yellow","draw_swords_blue","puncture_red","warriors_valor_yellow"]],
+    "parrying_duelist": ["The Parrying Duelist",["hot_streak","parry_blade"],["engage_steel_red","steelblade_shunt_yellow","stroke_of_foresight_red","twist_and_turn_yellow","draw_swords_blue","cut_deep_blue"]]
+  },
+  "olympia": {
+    "gladiator": ["The Gladiator",["hot_streak","parry_blade"],["edge_ahead_yellow","hold_em_yellow","take_the_upper_hand_yellow","engaged_swiftblade_red","fatal_engagement_red","visit_the_imperial_forge_red"]],
+    "golden_champion": ["The Golden Champion",["dawnblade"],["edge_ahead_blue","hold_em_blue","push_forward_red","felling_swing_red","overpower_yellow","ironsong_response_red"]],
+    "arena_veteran": ["The Arena Veteran",["talishar_the_lost_prince"],["take_the_upper_hand_blue","agile_engagement_yellow","vigorous_engagement_red","plow_through_red","edict_of_steel_red","display_of_craftsmanship_red"]],
+    "grail_bearer": ["The Grail Bearer",["golden_grail"],["take_the_upper_hand_yellow","edge_ahead_blue","hold_em_yellow","felling_swing_yellow","overpower_red","visit_the_imperial_forge_yellow"]]
+  },
+  "fang": {
+    "royal_guard": ["The Royal Guard",["obsidian_fire_vein","obsidian_fire_vein"],["hunt_a_killer_blue","sworn_vengeance_blue","knife_through_butter_red","searing_gaze_red","stabbing_pain_red","sizzling_steel_red"]],
+    "dragons_claw": ["The Dragon's Claw",["claw_of_vynserakai","obsidian_fire_vein"],["point_of_engagement_red","hunt_a_killer_yellow","sworn_vengeance_blue","hunt_a_killer_blue","smoldering_steel_red","searing_gaze_red"]],
+    "quicksilver_hunter": ["The Quicksilver Hunter",["quicksilver_dagger","obsidian_fire_vein"],["knife_through_butter_yellow","hunt_a_killer_blue","sworn_vengeance_blue","point_of_engagement_blue","stabbing_pain_red","endear_devotion_red"]]
+  },
+  "boltyn": {
+    "raydns_squire": ["The Raydn Squire",["raydn_duskbane"],["cross_the_line_red","glaring_impact_red","valiant_thrust_yellow","bolt_of_courage_yellow","beaming_bravado_red","light_the_way_blue"]],
+    "dawn_lancer": ["The Dawn Lancer",["dawnblade"],["express_lightning_yellow","take_flight_red","battlefield_blitz_red","engulfing_light_red","glaring_impact_yellow","bolt_of_courage_blue"]],
+    "beacon_bearer": ["The Beacon Bearer",["beaming_blade"],["beaming_bravado_yellow","cross_the_line_yellow","valiant_thrust_red","express_lightning_blue","light_the_way_yellow","take_flight_blue"]]
+  },
+  "prism": {
+    "luminous_herald": ["The Luminous Herald",["luminaris"],["herald_of_ravages_red","herald_of_triumph_yellow","angelic_descent_red","celestial_reprimand_yellow","wartune_herald_yellow","herald_of_protection_blue"]],
+    "seer_of_reality": ["The Seer of Reality",["iris_of_reality"],["phantasmal_haze_red","spectral_rider_red","power_of_make_believe_yellow","coalescence_mirage_red","shimmering_specter_yellow","veiled_intentions_blue"]],
+    "refracted_mind": ["The Refracted Mind",["reality_refractor"],["spectral_prowler_yellow","coalescence_mirage_yellow","phantasmal_haze_yellow","herald_of_rebirth_blue","spectral_manifestations_red","vengeful_apparition_blue"]]
+  },
+  "kayo": {
+    "mandible_brawler": ["The Mandible Brawler",["mandible_claw"],["aggressive_pounce_red","bear_hug_red","beast_mode_yellow","pound_town_red","bonebreaker_bellow_yellow","flex_strength_blue"]],
+    "savage_runt": ["The Savage Runt",["savage_claw"],["headstrong_stampede_red","assault_and_battery_red","buckwild_yellow","give_em_a_piece_of_your_mind_red","awakening_bellow_red","madcap_charger_blue"]],
+    "meataxe_mauler": ["The Meataxe Mauler",["mini_meataxe"],["riled_up_red","madcap_muscle_red","pulping_yellow","rawhide_rumble_red","breakneck_battery_red","pack_hunt_blue"]]
+  },
+  "betsy": {
+    "pile_driver": ["The Pile Driver",["pile_driver"],["big_bop_yellow","bigger_than_big_yellow","wallop_yellow","crush_the_weak_red","cartilage_crush_red","tension_in_the_air_blue"]],
+    "anvilheim_hauler": ["The Anvilheim Hauler",["sledge_of_anvilheim"],["thunk_red","clash_of_mountains_red","buckling_blow_red","crush_confidence_red","grind_them_down_yellow","emerging_power_blue"]],
+    "high_riser": ["The High Riser",["high_riser"],["big_bop_blue","bigger_than_big_blue","wallop_blue","command_respect_red","concuss_red","stonewall_confidence_yellow"]]
+  },
+  "victor_goldmane": {
+    "goldmane_heir": ["The Goldmane Heir",["millers_grindstone","aurum_aegis"],["strike_gold_yellow","performance_bonus_yellow","clash_of_mountains_yellow","debilitate_yellow","grind_them_down_red","withstand_blue"]],
+    "iron_wall": ["The Iron Wall",["shield_beater"],["flatten_the_field_red","rubble_raiser_red","strike_gold_blue","command_respect_yellow","steadfast_blue","buckling_blow_red"]],
+    "arena_patron": ["The Arena Patron",["titans_fist"],["concuss_red","thump_red","performance_bonus_blue","clash_of_mountains_blue","buckling_blow_yellow","starting_stake_yellow"]]
+  },
+  "uzuri": {
+    "switchblade": ["The Switchblade",["spiders_bite","nerve_scalpel"],["two_sides_to_the_blade_red","pick_to_pieces_red","malign_red","back_stab_blue","razors_edge_yellow","prowl_yellow"]],
+    "venom_dealer": ["The Venom Dealer",["spiders_bite","spiders_bite"],["spike_with_bloodrot_red","spike_with_inertia_red","infect_red","sedate_red","wither_blue","isolate_yellow"]],
+    "black_widow": ["The Black Widow",["mark_of_the_huntsman","spiders_bite"],["mark_the_prey_red","plunge_the_prospect_red","scuttle_the_canal_red","mark_of_the_black_widow_red","reapers_call_red","stains_of_the_redback_red"]]
+  },
+  "azalea": {
+    "ace_in_the_hole": ["The Ace in the Hole",["death_dealer"],["skybound_shot_red","long_shot_red","falcon_wing_red","call_in_the_big_guns_red","head_shot_yellow","falcon_wing_yellow"]],
+    "pit_sniper": ["The Pit Sniper",["red_liner"],["searing_shot_red","sleep_dart_red","scouting_shot_red","spire_sniping_red","over_flex_red","point_the_tip_red"]],
+    "longbow_hunter": ["The Longbow Hunter",["farflight_longbow"],["ridge_rider_shot_red","entangling_shot_red","timidity_point_red","salvage_shot_red","fletch_a_red_tail_red","release_the_tension_red"]]
+  },
+  "riptide": {
+    "sewer_lurker": ["The Sewer Lurker",["redspine_manta"],["tripwire_trap_red","rainbow_goo_trap_red","fatigue_shot_red","lace_with_inertia_red","widowmaker_red","hemorrhage_bore_red"]],
+    "net_trapper": ["The Net Trapper",["barbed_castaway"],["drill_shot_red","lace_with_bloodrot_red","lace_with_frailty_red","spellbane_trap_yellow","murkmire_grapnel_yellow","withering_shot_yellow"]],
+    "deep_diver": ["The Deep Diver",["dreadbore"],["drop_the_anchor_red","sedation_shot_yellow","infecting_shot_yellow","hamstring_shot_yellow","take_cover_red","murkmire_grapnel_blue"]]
+  },
+  "maxx_nitro": {
+    "street_racer": ["The Street Racer",["banksy"],["crankshaft_red","big_bertha_red","burn_rubber_red","smash_and_grab_red","hyper_driver_yellow","gas_up_red"]],
+    "pit_crew": ["The Pit Crew",["bank_breaker"],["dive_through_data_red","data_link_red","sprocket_rocket_red","dumpster_dive_red","hyper_driver_blue","full_tilt_yellow"]],
+    "hype_machine": ["The Hype Machine",["teklo_plasma_pistol"],["fender_bender_red","panel_beater_red","scramble_pulse_red","overblast_red","payload_red","combustible_courier_red"]]
+  },
+  "data_doll_mkii": {
+    "archivist": ["The Archivist",["teklo_leveler"],["autosave_script_blue","backup_protocol_red_red","mhz_script_yellow","data_link_red","dive_through_data_red","security_script_blue"]],
+    "grenadier": ["The Grenadier",["hanabi_blaster"],["boom_grenade_yellow","boom_grenade_blue","powder_keg_blue","convection_amplifier_red","fuel_injector_blue","payload_red"]],
+    "shieldwright": ["The Shieldwright",["teklo_blaster"],["mini_forcefield_yellow","dissolving_shield_yellow","dissipation_shield_yellow","hadron_collider_yellow","medkit_blue","metex_yellow"]]
+  },
+  "teklovossen": {
+    "magnate": ["The Young Magnate",["plasma_barrel_shot","proto_base_head"],["assembly_module_blue","signal_jammer_blue","absorption_dome_yellow","optekal_monocle_blue","medkit_blue","payload_red"]],
+    "cogwerx_engineer": ["The Cogwerx Engineer",["spitfire","cogwerx_base_arms"],["copper_cog_blue","polarity_reversal_script_red","penetration_script_yellow","mhz_script_yellow","out_pace_red","lay_waste_red"]],
+    "mbrio_tinkerer": ["The Mbrio Tinkerer",["teklo_plasma_pistol","mbrio_base_vizier"],["induction_chamber_red","plasma_purifier_red","cognition_nodes_blue","aether_sink_yellow","sprocket_rocket_red","dumpster_dive_red"]]
+  },
+  "enigma": {
+    "tapestry_keeper": ["The Tapestry Keeper",["cosmo_scroll_of_ancestral_tapestry"],["haze_shelter_red","moon_chakra_yellow","spectral_prowler_blue","coalescence_mirage_red","spectral_prowler_red","spectral_rider_yellow"]],
+    "veiled_seer": ["The Veiled Seer",["iris_of_reality"],["phantasmal_haze_red","single_minded_determination_yellow","vengeful_apparition_blue","spectral_manifestations_red","vengeful_apparition_red","sigil_of_solitude_yellow"]],
+    "mist_mirror": ["The Mist Mirror",["reality_refractor"],["spectral_rider_red","spectral_manifestations_yellow","haze_bending_blue","prismatic_shield_red","transmogrify_red","water_glow_lanterns_yellow"]]
+  },
+  "zen": {
+    "tiger_tamer": ["The Tiger Tamer",["tiger_taming_khakkara"],["wind_chakra_red","descendent_gustwave_yellow","qi_unleashed_blue","rising_knee_thrust_red","qi_unleashed_red","wind_chakra_yellow"]],
+    "twin_kodachi": ["The Twin Kodachi",["harmonized_kodachi","harmonized_kodachi"],["one_two_punch_red","untamed_yellow","one_two_punch_blue","biting_breeze_red","blackout_kick_red","pouncing_qi_yellow"]],
+    "autumn_monk": ["The Autumn Monk",["edge_of_autumn"],["pouncing_qi_red","breed_anger_yellow","breed_anger_blue","back_heel_kick_red","open_the_center_red","open_the_center_yellow"]]
+  },
+  "nuu": {
+    "mistblade": ["The Mistblade",["beckoning_mistblade"],["impulsive_desire_red","wither_yellow","slay_the_scholars_blue","minds_desire_red","annihilate_the_armed_red","desires_of_flesh_yellow"]],
+    "graven_hand": ["The Graven Hand",["graven_call"],["prowl_red","mark_of_the_black_widow_yellow","malign_blue","wither_red","tide_chakra_red","bonds_of_memory_yellow"]],
+    "silk_dancer": ["The Silk Dancer",["spiders_bite","nerve_scalpel"],["mark_the_prey_red","mark_the_prey_yellow","impulsive_desire_blue","desires_of_flesh_red","back_stab_red","slay_the_scholars_yellow"]]
+  },
+  "katsu": {
+    "wanderer": ["The Wanderer",["harmonized_kodachi","harmonized_kodachi"],["tag_the_target_red","bittering_thorns_yellow","head_jab_blue","torrent_of_tempo_red","trap_and_release_red","grow_claws_yellow"]],
+    "needle_master": ["The Needle Master",["zephyr_needle","zephyr_needle"],["ride_the_tailwind_red","qi_unleashed_yellow","grow_claws_blue","untamed_red","open_the_center_red","be_like_water_yellow"]],
+    "autumn_blade": ["The Autumn Blade",["edge_of_autumn"],["soulbead_strike_red","ride_the_tailwind_yellow","crane_dance_blue","flex_claws_red","leg_tap_red","open_the_center_yellow"]]
+  },
+  "benji": {
+    "piercing_wind": ["The Piercing Wind",["zephyr_needle","zephyr_needle"],["flying_kick_red","open_the_center_yellow","rising_knee_thrust_blue","bittering_thorns_red","trap_and_release_red","whelming_gustwave_yellow"]],
+    "quick_hands": ["The Quick Hands",["harmonized_kodachi","harmonized_kodachi"],["soulbead_strike_red","grow_claws_yellow","one_two_punch_blue","back_heel_kick_red","be_like_water_red","ride_the_tailwind_yellow"]],
+    "staff_student": ["The Staff Student",["tiger_taming_khakkara"],["pouncing_qi_red","rising_knee_thrust_yellow","deadly_duo_blue","open_the_center_red","become_the_cup_red","pouncing_qi_yellow"]]
+  },
+  "oscilio": {
+    "lightning_rod": ["The Lightning Rod",["volzar_the_lightning_rod"],["voltic_veil_red","enion_surge_yellow","enion_surge_blue","flash_bolt_red","enion_surge_red","flash_bolt_yellow"]],
+    "stargazer": ["The Stargazer",["seerstone"],["nebula_duality_red","arc_ramp_yellow","lightning_overload_blue","comet_collision_red","lightning_overload_red","tempest_aurora_yellow"]],
+    "aethertide": ["The Aethertide",["surgent_aethertide"],["comet_storm_shock_red","meteoric_impact_yellow","nebula_duality_blue","cosmic_suture_red","core_reaction_red","aether_quickening_yellow"]]
+  },
+  "verdance": {
+    "verdant_shoots": ["The Verdant Shoots",["staff_of_verdant_shoots"],["pulsing_aether_life_red","scalding_rain_yellow","snapback_blue","photon_splicing_red","perennial_aetherbloom_red","overflow_the_aetherwell_yellow"]],
+    "rose_seer": ["The Rose Seer",["seerstone"],["etchings_of_arcana_red","perennial_aetherbloom_yellow","timekeepers_whim_blue","sap_red","aether_flare_red","timekeepers_whim_yellow"]],
+    "aether_gardener": ["The Aether Gardener",["aether_conduit"],["foreboding_bolt_red","snapback_yellow","voltic_bolt_blue","scalding_rain_red","aether_dart_red","pyroglyphic_protection_yellow"]]
+  },
+  "florian": {
+    "rosetta_gardener": ["The Rosetta Gardener",["rosetta_thorn"],["explosive_growth_red","bramble_spark_yellow","bramble_spark_blue","verdant_tide_red","arcane_seeds_life_red","reek_of_corruption_yellow"]],
+    "dusk_grower": ["The Dusk Grower",["duskblade"],["bramble_spark_red","drowning_dire_yellow","runerager_swarm_blue","shrill_of_skullform_red","runerager_swarm_red","hit_the_high_notes_yellow"]],
+    "nebula_sprout": ["The Nebula Sprout",["nebula_blade"],["runic_fellingsong_red","shrill_of_skullform_yellow","hit_the_high_notes_blue","reek_of_corruption_red","hit_the_high_notes_red","vantage_point_yellow"]]
+  },
+  "briar": {
+    "thorn_warden": ["The Thorn Warden",["rosetta_thorn"],["crackling_red","rites_of_lightning_yellow","path_of_same_ends_blue","voltbound_duality_red","stinging_sprite_red","singeing_flowstride_yellow"]],
+    "storm_scholar": ["The Storm Scholar",["annals_of_sutcliffe"],["path_of_same_ends_red","vela_flash_yellow","stunning_swipe_blue","destructive_fleetfoot_red","rites_of_replenishment_red","explosive_growth_yellow"]],
+    "bramble_reaper": ["The Bramble Reaper",["reaping_blade"],["rush_of_power_red","dashing_flashfoot_yellow","bramble_spark_blue","quick_succession_red","burn_up_shock_red","bramble_spark_yellow"]]
+  },
+  "oldhim": {
+    "winters_keeper": ["The Winter's Keeper",["winters_wail"],["bracken_rap_red","entangle_yellow","strength_of_sequoia_blue","turn_timber_red","emerging_avalanche_red","shoot_your_mouth_off_yellow"]],
+    "titan_hand": ["The Titan Hand",["titans_fist"],["mulch_red","glacial_footsteps_yellow","emerging_avalanche_blue","strength_of_sequoia_red","seeds_of_strength_red","turn_timber_yellow"]],
+    "mountain_elder": ["The Mountain Elder",["anothos"],["familiar_story_red","biting_gale_yellow","full_of_bravado_blue","full_of_bravado_red","shoot_your_mouth_off_red","clash_of_mountains_yellow"]]
+  },
+  "iyslander": {
+    "frost_raider": ["The Frost Raider",["aether_conduit"],["aether_hail_red","aether_icevein_yellow","sigil_of_permafrost_blue","photon_splicing_red","open_the_flood_gates_red","singe_yellow"]],
+    "ice_seer": ["The Ice Seer",["seerstone"],["aether_icevein_red","succumb_to_winter_yellow","sigil_of_forethought_blue","timekeepers_whim_red","pyroglyphic_protection_red","perennial_aetherbloom_yellow"]],
+    "crucible_mage": ["The Crucible Mage",["crucible_of_aetherweave"],["icebind_red","trailblazing_aether_yellow","aether_quickening_blue","painful_premonition_red","perennial_aetherbloom_red","zap_yellow"]]
+  },
+  "chane": {
+    "galaxxi_herald": ["The Galaxxi Herald",["galaxxi_black"],["demonbound_gloomblade_red","rift_bind_yellow","rifted_torment_blue","embrace_ursur_red","deathly_wail_red","bloodfrenzy_gloomblade_yellow"]],
+    "soul_reaper": ["The Soul Reaper",["reaping_blade"],["piercing_shadow_vise_red","deathly_delight_yellow","demonbound_gloomblade_blue","murmuring_gloomblade_red","rift_bind_red","putrid_stirrings_yellow"]],
+    "nebula_cultist": ["The Nebula Cultist",["nebula_blade"],["bloodsong_gloomblade_red","piercing_shadow_vise_yellow","rip_through_reality_blue","vexing_gloomblade_red","otherworldly_sins_red","vexing_gloomblade_yellow"]]
+  },
+  "levia": {
+    "hexagore_bearer": ["The Hexagore Bearer",["hexagore_the_death_hydra"],["feasting_shadowbeast_red","tribute_to_demolition_yellow","tribute_to_demolition_blue","cleave_the_heavens_red","hungering_slaughterbeast_red","rumbling_hunger_yellow"]],
+    "meataxe_cultist": ["The Meataxe Cultist",["ravenous_meataxe"],["beckoning_hunger_red","feeding_frenzy_yellow","feeding_frenzy_blue","ram_raider_red","graveling_growl_red","hellbound_assault_yellow"]],
+    "bone_mauler": ["The Bone Mauler",["mandible_claw"],["tribute_to_the_legions_of_doom_red","boneyard_marauder_yellow","feasting_shadowbeast_blue","boneyard_marauder_red","battlefield_breaker_red","ram_raider_yellow"]]
+  }
+}
