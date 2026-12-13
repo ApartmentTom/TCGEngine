@@ -39,10 +39,26 @@
   const errorBox = document.getElementById('error');
   const fail = (message) => { errorBox.hidden = false; errorBox.textContent = message; stage.textContent = 'Something went wrong.'; };
 
+  // A hard refresh (Ctrl+Shift+R) loads the page without its service worker, so the game's
+  // requests would go to GitHub and fail. Reload normally once to put the service worker back.
+  const swRetryKey = 'fabsim-sw-reload';
+  let reloading = false;
+  if ('serviceWorker' in navigator && !navigator.serviceWorker.controller) {
+    navigator.serviceWorker.getRegistration(base).then(registration => {
+      let tried = false;
+      try { tried = sessionStorage.getItem(swRetryKey) === '1'; } catch {}
+      if (registration?.active && !tried) {
+        try { sessionStorage.setItem(swRetryKey, '1'); } catch {}
+        reloading = true;
+        location.reload();
+      }
+    });
+  }
+
   if (!('serviceWorker' in navigator)) {
     fail('This browser does not support service workers, which the game needs to run without a server.');
   } else {
-    const worker = new Worker(base + '__app/worker.js?v=mxmenv0k', { type: 'module' });
+    const worker = new Worker(base + '__app/worker.js?v=mxmi8dbm', { type: 'module' });
     let ready;
     const booted = new Promise(resolve => { ready = resolve; });
     worker.onmessage = ({ data }) => {
@@ -66,7 +82,18 @@
     navigator.serviceWorker.register(base + 'sw.js', { scope: base })
       .then(() => navigator.serviceWorker.ready)
       .then(() => booted)
+      // On a first visit the new service worker takes control a moment after it activates.
+      .then(() => navigator.serviceWorker.controller || new Promise(resolve => {
+        navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true });
+        setTimeout(resolve, 3000);
+      }))
       .then(() => {
+        if (reloading) return;
+        if (!navigator.serviceWorker.controller) {
+          fail('The page loaded without its service worker, which happens after a hard refresh (Ctrl+Shift+R). Reload the page normally (F5) to start the game.');
+          return;
+        }
+        try { sessionStorage.removeItem(swRetryKey); } catch {}
         const next = new URLSearchParams(location.search).get('next');
         const frame = document.getElementById('game');
         frame.src = next && next.startsWith(base) ? next : base + 'SharedUI/Sites/FaBSim/Roguelike.php';
