@@ -1,6 +1,6 @@
 // AUTO-GENERATED FILE: Macro count functions
 // DO NOT EDIT MANUALLY - changes will be overwritten when generator runs
-// Last generated: 2026-12-13 22:14:13
+// Last generated: 2026-12-13 22:18:08
 
 // Global macro count objects - stores how many of each macro each card has
 // These are built once at file load time for optimal performance
