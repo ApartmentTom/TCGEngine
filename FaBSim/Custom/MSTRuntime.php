@@ -56,7 +56,9 @@ function FaBMSTAsInstant(int $p,object $o): bool {return (FaBHasType($o,'Aura')&
 function FaBMSTCosmo(int $p,object $o): ?array {if(intval(GetTurnPlayer())!==$p||!FaBHasType($o,'Aura')||!FaBMONWeapon($p,'cosmo_scroll_of_ancestral_tapestry'))return null;$ward=FaBMSTWard($p,$o);if(!FaBMSTWardActive($o))return null;return ['cost'=>($o->CardID==='spectral_shield'&&FaBMSTEnigma($p)&&!FaBMSTCount($p,'SHIELD_ATTACK'))?0:1,'power'=>$ward,'iris'=>false,'aura'=>true];}
 function FaBMSTChainResolved(int $p,object $o): void {
  $s=FaBGetState();$s['mstPreviousPitch']=FaBMSTObjectColor($p,$o);$s['mstPreviousAA']=FaBWTRIsAttackAction($o);FaBSetState($s);
- if(FaBMONHero($p,'nuu')&&FaBHasKeyword($o,'Stealth'))foreach(FaBLiveSeats() as $v)foreach(FaBChoiceRefs($v,'CombatChain') as $r){$d=FaBIdentityFromMZ($r)['object'];if(intval($d->ChainLink)===intval($s['chainLink'])&&in_array($d->Role,['DEFENSE','DEFENSE_REACTION'],true)&&FaBHasType($d,'Action'))FaBDYNBanishChoice($r,$p);}
+ // Nuu gives the attack this banish, so it counts for the attack's own "whenever this banishes" text (FaBMSTBanish).
+ if(FaBMONHero($p,'nuu')&&FaBHasKeyword($o,'Stealth')){$defenders=[];foreach(FaBLiveSeats() as $v)foreach(FaBChoiceRefs($v,'CombatChain') as $r){$d=FaBIdentityFromMZ($r)['object'];if(intval($d->ChainLink)===intval($s['chainLink'])&&in_array($d->Role,['DEFENSE','DEFENSE_REACTION'],true)&&FaBHasType($d,'Action'))$defenders[]=intval($d->UniqueID);}
+  foreach($defenders as $uid){$f=FaBFindUID($uid);if($f&&$f['zone']==='CombatChain')FaBMSTBanish($p,intval($o->UniqueID),$f['mzID']);}}
  if(FaBWTRBase($o->CardID)==='second_tenet_of_chi_moon'&&FaBMSTCount($p,'TRANSCENDED'))DoDrawCard($p,1);
 }
 function FaBMSTDefended(int $p,object $o): void {if(FaBMSTObjectColor($p,$o)===3)FaBMSTAdd($p,'BLUE_DEFENDED');}
