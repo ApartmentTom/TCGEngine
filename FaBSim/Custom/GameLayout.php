@@ -70,7 +70,8 @@ html,body{margin:0;overflow:hidden;background:var(--fab-surface);color:#f3eee5;f
 .fab-zone:has([data-mzid]):before{display:none}
 .fab-zone:before{content:attr(data-label);position:absolute;z-index:2;top:4px;left:7px;color:rgba(241,231,211,.66);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.11em;pointer-events:none}
 .fab-zone>div,.fab-zone>div>span{max-height:100%}
-.fab-zone img{width:var(--fab-card-size)!important;height:var(--fab-card-size)!important;object-fit:cover!important;border-radius:5px!important;box-shadow:0 3px 10px rgba(0,0,0,.62)}
+/* Square slots show the top of a full card, where its name and pitch value are. */
+.fab-zone img{width:var(--fab-card-size)!important;height:var(--fab-card-size)!important;object-fit:cover!important;object-position:center top!important;border-radius:5px!important;box-shadow:0 3px 10px rgba(0,0,0,.62)}
 .fab-zone [id$="Wrapper"]{height:100%;overflow:visible!important}
 .fab-zone [id^="my"],.fab-zone [id^="their"]{align-items:flex-end}
 /* The slot already supplies its small uppercase title. Hide the renderer's plain label. */

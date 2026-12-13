@@ -74,7 +74,7 @@
         .fab-chain-card{--fab-chain-art-size:var(--fab-chain-card-size,92px);position:relative;flex:0 0 var(--fab-chain-art-size);text-align:center}
         .fab-chain-card [data-mzid]{position:relative!important;display:inline-block!important;margin:0!important;width:var(--fab-chain-art-size)!important;height:var(--fab-chain-art-size)!important}
         .fab-chain-card [data-mzid]:before,.fab-chain-card [data-mzid]:after{display:none!important}
-        .fab-chain-card img{width:var(--fab-chain-art-size)!important;height:var(--fab-chain-art-size)!important;object-fit:cover!important}
+        .fab-chain-card img{width:var(--fab-chain-art-size)!important;height:var(--fab-chain-art-size)!important;object-fit:cover!important;object-position:center top!important}
         .fab-chain-role{font-size:9px;color:#bcb8ac;margin-bottom:3px;white-space:nowrap}
         .fab-remove-block{display:block;width:100%;min-height:32px;margin-top:4px;border:1px solid #778a94;border-radius:4px;background:#19272e;color:#eee;cursor:pointer;font:11px system-ui}
         .fab-chain-arrow{flex:none;color:#d6aa4d;font-size:16px}

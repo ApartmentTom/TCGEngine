@@ -392,17 +392,19 @@
         view.replaceChildren();
         narrate(dialogue.tavern.welcome);
         narrate(dialogue.tavern.hero);
+        // Shiyana's campaign comes first, above the single-hero runs.
+        let first = null;
+        if (worldContent && shiyanaData) {
+            first = setupHeading(shiyanaData.title);
+            paragraph('Play as Shiyana, Solana\u2019s Gemini, taking the face of a local hero in each land.');
+            button('Begin Shiyana\u2019s campaign', startCampaign, choices());
+        }
         const heading = setupHeading('Choose a hero');
         const parent = cardChoices();
         for (const [id, hero] of Object.entries(content.heroes)) {
             cardButton(hero.name, hero.hero, () => showBackground(id), parent);
         }
-        if (worldContent && shiyanaData) {
-            setupHeading(shiyanaData.title);
-            paragraph('Play as Shiyana, Solana\u2019s Gemini, taking the face of a local hero in each land.');
-            button('Begin Shiyana\u2019s campaign', startCampaign, choices());
-        }
-        if (focus) heading.focus();
+        if (focus) (first ?? heading).focus();
     }
 
     function showBackground(hero) {
