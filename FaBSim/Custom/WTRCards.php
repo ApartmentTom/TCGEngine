@@ -492,6 +492,10 @@ function FaBWTRCanPlay(int $player, array $found, array $state): bool {
         if($base==='short_and_sharp')return FaBOUTTargets($player,'short')!=='';
         if($base==='concealed_blade')return FaBOUTTargets($player,'hybrid')!=='';
         if(in_array($base,['spreading_plague','knives_out','gorgons_gaze'],true))return true;
+        // Reactions that target attack action cards. FaBMSTCanPlay and FaBHNTCanPlay check their targets;
+        // the weapon-only default below would otherwise block them on every attack action.
+        if(in_array($base,['hiss','venomous_bite','tide_chakra','intimate_inducement','fang_strike','slither','wide_blue_yonder','just_a_nick','maul',
+            'two_sides_to_the_blade','tarantula_toxin','take_up_the_mantle','stains_of_the_redback','nip_at_the_heels'],true))return true;
         if (FaBUsesDeclaredReactionTarget($id)) return HasNoAbilities($found['object']) || FaBDeclaredReactionTargetRefs($player, $id) !== '';
         if($base==='cut_to_the_chase')return FaBDYNAttacks($player,'CONTRACT')!=='';
         if($base==='incision')return FaBHasType($obj,'Dagger');
