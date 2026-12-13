@@ -538,8 +538,9 @@ function FaBWTRCardPitched(int $player, string $cardID): void {
     foreach (FaBOpponents($player) as $opponent) if (FaBPENLifeMore($opponent,$player)) { FaBCRUGainLife($player,1); break; }
 }
 
+// Effects with 'once' ("the next time you would be dealt damage") are used up by that damage even if some prevention is left over.
 function FaBWTRPreventDamage(int $player, int $amount, string $damageType): int {
-    $remaining=[];foreach(FaBWTREffects($player)as$effect){if(($effect['type']??'')!=='PREVENT_DAMAGE'||$amount<=0){$remaining[]=$effect;continue;}$prevent=min($amount,max(0,intval($effect['amount']??0)));$amount-=$prevent;$left=intval($effect['amount']??0)-$prevent;if($left>0){$effect['amount']=$left;$remaining[]=$effect;}}
+    $remaining=[];foreach(FaBWTREffects($player)as$effect){if(($effect['type']??'')!=='PREVENT_DAMAGE'||$amount<=0){$remaining[]=$effect;continue;}$prevent=min($amount,max(0,intval($effect['amount']??0)));$amount-=$prevent;$left=empty($effect['once'])?intval($effect['amount']??0)-$prevent:0;if($left>0){$effect['amount']=$left;$remaining[]=$effect;}}
     FaBWTRSetEffects($player,$remaining);return $amount;
 }
 

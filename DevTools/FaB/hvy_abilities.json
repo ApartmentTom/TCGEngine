@@ -1326,7 +1326,7 @@
       },
       {
         "macroName": "ResolveCard",
-        "abilityCode": "$uid = intval(FaBIdentityFromMZ($mzID)['object']->UniqueID);\nFaBWTRAddEffect($player, 'PREVENT_DAMAGE', 2 + intval(FaBARCCard($uid, 'hvyFear')));\n",
+        "abilityCode": "$uid = intval(FaBIdentityFromMZ($mzID)['object']->UniqueID);\nFaBWTRAddEffect($player, 'PREVENT_DAMAGE', 2 + intval(FaBARCCard($uid, 'hvyFear')), ['once' => true]);\n",
         "isImplemented": true
       }
     ]
@@ -1790,7 +1790,7 @@
     "abilities": [
       {
         "macroName": "ResolveAbility",
-        "abilityCode": "FaBWTRAddEffect($player, 'PREVENT_DAMAGE', 2);\n",
+        "abilityCode": "FaBWTRAddEffect($player, 'PREVENT_DAMAGE', 2, ['once' => true]);\n",
         "isImplemented": true
       }
     ]

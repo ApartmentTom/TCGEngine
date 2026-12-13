@@ -1159,7 +1159,7 @@
     "abilities": [
       {
         "macroName": "ResolveCard",
-        "abilityCode": "FaBWTRAddEffect($player, 'PREVENT_DAMAGE', 3 + (FaBMSTCount($player, 'TRANSCENDED') ? 2 : 0));\n",
+        "abilityCode": "FaBWTRAddEffect($player, 'PREVENT_DAMAGE', 3 + (FaBMSTCount($player, 'TRANSCENDED') ? 2 : 0), ['once' => true]);\n",
         "isImplemented": true
       }
     ]
@@ -1169,7 +1169,7 @@
     "abilities": [
       {
         "macroName": "ResolveCard",
-        "abilityCode": "FaBWTRAddEffect($player, 'PREVENT_DAMAGE', 2 + (FaBMSTCount($player, 'TRANSCENDED') ? 2 : 0));\n",
+        "abilityCode": "FaBWTRAddEffect($player, 'PREVENT_DAMAGE', 2 + (FaBMSTCount($player, 'TRANSCENDED') ? 2 : 0), ['once' => true]);\n",
         "isImplemented": true
       }
     ]
@@ -1179,7 +1179,7 @@
     "abilities": [
       {
         "macroName": "ResolveCard",
-        "abilityCode": "FaBWTRAddEffect($player, 'PREVENT_DAMAGE', 1 + (FaBMSTCount($player, 'TRANSCENDED') ? 2 : 0));\n",
+        "abilityCode": "FaBWTRAddEffect($player, 'PREVENT_DAMAGE', 1 + (FaBMSTCount($player, 'TRANSCENDED') ? 2 : 0), ['once' => true]);\n",
         "isImplemented": true
       }
     ]
