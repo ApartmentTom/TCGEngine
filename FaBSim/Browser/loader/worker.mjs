@@ -15,7 +15,8 @@ function progress(stage, fraction = null) {
 }
 
 async function download(url, stage) {
-    const response = await fetch(url);
+    // Always check for a newer build: GitHub Pages lets browsers cache files for 10 minutes.
+    const response = await fetch(url, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`Could not download ${url} (${response.status})`);
     const total = Number(response.headers.get('content-length')) || 0;
     const reader = response.body.getReader();

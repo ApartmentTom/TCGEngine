@@ -42,7 +42,7 @@
   if (!('serviceWorker' in navigator)) {
     fail('This browser does not support service workers, which the game needs to run without a server.');
   } else {
-    const worker = new Worker(base + '__app/worker.js', { type: 'module' });
+    const worker = new Worker(base + '__app/worker.js?v=mxm9tu41', { type: 'module' });
     let ready;
     const booted = new Promise(resolve => { ready = resolve; });
     worker.onmessage = ({ data }) => {

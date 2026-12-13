@@ -59,6 +59,8 @@ self.addEventListener('fetch', (event) => {
         event.respondWith(art(url).then(r => r ?? fetch(event.request)));
         return;
     }
+    // Scripts and styles change with each build, so check for a newer copy instead of using a cached one.
+    if (/\.(js|mjs|css)$/i.test(path)) { event.respondWith(fetch(event.request, { cache: 'no-cache' })); return; }
     if (STATIC.test(path)) return;   // served by the static site
     event.respondWith(toPHP(event, url));
 });
