@@ -425,6 +425,8 @@ function FaBPreventionAwaitCode(string $sourceRef=''): string {$code= <<<'CODE'
 $dtdLeft = $dtdPacket;
 $dtdUsed = [];
 $dtdUnpreventable = FaBDTDUnpreventable($dtdActor, $dtdSource, $dtdType);
+// "The next time you would be dealt damage, prevent N" effects (Moon Chakra and the like) apply before Ward and other chosen prevention.
+if (!$dtdUnpreventable) { $dtdLeft = FaBWTRPreventDamage($dtdVictim, $dtdLeft, $dtdType); }
 $dtdChoices = FaBDTDPreventionChoices($dtdVictim, $dtdLeft, $dtdUsed, $dtdType, $dtdSource);
 while ($dtdLeft > 0 && $dtdChoices !== '') {
  $dtdMandatory = FaBDTDForcefield($dtdVictim, $dtdUsed) || count(FaBMSTWardRefs($dtdVictim)) > 0 || ($dtdType === 'ARCANE' && count(FaBROSShelters($dtdVictim)) > 0);

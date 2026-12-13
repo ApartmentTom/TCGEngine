@@ -289,6 +289,8 @@ function FaBDTDCombatPrevention(): bool {
  foreach($targets as $target){if(($target['type']??'HERO')!=='HERO')continue;$victim=intval($target['player']??0);if(!$victim)continue;
   $key='dtdPrevention'.$victim;if(FaBARCCard($uid,$key))continue;$n=max(0,FaBAttackPower($s)-FaBDefenseValue($s,$victim));$o=FaBFindUID($uid);if($o&&in_array('WTR_DOUBLE_DAMAGE',(array)$o['object']->TurnEffects,true))$n*=2;
   FaBARCSetCard($uid,$key,true);
+  // "Prevent the next N" effects (Moon Chakra and the like) apply before Ward and other chosen prevention.
+  if(!FaBDTDUnpreventable(intval($s['attacker']),$uid,'PHYSICAL')){$before=$n;$n=FaBWTRPreventDamage($victim,$n,'PHYSICAL');FaBDTDStorePrevention($victim,$uid,$before-$n);}
   if(FaBDTDPreventionChoices($victim,$n)==='')continue;
   FaBRunSourceMacro('ResolveAbility',$victim,'radiant_forcefield_yellow',['mzID'=>FaBDTDSource($uid),'dtdDamage'=>$n,'dtdSourceUID'=>$uid]);return true;
  }return false;
