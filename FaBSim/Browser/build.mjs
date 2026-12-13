@@ -142,7 +142,11 @@ fs.copyFileSync(wasm, path.join(dist, '__app/8_3_33/php_8_3.wasm'));
 console.log(`php wasm: ${mb(fs.statSync(wasm).size)}`);
 
 // 5. The loader page and the service worker.
-for (const file of ['index.html', 'sw.js']) fs.copyFileSync(path.join(here, 'loader', file), path.join(dist, file));
+// Stamp the worker URL with this build so a new deploy starts the new worker, not a cached one.
+const stamp = Date.now().toString(36);
+fs.writeFileSync(path.join(dist, 'index.html'),
+    fs.readFileSync(path.join(here, 'loader/index.html'), 'utf8').replace("'__app/worker.js'", `'__app/worker.js?v=${stamp}'`));
+fs.copyFileSync(path.join(here, 'loader/sw.js'), path.join(dist, 'sw.js'));
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 fs.writeFileSync(path.join(dist, '404.html'),
     `<!doctype html><meta charset="utf-8"><script>location.replace(${JSON.stringify(base)} + '?next=' + encodeURIComponent(location.pathname + location.search));</script>`);
