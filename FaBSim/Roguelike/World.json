@@ -100,7 +100,8 @@
             "wintergold"
           ],
           [
-            "hunters_supply"
+            "hunters_supply",
+            "bone_traders"
           ],
           [],
           [
@@ -185,7 +186,8 @@
             "salvage_yard"
           ],
           [
-            "rooftop_garden"
+            "rooftop_garden",
+            "gadget_bazaar"
           ],
           [],
           [
@@ -288,7 +290,8 @@
             "emberforge"
           ],
           [
-            "rebel_cache"
+            "rebel_cache",
+            "dracai_armoury"
           ],
           [],
           [
@@ -394,7 +397,8 @@
             "scrap_heap"
           ],
           [
-            "safehouse"
+            "safehouse",
+            "smugglers_stall"
           ],
           [],
           [
@@ -499,7 +503,8 @@
             "forgotten_armoury"
           ],
           [
-            "scroll_library"
+            "scroll_library",
+            "mistveil_apothecary"
           ],
           [],
           [
@@ -596,7 +601,8 @@
             "storm_forge"
           ],
           [
-            "elemental_circle"
+            "elemental_circle",
+            "elemental_exchange"
           ],
           [],
           [
@@ -728,7 +734,8 @@
             "shadow_armoury"
           ],
           [
-            "forbidden_library"
+            "forbidden_library",
+            "blood_bazaar"
           ],
           [],
           [

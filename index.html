@@ -71,7 +71,7 @@
       fail('The game is already open in another tab or window. Close the other one, then reload this page (F5).');
       return;
     }
-    const worker = new Worker(base + '__app/worker.js?v=mxmjh1s0', { type: 'module' });
+    const worker = new Worker(base + '__app/worker.js?v=mxmm8ssl', { type: 'module' });
     let ready;
     const booted = new Promise(resolve => { ready = resolve; });
     worker.onmessage = ({ data }) => {
