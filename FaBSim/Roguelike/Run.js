@@ -1541,7 +1541,8 @@
             explanation.textContent = 'Start this fight over with the health and deck you brought into it.';
             retry.append(summary, explanation);
             button('Start fight over', async () => {
-                await checkBattle();
+                // A match whose saved state was lost can't report a result; restarting it is still fine.
+                try { await checkBattle(); } catch { /* restart below */ }
                 if (run.battle === battle) await startEncounter(battle.opponent);
             }, retry);
             view.append(retry);
