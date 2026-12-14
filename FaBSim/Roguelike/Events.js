@@ -122,15 +122,27 @@
             return {kind: 'crossroads', ids};
         }
 
-        function market(run, id) {
+        // A themed shop passes its own stock slots, name, text and discount.
+        function market(run, id, themed = null) {
+            if (themed) return {id, stock: sample(run, themed.slots), removing: false, name: themed.name, text: themed.text, discount: themed.discount ?? 0};
             const slots = {211: Array(6).fill('Equipment'), 213: Array(4).fill('Power')}[id] || shopSlots;
             return {id, stock: sample(run, slots), removing: false};
         }
 
-        function price(id, card) {
+        function price(id, card, discount = 0) {
             const base = content.prices[card];
+            if (discount) return Math.max(1, base - discount);
             return id === 211 ? base / 2 : base - ({213: 2, 230: 1}[id] || 0);
         }
+
+        // One small themed shop per land, offered as an alternative stop before the round 5 fight.
+        const landShop = (name, art, text, slots, discount, browse) => ({
+            name, art, text,
+            choices: run => [
+                [browse, () => ({market: market(run, 'stall', {name, text, slots, discount})})],
+                ['Keep moving', () => outcome('You leave the stall behind.', {}, null)]
+            ]
+        });
 
         const outcome = (text, changes = {}, art) => ({...changes, feedback: {text, art}});
         const recover = (run, amount, intro, changes = {}) => {
@@ -564,6 +576,14 @@
                         {health: hurt(run, 3), steps: [offer(run, {slots: ['Power', 'Power', 'Power']})]}), run.health > 3]
                 ]
             },
+            // Themed land shops
+            bone_traders: landShop("The Bone Traders", 'visit_the_boneyard_blue', "Hunters trade charms carved from the bones of great beasts.", ["Power", "Power", "Power", "Generic"], 1, "Trade for charms"),
+            gadget_bazaar: landShop("The Gadget Bazaar", 'fresh_from_the_forge_red', "Tinkerers sell spare parts, armour plating and gadgets of doubtful safety.", ["Equipment", "Equipment", "Equipment", "Generic", "Generic"], 1, "Browse the gadgets"),
+            dracai_armoury: landShop("The Dracai Armoury", 'fresh_from_the_forge_red', "An armourer who once served the Emperor sells what the palace no longer needs.", ["Equipment", "Equipment", "Equipment", "Equipment"], 2, "Browse the armoury"),
+            smugglers_stall: landShop("The Smuggler's Stall", 'sink_below_red', "A smuggler opens a crate under a bridge. Everything is cheap, and nothing has a receipt.", ["Class", "Class", "Generic", "Generic", "Generic"], 1, "Look in the crate"),
+            mistveil_apothecary: landShop("The Mistveil Apothecary", 'moon_chakra_red', "Jars of herbs and folded scrolls line the shelves. The keeper bows and says nothing.", ["Power", "Power", "Talent", "Talent"], 1, "Browse the shelves"),
+            elemental_exchange: landShop("The Elemental Exchange", 'rosetta_thorn', "Traders from every corner of Aria barter charms of ice, lightning and earth.", ["Talent", "Talent", "Talent", "Generic", "Power"], 1, "Barter with the traders"),
+            blood_bazaar: landShop("The Blood Bazaar", 'putrid_stirrings_red', "Cultists sell forbidden rites. They take gold, and they ask what else you might give.", ["Class", "Class", "Class", "Power", "Power"], 1, "Inspect the rites"),
             // The Demonastery
             cult_market: {
                 name: "The Cultists' Market",

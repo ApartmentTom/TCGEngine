@@ -10,6 +10,8 @@
     const view = document.getElementById('fab-run-view');
     const status = document.getElementById('fab-run-status');
     const saveKey = 'FaBSim:roguelike:v1';
+    const MID_LAND_MARKET_ROUND = 3;   // later lands get a market before this round's fight
+    const MONSTER_REROLLS = 1;         // rerolls earned for beating a monster
     const testSaveKey = 'FaBSim:roguelike:local-test:v1';
     const localTools = document.getElementById('fab-run-dev-tools');
     const devTools = localTools && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) ? localTools : null;
@@ -312,7 +314,8 @@
         const rewardGold = enemy.gold ?? (cave || (!run.act && run.round < 3) ? 2 : 3);
         const next = {...run, battle: null, health: won ? Math.min(99, Math.max(cave ? 20 : 1, health)) : 0,
             result: !won ? 'lost' : finalRound && !reachedWorld ? 'won' : '', finalOpponent: won && finalRound ? opponent : null,
-            gold: run.gold + (won && !finalRound ? rewardGold : 0)};
+            gold: run.gold + (won && !finalRound ? rewardGold : 0),
+            rerolls: run.rerolls + (won && enemy.monster ? MONSTER_REROLLS : 0)};
         if (won && !cave && !detour && !run.archiveFight) {
             next.routeHistory = {...run.routeHistory, [run.round]: opponent};
         }
@@ -597,6 +600,8 @@
         const stops = [];
         if (act?.travel?.[round]?.length) stops.push({kind: 'regionalCrossroads', ids: act.travel[round]});
         if (act?.detours?.[round]) stops.push({kind: 'regionalDetour'});
+        // Every land has a market halfway through, as Solana does.
+        if (round === MID_LAND_MARKET_ROUND) stops.push(events.event(8));
         return stops;
     }
 
@@ -682,8 +687,8 @@
 
     function showMarket() {
         const id = run.market.id;
-        paragraph(content.legacy.events[id].name);
-        narrate(id === 8 && run.market.removing ? dialogue.travel.marketReflection : content.legacy.events[id].text);
+        paragraph(run.market.name ?? content.legacy.events[id].name);
+        narrate(id === 8 && run.market.removing ? dialogue.travel.marketReflection : run.market.text ?? content.legacy.events[id].text);
         function marketUpdate(changes) {
             update({...run, ...changes});
         }
@@ -700,7 +705,7 @@
         parent.classList.add('fab-run-market-stock');
         for (const card of run.market.stock) {
             if (!events.canCollect(run, card)) continue;
-            const price = events.price(id, card);
+            const price = events.price(id, card, run.market.discount ?? 0);
             const power = content.legacy.powers[card];
             cardButton(content.cardNames[card] || card, card, () => {
                 if (run.gold < price) throw new Error('You cannot afford this card.');

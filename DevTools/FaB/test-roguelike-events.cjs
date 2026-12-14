@@ -265,3 +265,22 @@ test('converts a browser save from the combat-only port', async () => {
     assert(converted.deck.includes('snatch_red'));
     assert.equal(converted.travel[0].kind, 'crossroads');
 });
+
+test('every land has a themed shop that sells its own stock at a discount', () => {
+    const events = createEvents(content, () => 0.5);
+    for (const [region, data] of Object.entries(content.world.regions)) {
+        const act = data.act;
+        if (!act?.travel) continue;
+        for (const ids of act.travel) for (const id of ids) assert.ok(events.regionalEvents[id], `${region} travel event ${id} exists`);
+        const shopId = act.travel[4].find(id => events.regionalEvents[id].choices(starter())[0][0] !== undefined && id !== act.travel[4][0]);
+        assert.ok(shopId, `${region} has a themed shop`);
+        const change = events.regionalEvents[shopId].choices(starter())[0][1]();
+        assert.equal(change.market.id, 'stall');
+        assert.ok(change.market.name && change.market.text);
+        assert.ok(change.market.stock.length > 0);
+        for (const card of change.market.stock) {
+            const full = events.price(8, card);
+            assert.equal(events.price('stall', card, change.market.discount), Math.max(1, full - change.market.discount));
+        }
+    }
+});
