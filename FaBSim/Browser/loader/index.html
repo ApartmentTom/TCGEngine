@@ -55,9 +55,22 @@
     });
   }
 
+  // Only one tab may run the game: each tab has its own copy of PHP, and two copies saving
+  // to the same browser storage would overwrite each other's games.
+  const ownsEngine = navigator.locks
+    ? new Promise(resolve => navigator.locks.request('fabsim-engine', { ifAvailable: true }, lock => {
+        resolve(!!lock);
+        return lock ? new Promise(() => {}) : undefined;   // hold the lock while this tab is open
+      }))
+    : Promise.resolve(true);
+
   if (!('serviceWorker' in navigator)) {
     fail('This browser does not support service workers, which the game needs to run without a server.');
-  } else {
+  } else ownsEngine.then(owned => {
+    if (!owned) {
+      fail('The game is already open in another tab or window. Close the other one, then reload this page (F5).');
+      return;
+    }
     const worker = new Worker(base + '__app/worker.js', { type: 'module' });
     let ready;
     const booted = new Promise(resolve => { ready = resolve; });
@@ -73,6 +86,7 @@
     worker.onerror = (event) => fail(event.message || 'The PHP worker could not start.');
     // Relay PHP requests from the service worker to the PHP worker.
     navigator.serviceWorker.addEventListener('message', (event) => {
+      if (event.data?.type === 'php-ping') { event.ports[0].postMessage('pong'); return; }
       if (event.data?.type !== 'php-request') return;
       const request = event.data.request;
       worker.postMessage({ type: 'request', request }, [event.ports[0], ...(request.body ? [request.body] : [])]);
@@ -101,7 +115,7 @@
         document.getElementById('loading').hidden = true;
       })
       .catch(error => fail(String(error)));
-  }
+  });
 </script>
 </body>
 </html>

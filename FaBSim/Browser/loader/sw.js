@@ -8,12 +8,28 @@ let cardArt = null;
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
+// The loader tab that runs PHP. Only one tab owns the engine (index.html takes a lock), and only
+// that tab answers a ping, so other open loader tabs are never sent requests.
+let ownerId = null;
 async function loaderClient() {
+    if (ownerId) {
+        const owner = await self.clients.get(ownerId);
+        if (owner) return owner;
+        ownerId = null;
+    }
     const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    return all.find(client => {
+    const loaders = all.filter(client => {
         const path = new URL(client.url).pathname;
         return path === BASE || path === BASE + 'index.html';
     });
+    const answers = loaders.map(client => new Promise(resolve => {
+        const channel = new MessageChannel();
+        channel.port1.onmessage = () => resolve(client);
+        client.postMessage({ type: 'php-ping' }, [channel.port2]);
+    }));
+    const found = await Promise.race([...answers, new Promise(resolve => setTimeout(() => resolve(null), 1500))]);
+    if (found) ownerId = found.id;
+    return found;
 }
 
 async function art(url) {
