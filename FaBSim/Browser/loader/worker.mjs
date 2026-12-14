@@ -38,8 +38,9 @@ async function download(url, stage) {
 // ---------- saved games (IndexedDB) ----------
 function openStore() {
     return new Promise((resolve, reject) => {
-        const request = indexedDB.open('fabsim-browser', 1);
-        request.onupgradeneeded = () => request.result.createObjectStore('files');
+        // Version 2 also repairs a database that exists without its store.
+        const request = indexedDB.open('fabsim-browser', 2);
+        request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains('files')) request.result.createObjectStore('files'); };
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error);
     });
