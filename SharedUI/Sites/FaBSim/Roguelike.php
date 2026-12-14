@@ -300,6 +300,17 @@ echo RenderHead($def);
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
   margin:0;padding:0;list-style:none;
 }
+.fab-inventory-power-group{margin:10px 0 6px;color:#dac39f;font-size:.78rem;letter-spacing:.02em}
+.fab-inventory-power-group:first-of-type{margin-top:4px}
+.fab-inventory-power-stack{position:relative;isolation:isolate;display:block;margin:0 6px 6px 0}
+.fab-inventory-power-stack img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:3px}
+.fab-inventory-power-stack::before,
+.fab-inventory-power-stack:not([data-copies="2"])::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  border:1px solid #a78a5f;border-radius:3px;background:#3d2d20;transform:translate(3px,3px);
+}
+.fab-inventory-power-stack::after{z-index:-2;transform:translate(6px,6px)}
+.fab-inventory-power-stack .fab-inventory-copy-count{right:-8px;bottom:-8px;font-size:.7rem}
 .fab-inventory-dialog .fab-inventory-item.fab-inventory-tile,
 .fab-inventory-dialog button.fab-inventory-item.fab-inventory-tile{
   --btn-chamfer-content:none;

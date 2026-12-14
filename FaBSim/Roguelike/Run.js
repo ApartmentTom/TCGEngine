@@ -904,13 +904,51 @@
         cardSections.className = 'fab-inventory-card-sections';
         body.append(cardSections);
         const powers = inventorySection(cardSections, 'Powers', 'fab-inventory-powers');
-        const powerList = document.createElement('div');
-        powers.append(powerList);
-        for (const [id, count] of countCards(run.powers)) {
-            const name = content.cardNames[id] || id;
-            inventoryItem(powerList, id, count > 1 ? `${name} ×${count}` : name, content.legacy.powers[id]?.text);
+        // Powers are grouped (Shiyana's masks first, then by rarity) and copies of the same power stack.
+        const masks = (run.shiyana?.masks ?? []).filter(id => shiyanaData?.masks?.[id]);
+        const powerGroups = new Map();
+        const addPowerTo = (group, entry) => { if (!powerGroups.has(group)) powerGroups.set(group, []); powerGroups.get(group).push(entry); };
+        for (const id of masks) {
+            const mask = shiyanaData.masks[id];
+            const face = content.heroes[mask.face];
+            addPowerTo('Masks', {art: face?.hero ?? id, name: mask.name, note: `Mask of ${face?.name ?? mask.face}`, text: mask.text, count: 1});
         }
-        if (!run.powers.length) paragraph('No powers collected', 'fab-inventory-muted', powers);
+        const rarityOrder = ['Majestic', 'Rare', 'Common'];
+        const owned = [...countCards(run.powers)].map(([id, count]) => ({id, count, power: content.legacy.powers[id] ?? {}}));
+        owned.sort((a, b) => (rarityOrder.indexOf(a.power.rarity) + 4) % 4 - (rarityOrder.indexOf(b.power.rarity) + 4) % 4
+            || (content.cardNames[a.id] || a.id).localeCompare(content.cardNames[b.id] || b.id));
+        for (const {id, count, power} of owned) {
+            addPowerTo(rarityOrder.includes(power.rarity) ? power.rarity : 'Other',
+                {art: id, name: content.cardNames[id] || id, text: power.text, count});
+        }
+        for (const [group, entries] of powerGroups) {
+            const total = entries.reduce((sum, entry) => sum + entry.count, 0);
+            const heading = document.createElement('h4');
+            heading.className = 'fab-inventory-power-group';
+            heading.textContent = `${group} · ${total}`;
+            powers.append(heading);
+            const list = document.createElement('div');
+            list.className = 'fab-inventory-power-list';
+            powers.append(list);
+            for (const entry of entries) {
+                const label = entry.count > 1 ? `${entry.name} ×${entry.count}` : entry.name;
+                const item = inventoryItem(list, entry.art, label, [entry.note, entry.text].filter(Boolean).join(' · '));
+                const image = item?.querySelector?.('img');
+                if (entry.count > 1 && image) {
+                    const stack = document.createElement('span');
+                    stack.className = 'fab-inventory-power-stack';
+                    stack.dataset.copies = entry.count;
+                    image.replaceWith(stack);
+                    stack.append(image);
+                    const badge = document.createElement('span');
+                    badge.className = 'fab-inventory-copy-count';
+                    badge.textContent = `×${entry.count}`;
+                    badge.setAttribute('aria-hidden', 'true');
+                    stack.append(badge);
+                }
+            }
+        }
+        if (!powerGroups.size) paragraph('No powers collected', 'fab-inventory-muted', powers);
 
         const deck = inventorySection(cardSections, `Deck · ${run.deck.length} cards`, 'fab-inventory-deck');
         // Local fix: show the deck in Red / Yellow / Blue columns.
